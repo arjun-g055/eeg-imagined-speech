@@ -119,3 +119,10 @@ Each entry says when it was made and whether inner-speech decoding results exist
    participants in order. `bandpower_lr` has no early stopping and therefore also trains on the validation rows; C is
    chosen by balanced accuracy over up to five grouped folds. `late_action` is run on inner speech for all three models
    as a secondary analysis, to support amendment 1.
+4. **2026-12-30, before any inner-speech decoding result. Withdraws amendment 2.** Two layers of each network (the long
+   temporal filter and the all-electrode spatial filter) are now computed as matrix multiplications instead of
+   convolutions, and training runs on the Apple GPU (MPS) instead of the CPU. Architecture, weights, data, epochs and
+   optimiser are unchanged: over 60 double-precision training steps the losses of both versions differed by less than
+   1e-13. On random input a batch of 64 took about 29 ms instead of 104-143 ms. Seeds 0, 1 and 2 are therefore used for
+   every network run again, including the label-shuffle and `late_action` runs. Dropout draws differ between CPU and
+   GPU, so individual scores can differ from a CPU run; the device is recorded with every run.
