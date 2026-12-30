@@ -143,3 +143,6 @@ Each entry says when it was made and whether inner-speech decoding results exist
    control is above chance, an above-chance EEG score, above all from the networks, cannot be attributed to speech.
 7. **2026-12-30.** Amendment 1's timing holds in all 30 sessions: cue on 0.532-0.566 s, cue off 1.066-1.116 s, relax
    3.600-3.666 s, with no difference between words. No cue appears before 0.5 s, so `precue` is clean.
+8. **2026-12-30, before any inner-speech decoding result. Completes amendment 6.** The vertical EOG electrodes are also
+   swapped in one participant (06), so the vertical derivation gets a per-participant sign as well, inferred without
+   word labels (`VEOG_SIGN` in `src/preprocessing/loader.py`; correlations in `dataset.md`).
