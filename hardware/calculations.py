@@ -45,6 +45,32 @@ show("+3V0 headroom at 3.3 V battery", 3.3 - 3.0, "V", "TPS7A20 needs VOUT + 0.3
 show("-2V5 regulator headroom at 3.3 V battery", 3.3 - 25 * 7.5e-3 - neg, "V", "25 ohm charge pump (Fig. 5-4)",
      3.3 - 25 * 7.5e-3 - neg > 0.2)
 
+print("\nStart-up: how far AVSS rises above ground while -2V5 lags +2V5 (limit +0.2 V, SBAS499C sec. 7.1)")
+
+
+def avss_peak(lag, c8, diode=True, hold=600e-6):
+    """RC model: +2V5 rises in 5 us; R6, R7, C7, C8; 3.4 uF +20 % from AVDD to AVSS (C38-C44); 7.14 mA ADC current."""
+    dt, vp, vn, peak = 2e-7, 0.0, 0.0, 0.0
+    cd, cp = 1.2 * 3.4e-6, 10e-6
+    for t in np.arange(0, hold, dt):
+        i_adc = i_avdd * min(1, vp / 2.5)
+        i_p = (2.52 * min(1, t / 5e-6) - vp) / R_FILT - i_adc
+        raw = -2.56 * (1 - np.exp(-(t - lag) / 15e-6)) if t > lag else vn      # OUT- is not driven before the lag
+        i_n = (raw - vn) / R_FILT + i_adc
+        if diode and vn > 0:                               # BAT60A maximum: 0.15 V at 10 mA, 0.23 V at 100 mA
+            i_n -= 10e-3 * 10 ** ((vn - 0.15) / 0.08)
+        dvp, dvn = np.linalg.solve([[cp + cd, -cd], [-cd, c8 + cd]], [i_p, i_n]) * dt
+        vp, vn = vp + dvp, vn + dvn
+        peak = max(peak, vn)
+    return peak
+
+
+for lag in (20e-6, 40e-6):
+    show(f"C8 10 uF without D5, lag {lag * 1e6:.0f} us", avss_peak(lag, 10e-6, False), "V", "the first design")
+for lag, text in ((20e-6, "lag 20 us"), (40e-6, "lag 40 us"), (1, "-2V5 never starts")):
+    v = avss_peak(lag, 47e-6 * 0.8)
+    show(f"C8 47 uF -20 % with D5, {text}", v, "V", "", v < 0.2)
+
 print("\nInput range and resolution (SBAS499C eq. 8 and eq. 4 p.23)")
 fs_v = 4.5 / GAIN
 lsb = 2 * 4.5 / GAIN / 2**24
@@ -118,6 +144,8 @@ for name, i_f in single.items():
 show("same worst case with 100k instead of 160k", v_all / (99e3 * 1.125) * 1e6, "uA", "why R is 160k")
 touch = (bat + span_max / 2) / rb + 8 * (bat - span_max / 2 - 0.3) / r     # other inputs clamp at AVDD + 0.3 V
 show("+BATT touches electrode-side copper", touch * 1e6, "uA", "single fault, NOT covered by R: prevented only by spacing")
+touch3 = (3.045 + span_max / 2) / rb + 8 * max(0, 3.045 - span_min / 2 - 0.3) / r
+show("+3V0 touches electrode-side copper", touch3 * 1e6, "uA", "so the 2.0 mm rule covers battery-side nets", touch3 < LIMIT_SFC)
 show("lead-off source set to 24 uA (+20 %) by mistake", min(28.8e-6, span_max / one_vs_rest) * 1e6, "uA",
      "above the 10 uA normal limit: firmware must block it")
 show("lead-off source at 6 nA (+20 %)", 7.2e-3, "uA", "limit 10", 7.2e-9 < LIMIT_NC)
@@ -131,7 +159,7 @@ show("SPI time per sample at 2 MHz", 216 / 2e6 * 1e6, "us", "of 4000 us", 216 / 
 
 print("\nPower")
 budget = {"ADC analogue, both rails (7.14 mA each)": 14.28, "LM27762 quiescent": 0.39, "ADC digital": 1.0,
-          "nRF52840 average (estimate, not measured)": 4.0, "LED on": 1.0, "three pull-downs held high": 0.9}
+          "nRF52840 average (estimate, not measured)": 4.0, "LED on": 1.0, "D5 reverse current (25 C maximum at 5 V)": 1.0, "three pull-downs held high": 0.9}
 total = sum(budget.values())
 for name, ma in budget.items():
     show(name, ma, "mA")

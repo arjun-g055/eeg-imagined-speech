@@ -2316,7 +2316,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "00be4b83-486b-552e-8642-cc73f2d04c61")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR039"
 			(at 140.97 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -2368,12 +2368,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "628f37e8-4c85-5c9e-b39b-f3d16d4c7398")
+			(uuid "cf7f5eb9-f30d-5ebd-9f16-60895fda1446")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/cc388ecb-a627-568b-9021-3f780e5f0e21"
-					(reference "#PWR038")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -2614,7 +2614,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "15e49feb-6220-583d-89ab-6ddb56ac7052")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR038"
 			(at 140.97 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -2666,12 +2666,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8740229f-a599-5a16-9e28-250c85e31f08")
+			(uuid "628f37e8-4c85-5c9e-b39b-f3d16d4c7398")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/cc388ecb-a627-568b-9021-3f780e5f0e21"
-					(reference "#PWR037")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -3832,7 +3832,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a2595158-f213-548f-9e66-3759acd92b0f")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR036"
 			(at 77.47 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -3884,12 +3884,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "49e9bf03-e421-5b05-b195-05a4a493d864")
+			(uuid "9a06b89a-2f64-5039-8c0b-095d77334266")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/cc388ecb-a627-568b-9021-3f780e5f0e21"
-					(reference "#PWR035")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -4130,7 +4130,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b814fdbf-eb74-587a-ad05-57e5608a5b75")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR037"
 			(at 140.97 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -4182,12 +4182,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9a06b89a-2f64-5039-8c0b-095d77334266")
+			(uuid "8740229f-a599-5a16-9e28-250c85e31f08")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/cc388ecb-a627-568b-9021-3f780e5f0e21"
-					(reference "#PWR036")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)

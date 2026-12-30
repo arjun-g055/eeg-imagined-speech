@@ -23,7 +23,7 @@ TI = "https://www.ti.com/lit/ds/symlink/{}.pdf"
 
 # kind: (symbol, value, footprint, manufacturer, MPN, LCSC number, datasheet; passives link their LCSC page)
 KIND = {
-    "R_4R7": ("Device:R", "4.7", R06, UNI, "0603WAF470KT5E", "C23164"),
+    "R_4R7": ("Device:R", "4.7", R06, "Vishay", "CRCW06034R70FKEA", "C844794"),
     "R_49R9": ("Device:R", "49.9", R06, UNI, "0603WAF499JT5E", "C23185"),
     "R_1K": ("Device:R", "1k", R06, UNI, "0603WAF1001T5E", "C21190"),
     "R_10K": ("Device:R", "10k", R06, UNI, "0603WAF1002T5E", "C25804"),
@@ -34,11 +34,14 @@ KIND = {
     "C_220P": ("Device:C", "220pF C0G", C06, SAM, "CL10C221JB8NNNC", "C27675"),
     "C_10N": ("Device:C", "10nF C0G", C06, "Murata", "GRM1885C1H103JA01D", "C85973"),
     "C_100N": ("Device:C", "100nF", C06, "YAGEO", "CC0603KRX7R9BB104", "C14663"),
-    "C_1U": ("Device:C", "1uF", C06, SAM, "CL10A105KB8NNNC", "C15849"),
+    "C_1U": ("Device:C", "1uF", C06, SAM, "CL10A105KA8NNNC", "C5673"),
     "C_2U2": ("Device:C", "2.2uF", C06, SAM, "CL10A225KO8NNNC", "C23630"),
     "C_4U7": ("Device:C", "4.7uF", C06, SAM, "CL10A475KO8NNNC", "C19666"),
     "C_10U": ("Device:C", "10uF", "Capacitor_SMD:C_0805_2012Metric", SAM, "CL21A106KAYNNNE", "C15850"),
-    "C_100U": ("Device:C", "100uF", "Capacitor_SMD:C_1206_3216Metric", SAM, "CL31A107MQHNNNE", "C15008"),
+    "C_47U": ("Device:C", "47uF", "Capacitor_SMD:C_1206_3216Metric", SAM, "CL31A476MPHNNNE", "C96123"),
+    "C_100U": ("Device:C_Polarized", "100uF tantalum", "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B", "Kyocera AVX",
+               "TAJB107K006RNJ", "C16133", "https://datasheets.kyocera-avx.com/TAJ.pdf"),
+    "SCHOTTKY": ("Device:D_Schottky", "BAT60A", "Diode_SMD:D_SOD-323", "Infineon", "BAT60AE6327", "C513277"),
     "ADC": ("Analog_ADC:ADS1299", "ADS1299IPAGR", "Package_QFP:TQFP-64_10x10mm_P0.5mm", "Texas Instruments",
             "ADS1299IPAGR", "C476817", TI.format("ads1299")),
     "PUMP": ("Regulator_SwitchedCapacitor:LM27762", "LM27762", "Package_SON:WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65",
@@ -52,7 +55,7 @@ KIND = {
     "PFET": ("Transistor_FET:AO3401A", "AO3401A", "Package_TO_SOT_SMD:SOT-23", "Alpha & Omega Semiconductor", "AO3401A",
              "C15127", "https://www.aosmd.com/res/data_sheets/AO3401A.pdf"),
     "PTC": ("Device:Polyfuse", "0.2A hold", "Fuse:Fuse_1206_3216Metric", "Littelfuse", "1206L020YR", "C207035"),
-    "SW": ("Switch:SW_SPDT", "POWER", "Button_Switch_SMD:SW_SPDT_PCM12", "C&K", "PCM12SMTR", "C221841"),
+    "SW": ("Switch:SW_SPDT", "POWER", "Button_Switch_SMD:SW_SPDT_CK_JS102011SAQN", "C&K", "JS102011SAQN", "C221660"),
     "LED": ("Device:LED", "STATUS", "LED_SMD:LED_0603_1608Metric", "Everlight", "19-217/G7C-AN1P2/6T", "C2986030",
             "https://www.everlighteurope.com/custom/files/datasheets/DSE-0014851.pdf"),
     "J_BAT": ("Connector_Generic:Conn_01x02", "1S LiPo", "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal", "JST",
@@ -66,12 +69,12 @@ KIND = {
 PARTS = {
     "J1": "J_BAT", "F1": "PTC", "Q1": "PFET", "S1": "SW", "R1": "R_100K", "C1": "C_10U",
     "U2": "PUMP", "C2": "C_4U7", "C3": "C_1U", "C4": "C_4U7", "C5": "C_2U2", "C6": "C_2U2",
-    "R2": "R_110K", "R3": "R_100K", "R4": "R_110K", "R5": "R_100K", "R6": "R_4R7", "R7": "R_4R7", "C7": "C_10U", "C8": "C_10U",
+    "R2": "R_110K", "R3": "R_100K", "R4": "R_110K", "R5": "R_100K", "R6": "R_4R7", "R7": "R_4R7", "C7": "C_10U", "C8": "C_47U", "D5": "SCHOTTKY",
     "U3": "LDO", "C9": "C_1U", "C10": "C_10U",
     "J2": "J_ELEC", "D1": "ESD", "D2": "ESD", "D3": "ESD", "R20": "R_160K", "R21": "R_160K",
     **{f"R{n}": "R_160K" for n in range(11, 20)}, **{f"C{n}": "C_220P" for n in range(21, 29)},
     "U1": "ADC", "R10": "R_1M", "C12": "C_10N", **{f"R{n}": "R_10K" for n in range(22, 31)},
-    "R31": "R_49R9", "R32": "R_49R9", "R33": "R_49R9",
+    "R31": "R_49R9", "R32": "R_49R9", "R33": "R_49R9", "R35": "R_100K", "R36": "R_100K", "R37": "R_100K",
     "C31": "C_100U", "C32": "C_1U", "C33": "C_1U", "C34": "C_100N", "C35": "C_1U", "C36": "C_10U", "C37": "C_100N",
     "C38": "C_1U", "C39": "C_100N", "C40": "C_1U", "C41": "C_100N", "C42": "C_1U", "C43": "C_100N", "C44": "C_100N",
     "C45": "C_1U", "C46": "C_100N", "C47": "C_100N",
@@ -165,7 +168,10 @@ def power_sheet(d):
         cx, cy = s.pin("C6", 1)
         s.wire((cx, cy), (cx, cy - 1.27), (cx + 10.16, cy - 1.27)), s.power("GND", cx + 10.16, cy - 1.27)
         e = s.pin("R7", 2)
-        s.wire(e, (e[0] + 27.94, yn)), s.power("-2V5", e[0] + 27.94, yn), s.power("PWR_FLAG", e[0] + 17.78, yn)
+        s.wire(e, (e[0] + 55.88, yn)), s.power("-2V5", e[0] + 55.88, yn), s.power("PWR_FLAG", e[0] + 45.72, yn)
+        put(s, "D5", e[0] + 30.48, yn - 6.35, rot=270), s.wire(s.pin("D5", "A"), (e[0] + 30.48, yn))
+        cx, cy = s.pin("D5", "K")
+        s.wire((cx, cy), (cx, cy - 1.27), (cx + 10.16, cy - 1.27)), s.power("GND", cx + 10.16, cy - 1.27)
         put(s, "C8", e[0] + 7.62, yn - 6.35), s.wire(s.pin("C8", 2), (e[0] + 7.62, yn))
         cx, cy = s.pin("C8", 1)
         s.wire((cx, cy), (cx, cy - 1.27), (cx + 10.16, cy - 1.27)), s.power("GND", cx + 10.16, cy - 1.27)
@@ -175,7 +181,8 @@ def power_sheet(d):
         s.stub("C4", 1, 2.54, power="GND")
         s.note("Vout+ = 1.2 V x (1 + 110k/100k) = +2.52 V.  Vout- = -1.22 V x (1 + 110k/100k) = -2.56 V.\n"
                "R6, R7 with C7, C8 filter charge-pump ripple and give a place to measure rail current (4.7 mV per mA).\n"
-               "Body, ground and ESD clamps sit at 0 V, midway between the rails.", 27.94, 165.1, 1.0)  # fmt: skip
+               "Body, ground and ESD clamps sit at 0 V, midway between the rails.\n"
+               "-2V5 starts after +2V5. C8 and D5 stop it rising more than 0.2 V above GND (SBAS499C section 7.1).", 27.94, 165.1, 1.0)  # fmt: skip
     with s.block("FEEDBACK DIVIDERS (at U2)"):
         put(s, "R2", 30.48, 200.66), put(s, "R3", 30.48, 213.36)
         tee(s, "R2", "VPOS_RAW", "label")
@@ -351,7 +358,13 @@ def adc_sheet(d):
         s.wire(b, (b[0] + 2.54, b[1])), s.hlabel("SPI_MISO", b[0] + 2.54, b[1], shape="output")
         s.note("CLKSEL high selects the internal 2.048 MHz clock. PWDN, RESET and START are held low until the MCU drives them\n"
                "(power-up sequence, SBAS499C section 11.1).", 40.64, 274.32, 1.0)  # fmt: skip
-    s.arrange()
+    with s.block("SPI IDLE LEVELS UNTIL FIRMWARE RUNS"):
+        put(s, "R35", 40.64, 299.72), tee(s, "R35", "+3V0")
+        x, y = s.pin("R35", 2)
+        s.wire((x, y), (x, y + 2.54), (x + 2.54, y + 2.54)), s.label("nCS", x + 2.54, y + 2.54)
+        for ref, net, x in (("R36", "ADC_SCLK", 60.96), ("R37", "ADC_DIN", 81.28)):
+            put(s, ref, x, 299.72), tee(s, ref, net, "label"), s.stub(ref, 2, 2.54, power="GND")
+    s.arrange(layout=[["ADS1299", ["VREFP", "SPI IDLE"]], ["SUPPLY", "LOGIC"]])
     return s
 
 
@@ -397,6 +410,7 @@ def mcu_sheet(d):
         s.wire(s.pin("R34", 2), s.pin("D4", "A")), s.label("LED_A", s.pin("R34", 2)[0], a[1])
         k = s.pin("D4", "K")
         s.wire(k, (k[0] + 2.54, k[1]), (k[0] + 2.54, k[1] + 2.54)), s.power("GND", k[0] + 2.54, k[1] + 2.54)
+        s.note("Mark the cathode (pad 1) on the silkscreen:\nEverlight numbers the anode as terminal 1.", 215.9, 93.98, 1.0)
     with s.block("SWD: BENCH USE ONLY, NEVER WHILE WORN"):
         put(s, "J3", 228.6, 124.46)
         s.stub("J3", 1, 2.54, power="+3V0")
