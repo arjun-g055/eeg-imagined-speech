@@ -55,11 +55,11 @@ def fit(name, X, y, train, val, seed, device, batch_size, max_epochs, patience):
             loss = cross_entropy(net(data["train"][batch]), target["train"][batch])
             loss.backward()
             optimiser.step()
-            total += loss.item() * len(batch)
+            total += loss.detach() * len(batch)  # read once per epoch: each read waits for the GPU
         out = logits(net, data["val"])
         val_loss = cross_entropy(out, target["val"]).item()
         val_bacc = balanced_accuracy_score(y[val], out.argmax(1).cpu().numpy())
-        history.append((epoch, total / len(train), val_loss, val_bacc))
+        history.append((epoch, float(total) / len(train), val_loss, val_bacc))
         if val_loss < best_loss:
             best_loss, best_epoch, best_state = val_loss, epoch, copy.deepcopy(net.state_dict())
         elif epoch - best_epoch >= patience:

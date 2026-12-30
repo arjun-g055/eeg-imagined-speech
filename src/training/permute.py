@@ -4,6 +4,7 @@ uv run python -m src.training.permute --split within --condition inner
 
 Writes results/permutations/<run_id>.csv (permutation, subject, bacc). Every fold is refitted, including the choice of
 C. The observed score comes from results/predictions/<run_id>.csv, so p = (1 + #(null >= observed)) / (1 + n).
+Words were balanced within each run, so shuffling within a session gives a close, not an exact, p-value.
 """
 
 import argparse
@@ -42,7 +43,7 @@ def main(argv=None, out=run.ROOT):
     a = run.parse(["--model", "bandpower_lr", "--split", args.split, "--condition", args.condition])
     X, meta, info = run.load_data(a)
     folds = make_folds(meta, a.split)
-    check_folds(folds, meta, a.split)
+    check_folds(folds, meta, a.split, X)
     features = log_bandpower(X, info["sfreq"])
     path = out / "results/permutations" / f"{run.run_id(a)}.csv"
     done = [pd.read_csv(path)] if path.exists() else []

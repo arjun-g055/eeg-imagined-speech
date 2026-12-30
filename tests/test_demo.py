@@ -2,12 +2,14 @@
 
 from pathlib import Path
 
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from demo import stream
+from demo import stream, train
 from src.preprocessing.events import SFREQ_RAW, bdf_path
 from src.preprocessing.loader import WINDOWS, WORDS, CausalFilter, load_trials
 
@@ -63,6 +65,21 @@ def test_phase_and_latency():
     assert ("cue on screen", "derecha") in seen and ("rest", "izquierda") in seen
     assert ("action", "abajo") in seen and ("relax", "abajo") not in seen
     assert len(replay.inference_ms) == 4 and min(replay.filter_ms) > 0
+
+
+def test_inner_demo_waits_for_the_primary_runs(tmp_path):
+    names = [f"{m}__{s}__inner__action__eeg" for m in ("bandpower_lr", "eegnet", "eegtcnet") for s in ("within", "loso")]
+    (tmp_path / "results/predictions").mkdir(parents=True)
+    for name in names:
+        assert not train.primary_runs_complete(tmp_path)
+        folder = tmp_path / "experiments" / name
+        folder.mkdir(parents=True)
+        (tmp_path / f"results/predictions/{name}.csv").touch()
+        (folder / "splits.json").write_text(json.dumps([{}, {}]))
+        (folder / "config.json").write_text(json.dumps({"seeds": [0], "fits": [{}]}))  # one of two fits
+        assert not train.primary_runs_complete(tmp_path)
+        (folder / "config.json").write_text(json.dumps({"seeds": [0], "fits": [{}, {}]}))
+    assert train.primary_runs_complete(tmp_path)
 
 
 def test_speech_does_not_crash_without_say(monkeypatch):

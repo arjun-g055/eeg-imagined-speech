@@ -16,18 +16,36 @@ from scipy.stats import binomtest
 from sklearn.metrics import log_loss
 
 from demo.stream import CHECKPOINTS
+from src.models.networks import NETWORKS
 from src.preprocessing.loader import load_trials
 from src.training import deep
+from src.training.run import ROOT
 from src.training.splits import check_folds, make_folds
 
 MODEL, SUBJECT, SESSION, SEED = "eegtcnet", 1, 1, 0
 
 
+def primary_runs_complete(root=ROOT):
+    """True once every primary run on inner speech has all its fits and predictions."""
+    for model in ("bandpower_lr", *NETWORKS):
+        for split in ("within", "loso"):
+            name = f"{model}__{split}__inner__action__eeg"
+            config, folds = (root / "experiments" / name / f for f in ("config.json", "splits.json"))
+            if not (config.exists() and folds.exists() and (root / f"results/predictions/{name}.csv").exists()):
+                return False
+            config = json.loads(config.read_text())
+            if len(config["fits"]) != len(json.loads(folds.read_text())) * len(config["seeds"]):
+                return False
+    return True
+
+
 def main(condition):
+    if condition == "inner" and not primary_runs_complete():
+        raise SystemExit("refused: this scores inner-speech test data, so the primary runs must be complete first")
     X, meta, _ = load_trials("causal", condition, [SUBJECT])
     y = meta["label"].to_numpy()
     folds = make_folds(meta, "within")
-    check_folds(folds, meta, "within")
+    check_folds(folds, meta, "within", X)
     fold = next(f for f in folds if f["fold"] == f"sub-{SUBJECT:02d}_ses-{SESSION:02d}")
     net, (mean, std), history = deep.fit(
         MODEL, X, y, fold["train"], fold["val"], SEED, "cpu", **deep.SETTINGS["within"]

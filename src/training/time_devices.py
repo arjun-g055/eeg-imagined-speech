@@ -1,6 +1,6 @@
 """Time one training epoch per network, batch size and device on random input of the real shape.
 
-Writes experiments/device_timing.csv. Random input is used only for speed; nothing is decoded here.
+Updates experiments/device_timing.csv and keeps its rows for the original Braindecode layers. Random input is used only for speed; nothing is decoded here.
 """
 
 import time
@@ -40,5 +40,8 @@ if __name__ == "__main__":
         for d in ("cpu", "mps")
     ]
     table = pd.DataFrame(rows).assign(torch=torch.__version__, cpu_threads=torch.get_num_threads())
+    table = table.assign(layers="matmul")
+    old = pd.read_csv("experiments/device_timing.csv")
+    table = pd.concat([old[old["layers"] == "original"], table])
     table.to_csv("experiments/device_timing.csv", index=False)
     print(table.to_string(index=False))

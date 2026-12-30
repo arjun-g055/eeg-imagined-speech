@@ -2,7 +2,7 @@
 
 uv run python -m src.evaluation.metrics
 
-Writes per_subject.csv, per_class.csv, summary.csv, confusion.csv, reliability.csv and stats.json in results/.
+Writes to results/: per_subject, per_class, summary, confusion, reliability, controls and twins (.csv) and stats.json.
 The unit of analysis is the participant: a participant's score is the mean over folds and seeds.
 """
 
@@ -19,6 +19,10 @@ WORDS = ("arriba", "abajo", "derecha", "izquierda")
 P = ["p0", "p1", "p2", "p3"]
 MODELS, SPLITS = ("bandpower_lr", "eegnet", "eegtcnet"), ("within", "loso")
 CHANCE, SCORE = 0.25, "balanced_accuracy"
+# Methodology Part 2, amendment 10.
+LIMIT = ("Each word was always cued by the same arrow direction, so no score here can separate inner speech from remembering, "
+         "imagining or attending to a direction. The strongest possible statement is that the cued word/direction was "
+         "classified above chance while the participant was asked to say the word silently.")  # fmt: skip
 
 
 def describe(run_id):
@@ -117,7 +121,7 @@ def main(root=ROOT):
         summary.append({"run_id": run_id} | describe(run_id) | {
             "n_subjects": len(s), "n_trials": pred["trial_id"].nunique(), "n_seeds": pred["seed"].nunique(),
             "mean": s.mean(), "ci_low": low_high[0], "ci_high": low_high[1], "sd": s.std(), "min": s.min(), "max": s.max(),
-            "n_above_chance": int((s > CHANCE + 1e-9).sum()), "p_above_chance": signed_rank_p(s.to_numpy() - CHANCE, "greater"),
+            "n_above_chance": int((s > CHANCE + 1e-9).sum()), "p_above_chance": signed_rank_p(s.to_numpy() - CHANCE, "greater") if len(s) > 5 else None,
             "seed_min": by_seed.min(), "seed_max": by_seed.max(),
         } | means[["accuracy", "macro_precision", "macro_recall", "macro_f1"]].mean().to_dict() | fit)  # fmt: skip
         confusion.append(pd.crosstab(pred["y_true"], pred["y_pred"]).reindex(index=range(4), columns=range(4), fill_value=0)
@@ -149,29 +153,47 @@ def main(root=ROOT):
     if complete:
         for r, p in zip(primary, holm([v["p"] for v in primary.values()])):
             primary[r]["p_holm"] = p
-    controls, needs_seeds = [], []
+    # Every score next to every control, without a verdict (methodology Part 2, amendment 9). Controls that exist only for
+    # logistic regression are repeated for the networks; run_id shows which model made them.
+    beside, differences = [], []
     for model in MODELS:
         for split in SPLITS:
-            ref = name(model, split)
-            others = [name(model, split, tail="__shuffled"), name(model, split, "late_action")]
-            if model == "bandpower_lr":
-                others += [name(model, split, w) for w in ("precue", "cue")]
-                others += [name(model, split, picks=p) for p in ("eog", "emg", "eeg-noflag", "eeg64", "eeg32", "eeg16", "eeg8")]
-            if ref in rows:
-                controls += [compare(scores, o, ref) for o in others if o in rows]
-            # Methodology Part 2, amendment 1.
-            if complete:
-                late = rows.get(name(model, split, "late_action"))
-                primary[ref]["late_action_p_uncorrected"] = late and late["p_above_chance"]
-                above = primary[ref]["p_holm"] < 0.05
-                primary[ref]["may_be_called_possible_decoding"] = bool(above and late and late["p_above_chance"] < 0.05)
-                if above and model != "bandpower_lr":
-                    needs_seeds.append(f"{model} {split}")
+            ref, lr = name(model, split), "bandpower_lr"
+            controls = {
+                "primary": ref, "before cue": name(lr, split, "precue"), "cue on screen": name(lr, split, "cue"),
+                "late_action 1.5-3.5 s": name(model, split, "late_action"), "end_action 2.5-3.5 s": name(model, split, "end_action"),
+                "EOG band power": name(lr, split, picks="eog"), "signed EOG, cue": name("signed_eog_lr", split, "cue", "eog"),
+                "signed EOG, action": name("signed_eog_lr", split, picks="eog"),
+                "signed EOG, late_action": name("signed_eog_lr", split, "late_action", "eog"),
+                "mouth EMG": name(lr, split, picks="emg"), "shuffled labels": name(model, split, tail="__shuffled"),
+                "without EMG-flagged trials": name(lr, split, picks="eeg-noflag"),
+                "applied to visualized trials": f"{model}__{split}__visualized__action__eeg-from-inner",
+            }  # fmt: skip
+            for control, run_id in controls.items():
+                if run_id in rows:
+                    r = rows[run_id]
+                    beside.append({"model": model, "split": split, "control": control, "run_id": run_id, "mean": r["mean"],
+                                   "ci_low": r["ci_low"], "ci_high": r["ci_high"], "n_above_chance": r["n_above_chance"],
+                                   "p_uncorrected": r["p_above_chance"]})  # fmt: skip
+                    if ref in rows and run_id != ref:
+                        differences.append({"model": model, "split": split} | compare(scores, run_id, ref))
+    pd.DataFrame(beside).to_csv(results / "controls.csv", index=False, float_format="%.6g")
+    # Amendments 5 and 11: four participants only, so the scores are shown side by side and not tested.
+    twins = []
+    for model in MODELS:
+        runs = {"all": name(model, "loso"), "without_twin": name(model, "loso", picks="eeg-notwin"),
+                "without_other": name(model, "loso", picks="eeg-noother")}  # fmt: skip
+        if all(r in rows for r in runs.values()):
+            side = pd.DataFrame({k: scores[r] for k, r in runs.items()}).dropna()
+            side.loc["mean"] = side.mean()
+            twins.append(side.rename_axis("subject").reset_index().assign(model=model))
+    if twins:
+        pd.concat(twins).to_csv(results / "twins.csv", index=False, float_format="%.6g")
     stats = {
         "primary_tests": primary,
         "primary_test_note": "one-sided Wilcoxon signed-rank against 0.25 over participants, Holm over the six tests"
         if complete else "INCOMPLETE: Holm correction needs all six primary runs",
-        "controls_vs_primary": controls, "needs_seeds_1_2": needs_seeds, "training": training,
+        "wording_limit": LIMIT, "controls_minus_primary": differences, "training": training,
     }  # fmt: skip
     (results / "stats.json").write_text(json.dumps(stats, indent=1))
     return tables, stats

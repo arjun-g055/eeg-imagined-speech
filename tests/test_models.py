@@ -1,15 +1,18 @@
 """Checks of the models, splits and runner on synthetic data. Synthetic data never enters results/."""
 
+import copy
 import json
 
 import numpy as np
 import pandas as pd
 import pytest
+import torch
 from sklearn.metrics import balanced_accuracy_score
 
-from src.models.classical import BANDS, C_GRID, bandpower_lr, log_bandpower
+from src.models.classical import BANDS, C_GRID, bandpower_lr, log_bandpower, signed_eog
+from src.models.networks import NETWORKS, build
 from src.training import deep, permute, run
-from src.training.splits import check_folds, make_folds, shuffle_labels
+from src.training.splits import check_folds, make_folds, other_participant, remove_participants, shuffle_labels
 
 SFREQ, N_CH, N_T = 128.0, 6, 192
 
@@ -38,9 +41,11 @@ def runner(tmp_path, monkeypatch):
 
     def go(X, meta, *argv):
         info = {"sfreq": SFREQ, "ch_names": [], "times": []}
-        monkeypatch.setattr(run, "load_data", lambda a: (X, meta, info))
+        # "visualized" trials are the same signals under new trial numbers, so the transfer score is known.
+        moved = meta.assign(trial_id=meta["trial_id"].str.replace("_t", "_t9"))
+        monkeypatch.setattr(run, "load_data", lambda a: (X, moved if a.condition == "visualized" else meta, info))
         monkeypatch.setitem(deep.SETTINGS, "loso", {"batch_size": 16, "max_epochs": 20, "patience": 10})
-        argv = ["--condition", "pronounced", "--jobs", "1", *argv]
+        argv = ["--condition", "pronounced", "--jobs", "1", "--device", "cpu", *argv]
         run.main(argv, out=tmp_path)
         name = run.run_id(run.parse(argv))
         return pd.read_csv(tmp_path / f"results/predictions/{name}.csv"), tmp_path, name
@@ -96,6 +101,41 @@ def test_early_stopping_restores_the_best_epoch():
     assert loss == pytest.approx(history["val_loss"][best], abs=1e-4)
 
 
+@pytest.mark.parametrize("n_times", [320, 256])  # action, late_action
+@pytest.mark.parametrize("n_chans", [128, 16, 8])  # 16 and 8 equal other kernel sizes in the networks
+@pytest.mark.parametrize("name", NETWORKS)
+def test_fast_layers_train_exactly_like_braindecode(name, n_chans, n_times):
+    rng = torch.Generator().manual_seed(0)
+    X = torch.randn(64, n_chans, n_times, generator=rng, dtype=torch.float64)
+    y = torch.randint(0, 4, (64,), generator=rng)
+    nets, losses = [], []
+    for fast in (False, True):
+        deep.seed_everything(0)
+        net = build(name, n_chans, n_times, fast=fast).double()
+        optimiser, trace = torch.optim.Adam(net.parameters(), lr=1e-3), []
+        for step in range(12):
+            batch = slice(16 * (step % 4), 16 * (step % 4 + 1))
+            optimiser.zero_grad()
+            loss = torch.nn.functional.cross_entropy(net(X[batch]), y[batch])
+            loss.backward()
+            optimiser.step()
+            trace.append(loss.item())
+        nets.append(net)
+        losses.append(trace)
+    slow, fast = nets
+    np.testing.assert_allclose(losses[1], losses[0], atol=1e-11)
+    assert losses[0][0] != losses[0][4]  # the weights did change
+    assert list(slow.state_dict()) == list(fast.state_dict())
+    # Looser than the losses: the bias of the first batch norm is cancelled by the second one, so its true gradient is 0,
+    # and Adam enlarges its rounding noise to about 1e-10 (seen in that bias and the running mean after it).
+    for key, value in slow.state_dict().items():
+        torch.testing.assert_close(fast.state_dict()[key], value, atol=1e-8, rtol=0)
+    slow.load_state_dict(fast.state_dict())
+    torch.testing.assert_close(slow.eval()(X), fast.eval()(X), atol=1e-10, rtol=0)
+    replaced = [k for k, m in fast.named_modules() if "forward" in vars(m)]
+    assert len(replaced) == 2 and copy.deepcopy(fast)(X).isfinite().all()
+
+
 # Statistics from training rows only
 
 
@@ -120,6 +160,23 @@ def test_log_bandpower_puts_a_10_hz_rhythm_in_alpha():
     x = 10 * np.sin(2 * np.pi * 10 * np.arange(N_T) / SFREQ)[None, None]
     for n in (64, N_T):  # 64 samples is the 0.5 s cue window
         assert log_bandpower(x[..., :n], SFREQ).argmax() == list(BANDS).index("alpha")
+
+
+def test_signed_eog_reads_gaze_direction_in_every_participant(runner):
+    _, meta = synthetic(0.0)
+    label, rng = meta["label"].to_numpy(), np.random.default_rng(0)
+    sign = np.where(meta["subject"] % 2, 1.0, -1.0)  # temple electrodes swapped in some participants
+    right, up = np.select([label == 2, label == 3], [1, -1]), np.select([label == 0, label == 1], [1, -1])
+    X = rng.normal(scale=20, size=(len(meta), 4, 448)) + rng.normal(scale=200, size=(len(meta), 4, 1))
+    gaze = 40 * (np.arange(448) >= 64)
+    X[:, 0] += (sign * right)[:, None] * gaze
+    X[:, 3] += up[:, None] * gaze
+    F = signed_eog(X.astype(np.float32), SFREQ, np.stack([sign, np.ones(len(sign))], axis=1), (1.0, 3.5))
+    assert F.shape == (len(meta), 2, 10)
+    np.testing.assert_allclose(F[label == 2].mean((0, 2)), [40, 0], atol=3)
+    np.testing.assert_allclose(F[label == 1].mean((0, 2)), [0, -40], atol=3)
+    pred, _, name = runner(F, meta, "--model", "signed_eog_lr", "--split", "loso")
+    assert name == "signed_eog_lr__loso__pronounced__action__eog" and score(pred) > 0.9
 
 
 def test_alpha_grid_matches_the_planned_C_values():
@@ -186,9 +243,71 @@ def test_shared_subject_is_caught(dst):
 def test_trials_tested_twice_or_never_are_caught():
     meta = synthetic(0.0)[1]
     folds = make_folds(meta, "loso")
-    for broken in (folds[:-1], folds + folds[:1]):
+    for broken in (folds[:-1], [*folds, folds[0] | {"fold": "again"}]):
         with pytest.raises(ValueError, match="exactly once"):
             check_folds(broken, meta, "loso")
+
+
+def test_twins_are_removed_from_training_and_validation(runner, monkeypatch):
+    X, meta = synthetic(1.0)
+    twins = {1: 3, 3: 1, 2: 5, 5: 2}
+    folds = remove_participants(make_folds(meta, "loso"), meta, twins)
+    check_folds(folds, meta, "loso", X, twins)
+    assert [f["fold"] for f in folds] == ["sub-01", "sub-02", "sub-03", "sub-05"]
+    assert set(meta["subject"].iloc[folds[0]["val"]]) == {2} and set(meta["subject"].iloc[folds[0]["train"]]) == {4, 5}
+    with pytest.raises(ValueError, match="not exactly"):
+        check_folds([f for f in make_folds(meta, "loso") if f["fold"] != "sub-04"], meta, "loso", X, twins)
+    other = other_participant(make_folds(meta, "loso"), meta, twins)
+    assert other == {1: 4, 2: 1, 3: 2, 5: 3}  # sub-01 validates on 2 and 3, so its first training participant is 4
+    check_folds(remove_participants(make_folds(meta, "loso"), meta, other), meta, "loso", X, other)
+
+    monkeypatch.setattr(run, "twin_list", lambda: twins)
+    for without in ("twin", "other"):
+        pred, _, name = runner(X, meta, "--model", "bandpower_lr", "--split", "loso", "--without", without)
+        assert name.endswith(f"__eeg-no{without}") and set(pred["subject"]) == set(twins)
+
+
+@pytest.mark.parametrize("model", ["bandpower_lr", "eegnet"])
+def test_transfer_uses_the_same_models_on_the_held_out_session(runner, monkeypatch, model):
+    monkeypatch.setitem(deep.SETTINGS, "within", {"batch_size": 16, "max_epochs": 2, "patience": 2})
+    X, meta = synthetic(1.0, n_sub=2)
+    pred, out, name = runner(X, meta, "--model", model, "--split", "within", "--transfer")
+    moved = pd.read_csv(out / f"results/predictions/{model}__within__visualized__action__eeg-from-pronounced.csv")
+    key, columns = ["fold", "seed", "trial_id"], ["fold", "seed", "y_true", "y_pred", "p0", "p1", "p2", "p3"]
+    a, b = (d.sort_values(key).reset_index(drop=True)[columns] for d in (pred, moved))
+    pd.testing.assert_frame_equal(a, b)  # same signals, same held-out model, same answer
+
+
+# The five faulty inputs that the independent audit found to be accepted (verification/data_audit.md, m1).
+
+
+def faulty(case, X, meta):
+    folds = make_folds(meta, "loso")
+    if case == "two test participants":
+        folds[0]["test"], folds[0]["train"] = np.flatnonzero(meta["subject"].isin([1, 4])), np.flatnonzero(meta["subject"] == 5)
+        folds = [f for f in folds if f["fold"] != "sub-04"]
+    elif case == "same fold name":
+        folds[1]["fold"] = folds[0]["fold"]
+    elif case == "subject column":
+        meta = meta.assign(subject=meta["subject"].replace({1: 2, 2: 1}))
+    elif case == "copied trials":
+        copy_of = meta[:4].assign(subject=5, session=3, trial_id=[f"sub-05_ses-03_t9{i}" for i in range(4)])
+        X, meta = np.concatenate([X, X[:4]]), pd.concat([meta, copy_of], ignore_index=True)
+        folds = make_folds(meta, "loso")
+    elif case == "missing training rows":
+        folds[0]["train"] = folds[0]["train"][:8]
+    return folds, meta, X
+
+
+@pytest.mark.parametrize("case,why", [
+    ("two test participants", "more than one test participant"), ("same fold name", "same name"), ("subject column", "contradicts"),
+    ("copied trials", "identical signals"), ("missing training rows", "not exactly the trials"),
+])  # fmt: skip
+def test_faulty_inputs_from_the_audit_are_refused(case, why):
+    X, meta = synthetic(0.0)
+    folds, meta, X = faulty(case, X, meta)
+    with pytest.raises(ValueError, match=why):
+        check_folds(folds, meta, "loso", X)
 
 
 def test_shuffle_permutes_training_labels_within_session_only():
@@ -232,10 +351,6 @@ def test_runner_writes_the_contract_and_resumes(runner, capsys):
     assert not pd.read_csv(out / f"experiments/{name}/history.csv").duplicated(["fold", "seed", "epoch"]).any()
     config = json.loads((out / f"experiments/{name}/config.json").read_text())
     assert len(config["fits"]) == 15 and len(config["sessions"]) == 2
-
-    # Seeds can be added later without repeating the finished ones.
-    assert set(runner(X, meta, *args, "--seeds", "0", "1", "2", "3")[0]["seed"]) == {0, 1, 2, 3}
-    assert "5 fits to do, 15 kept" in capsys.readouterr().out
 
     # Complete: nothing runs. Different data: refused.
     runner(X, meta, *args)

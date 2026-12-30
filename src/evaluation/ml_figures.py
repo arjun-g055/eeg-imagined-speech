@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.evaluation.metrics import CHANCE, MODELS, P, ROOT, SPLITS, WORDS
+from src.evaluation.metrics import CHANCE, LIMIT, MODELS, P, ROOT, SPLITS, WORDS
 from src.evaluation.signal_figures import BLUES, INK, MUTED, plt
 from src.preprocessing.loader import MONTAGES, SITES_8, load_trials
 
@@ -19,6 +19,7 @@ MODEL_NAME = {"dummy_most_frequent": "most\nfrequent", "dummy_stratified": "rand
               "eegnet": "EEGNet", "eegtcnet": "EEG-\nTCNet"}  # fmt: skip
 SPLIT_NAME = {"within": "Same person, held-out session", "loso": "Held-out person"}
 Y_LABEL = "Balanced accuracy (%)"
+TASK = "Cued word/direction, classified while the participant was asked to say the word silently"
 
 
 class Missing(Exception):
@@ -81,7 +82,7 @@ def model_comparison(res):
         chance_line(ax, label=split == "loso")
         ax.set_title(SPLIT_NAME[split])
     axes[0].set_ylabel(Y_LABEL)
-    return fig, f"Inner speech, `action` window, all 128 electrodes. {KEY} The two panels answer different questions."
+    return fig, f"{TASK}; `action` window, all 128 electrodes. {KEY} The two panels answer different questions."
 
 
 def within_vs_loso(res):
@@ -91,47 +92,87 @@ def within_vs_loso(res):
         chance_line(ax, label=model == MODELS[-1])
         ax.set_title(MODEL_NAME[model].replace("-\n", "-").replace("\n", " "))
     axes[0].set_ylabel(Y_LABEL)
-    return fig, f"Each participant's inner-speech score in both splits, joined by a line. {KEY}"
+    return fig, f"{TASK}. Each participant's score in both splits, joined by a line. {KEY}"
 
 
 def window_controls(res):
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3), sharey=True)
-    labels = ["before\ncue", "cue on\nscreen", "action", "late\naction"]
-    for ax, split in zip(axes, SPLITS):
-        runs = [rid("bandpower_lr", split, window=w) for w in ("precue", "cue", "action", "late_action")]
-        points(ax, res, runs, labels)
-        chance_line(ax, label=split == "loso")
-        ax.set_title(SPLIT_NAME[split])
-    axes[0].set_ylabel(Y_LABEL)
-    return fig, (f"Band power + LR on inner speech by time window: -1.0 to 0.5 s, 0.5 to 1.0 s, 1.0 to 3.5 s and 1.5 to 3.5 s. {KEY} "
+    fig, axes = plt.subplots(2, 2, figsize=(7.2, 5), sharey=True)
+    windows = {"precue": "before\ncue", "cue": "cue on\nscreen", "action": "action",
+               "late_action": "late\naction", "end_action": "end\naction"}
+    sources = (("EEG band power", "bandpower_lr", "eeg", list(windows)), ("Gaze direction", "signed_eog_lr", "eog", list(windows)[1:4]))
+    for row, (source, model, picks, used) in zip(axes, sources):
+        for ax, split in zip(row, SPLITS):
+            points(ax, res, [rid(model, split, window=w, picks=picks) for w in used], [windows[w] for w in used])
+            chance_line(ax, label=split == "loso")
+            ax.set_title(f"{source}: {SPLIT_NAME[split].lower()}")
+        row[0].set_ylabel(Y_LABEL)
+    return fig, (f"{TASK}; by time window: -1.0 to 0.5 s, 0.5 to 1.0 s, 1.0 to 3.5 s, 1.5 to 3.5 s and 2.5 to 3.5 s. Top: band power + LR on EEG. "
+                 f"Bottom: LR on the signed eye-movement signal (EOG), an exploratory control. {KEY} "
                  "Above chance before the cue would mean a leak; above chance during the cue is visual, not speech.")  # fmt: skip
 
 
-def late_action(res):
+def later_windows(res):
     fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.8), sharey=True)
     for row, split in zip(axes, SPLITS):
         for ax, model in zip(row, MODELS):
-            runs = [rid(model, split), rid(model, split, window="late_action")]
-            points(ax, res, runs, ["action", "late action"], connect=True)
+            runs = [rid(model, split, window=w) for w in ("action", "late_action", "end_action")]
+            points(ax, res, runs, ["action", "late", "end"], connect=True)
             chance_line(ax, label=model == MODELS[-1])
             ax.set_title(MODEL_NAME[model].replace("-\n", "-").replace("\n", " ") + f", {split}")
         row[0].set_ylabel(Y_LABEL)
-    return fig, (f"Inner speech with (`action`, from 1.0 s) and without (`late_action`, from 1.5 s) the last 0.1 s of the cue. {KEY} "
-                 "Network `late_action` runs use the seeds given in summary.csv.")  # fmt: skip
+    return fig, (f"{TASK}; windows from 1.0, 1.5 and 2.5 s to 3.5 s. {KEY} The high-pass filter carries the response to the cue past "
+                 "1.5 s, so `late` does not exclude the cue; about 3 % of a constant response is left at 2.5 s. `end` holds only 1 s of "
+                 "data, so chance there is weak evidence.")  # fmt: skip
+
+
+def transfer(res):
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.8), sharey=True)
+    for ax, model in zip(axes, MODELS):
+        runs = [rid(model, "within"), rid(model, "within", "visualized", picks="eeg-from-inner")]
+        points(ax, res, runs, ["silent\nspeech", "visualized\ndirection"], connect=True)
+        chance_line(ax, label=model == MODELS[-1])
+        ax.set_title(MODEL_NAME[model].replace("-\n", "-").replace("\n", " "))
+    axes[0].set_ylabel(Y_LABEL)
+    return fig, (f"Exploratory. Models trained on the silent-speech task, tested on the held-out session's silent-speech trials and, without "
+                 f"retraining, on its trials where the participant pictured the direction. {KEY} Transfer would point to direction, not speech.")  # fmt: skip
 
 
 def artifact_controls(res):
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3), sharey=True)
-    labels = ["EEG", "EEG, no\nflagged", "eye\n(EOG)", "mouth\n(EMG)", "shuffled\nlabels"]
+    labels = ["EEG", "EEG, no\nflagged", "eye\npower", "eye\ndirection", "mouth\nEMG", "shuffled\nlabels"]
     for ax, split in zip(axes, SPLITS):
         runs = [rid("bandpower_lr", split, picks=p) for p in ("eeg", "eeg-noflag", "eog", "emg")]
+        runs.insert(3, rid("signed_eog_lr", split, picks="eog"))
         points(ax, res, runs + [rid("bandpower_lr", split, tail="__shuffled")], labels)
         chance_line(ax, label=split == "loso")
         ax.set_title(SPLIT_NAME[split])
     axes[0].set_ylabel(Y_LABEL)
-    return fig, (f"Band power + LR on inner speech, `action` window, with other inputs. {KEY} `EEG, no flagged` drops the trials "
+    return fig, (f"{TASK}; band power + LR, `action` window, with other inputs. {KEY} `Eye direction` uses the signed EOG "
+                 "time course instead of band power. `EEG, no flagged` drops the trials "
                  "that the dataset authors flagged for mouth EMG. If eye or mouth channels match EEG, the EEG score is not evidence of "
-                 "neural speech decoding.")  # fmt: skip
+                 "a brain signal. The eye channels are referenced to the earlobes and also hold some brain signal, so a match is a "
+                 "warning, not proof, of eye movement.")  # fmt: skip
+
+
+def twin_sensitivity(res):
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.8), sharey=True)
+    for ax, model in zip(axes, MODELS):
+        runs = [rid(model, "loso", picks=p) for p in ("eeg", "eeg-notwin", "eeg-noother")]
+        side = pd.concat([res.scores(r) for r in runs], axis=1).dropna()
+        ax.plot(range(3), side.T.to_numpy(), color="#a3a3a3", lw=1, marker="o", ms=4)
+        ordered = side.iloc[:, -1].sort_values()
+        for _, close in ordered.groupby((ordered.diff() > 1.5).cumsum()):  # one label for points this close
+            ax.annotate(", ".join(f"{s:02d}" for s in close.index), (2, close.mean()), xytext=(6, 0),
+                        textcoords="offset points", va="center", fontsize=7, color=MUTED)  # fmt: skip
+        ax.set_xticks(range(3), ["all", "without\ntwin", "without\nanother"])
+        ax.set_xlim(-0.3, 2.9)
+        ax.grid(axis="x", visible=False)
+        chance_line(ax, label=model == MODELS[-1])
+        ax.set_title(MODEL_NAME[model].replace("-\n", "-").replace("\n", " "))
+    axes[0].set_ylabel(Y_LABEL)
+    return fig, (f"{TASK}; held-out person. The four participants (numbered) who share a word order with another one (the twin): trained on "
+                 "everybody else, without the twin, and without one other participant instead. Dashed line: chance, 25 %. Four people are "
+                 "too few to test.")  # fmt: skip
 
 
 def shuffled_labels(res):
@@ -153,7 +194,7 @@ def ablation(res):
             runs = [rid("bandpower_lr", split, condition, picks="eeg" + (str(n) if n != 128 else "")) for n in sizes]
             points(ax, res, runs, sizes, connect=True)
             chance_line(ax, label=split == "loso")
-            ax.set_title(f"{condition.capitalize()}: {SPLIT_NAME[split].lower()}")
+            ax.set_title(f"{'Silent' if condition == 'inner' else 'Spoken'}: {SPLIT_NAME[split].lower()}")
         row[0].set_ylabel(Y_LABEL)
     for ax in axes[1]:
         ax.set_xlabel("Electrodes (nested sets, chosen by position)")
@@ -178,7 +219,7 @@ def confusion(res):
     for ax in axes[1]:
         ax.set_xlabel("Predicted word")
     fig.colorbar(image, ax=axes, shrink=0.6, label="Share of the true word's trials (%)")
-    return fig, ("Inner speech, `action` window. Rows add up to 100 %. The lower number counts predictions over all participants and seeds, "
+    return fig, (f"{TASK}; `action` window. Rows add up to 100 %. The lower number counts predictions over all participants and seeds, "
                  "so each trial counts once per seed (band power + LR: one seed; networks: three).")  # fmt: skip
 
 
@@ -204,7 +245,7 @@ def learning_curves(res):
         ax.set_xlabel("Epoch")
         ax.xaxis.set_major_locator(plt.MaxNLocator(integer=True))
     axes[0, 0].legend()
-    return fig, ("Inner speech. Median and middle half over folds and seeds, up to the epoch that at least half of the fits reached before early "
+    return fig, (f"{TASK}. Median and middle half over folds and seeds, up to the epoch that at least half of the fits reached before early "
                  "stopping. Dashed line: loss of guessing all four words equally (ln 4 = 1.386). Training loss falling while "
                  "validation loss does not is overfitting.")  # fmt: skip
 
@@ -225,7 +266,7 @@ def reliability(res):
         row[0].set_ylabel("Correct (%)")
     for ax in axes[1]:
         ax.set_xlabel("Highest class probability (%)")
-    return fig, ("Inner speech, pooled over participants and seeds. Points on the dashed line are well calibrated; dot area shows the share of "
+    return fig, (f"{TASK}; pooled over participants and seeds. Points on the dashed line are well calibrated; dot area shows the share of "
                  "trials. ECE: expected calibration error.")  # fmt: skip
 
 
@@ -260,20 +301,21 @@ def example_trials(res):
         bar.grid(axis="y", visible=False)
     axes[1, 0].set_xlabel("Time from concentration onset (s)")
     axes[1, 1].set_xlabel("Probability (%)")
-    return fig, ("Rule: the correct and the wrong test prediction with the highest class probability, among all inner-speech trials of band power "
+    return fig, ("Rule: the correct and the wrong test prediction with the highest class probability, among all silent-speech trials of band power "
                  "+ LR in the held-out-session split. Shown on the 8 electrodes proposed for the hardware; the model used all 128. Shaded: the "
                  "`action` window. High confidence in the wrong trial shows that confidence alone is not evidence.")  # fmt: skip
 
 
-FIGURES = (model_comparison, within_vs_loso, confusion, learning_curves, window_controls, late_action, artifact_controls,
-           shuffled_labels, ablation, reliability, example_trials)  # fmt: skip
+FIGURES = (model_comparison, within_vs_loso, confusion, learning_curves, window_controls, later_windows, artifact_controls,
+           transfer,
+           twin_sensitivity, shuffled_labels, ablation, reliability, example_trials)  # fmt: skip
 
 
 def main(root=ROOT):
     res, out = Results(root), Path(root) / "figures/ml"
     out.mkdir(parents=True, exist_ok=True)
     captions = ["# Decoding figures\n", "Drawn by `src/evaluation/ml_figures.py` from the CSV files in `results/`. "
-                "Research prototype. Not a medical device.\n"]  # fmt: skip
+                "Research prototype. Not a medical device.\n", LIMIT + "\n"]  # fmt: skip
     for draw in FIGURES:
         name = draw.__name__
         try:
@@ -282,12 +324,13 @@ def main(root=ROOT):
             plt.close("all")
             print(f"skipped {name}: no run {run}")
             continue
+        fig.suptitle("Classifying the cued word/direction from recorded EEG", fontsize=9, fontweight="bold")
         fig.savefig(out / f"{name}.png")
         fig.savefig(out / f"{name}.svg", metadata={"Date": None})
         plt.close(fig)
         captions.append(f"**{name}.** {caption}\n")
     (out / "CAPTIONS.md").write_text("\n".join(captions))
-    print(f"{len(captions) - 2} of {len(FIGURES)} figures written")
+    print(f"{len(captions) - 3} of {len(FIGURES)} figures written")
 
 
 if __name__ == "__main__":

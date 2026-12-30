@@ -1,0 +1,114 @@
+{
+ "run_id": "bandpower_lr__loso__pronounced__action__eeg",
+ "model": "bandpower_lr",
+ "split": "loso",
+ "condition": "pronounced",
+ "window": "action",
+ "picks": "eeg",
+ "montage": 128,
+ "exclude_flagged": false,
+ "without_twin": false,
+ "shuffled": false,
+ "filter_config": "model",
+ "seeds": [
+  0
+ ],
+ "n_trials": 1128,
+ "n_channels": 128,
+ "n_times": 320,
+ "sfreq": 128.0,
+ "settings": {
+  "C_grid": [
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ]
+ },
+ "device": "cpu",
+ "threads_per_fit": 1,
+ "packages": {
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "torch": "2.16.0",
+  "braindecode": "2.1.0",
+  "pandas": "3.1.2",
+  "mne": "1.13.2",
+  "python": "3.13.18"
+ },
+ "dataset_checksum_file_sha256": "cede987b3adaf6a53298473c89263f6020ac81a102bfc39928b4ec8be47d95e2",
+ "sessions": [
+  {
+   "started": "2026-12-30T17:16:47",
+   "git_commit": "415f4f047fd57d1991f72d962444a1de8217afe3",
+   "src_uncommitted_changes": true,
+   "src_sha256": "ab6be9e98940705c994d3aec5d8dbf73fde3e782054936d0f186487fe07dff3f",
+   "jobs": 4,
+   "wall_seconds": 39.1
+  }
+ ],
+ "fits": [
+  {
+   "fold": "sub-01",
+   "seed": 0,
+   "C": 0.1,
+   "seconds": 8.312
+  },
+  {
+   "fold": "sub-04",
+   "seed": 0,
+   "C": 1.0,
+   "seconds": 12.618
+  },
+  {
+   "fold": "sub-03",
+   "seed": 0,
+   "C": 0.1,
+   "seconds": 12.655
+  },
+  {
+   "fold": "sub-05",
+   "seed": 0,
+   "C": 1.0,
+   "seconds": 6.863
+  },
+  {
+   "fold": "sub-02",
+   "seed": 0,
+   "C": 0.01,
+   "seconds": 20.703
+  },
+  {
+   "fold": "sub-06",
+   "seed": 0,
+   "C": 0.01,
+   "seconds": 11.988
+  },
+  {
+   "fold": "sub-09",
+   "seed": 0,
+   "C": 1.0,
+   "seconds": 8.775
+  },
+  {
+   "fold": "sub-10",
+   "seed": 0,
+   "C": 0.1,
+   "seconds": 6.009
+  },
+  {
+   "fold": "sub-08",
+   "seed": 0,
+   "C": 0.01,
+   "seconds": 3.326
+  },
+  {
+   "fold": "sub-07",
+   "seed": 0,
+   "C": 0.01,
+   "seconds": 22.991
+  }
+ ]
+}

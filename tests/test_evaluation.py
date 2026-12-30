@@ -13,8 +13,12 @@ ALL_RUNS = (
     [(m, s, "inner", "action", "eeg", "") for m, s in itertools.product(MODELS, metrics.SPLITS)]
     + [(m, s, "inner", "action", "eeg", "__shuffled") for m, s in itertools.product(metrics.MODELS, metrics.SPLITS)]
     + [(m, s, "inner", "late_action", "eeg", "") for m, s in itertools.product(metrics.MODELS, metrics.SPLITS)]
+    + [(m, s, "inner", "end_action", "eeg", "") for m, s in itertools.product(metrics.MODELS, metrics.SPLITS)]
+    + [(m, "within", "visualized", "action", "eeg-from-inner", "") for m in metrics.MODELS]
     + [("bandpower_lr", s, "inner", w, "eeg", "") for s in metrics.SPLITS for w in ("precue", "cue")]
     + [("bandpower_lr", s, "inner", "action", p, "") for s in metrics.SPLITS for p in ("eog", "emg", "eeg-noflag")]
+    + [("signed_eog_lr", s, "inner", w, "eog", "") for s in metrics.SPLITS for w in ("cue", "action", "late_action")]
+    + [(m, "loso", "inner", "action", p, "") for m in metrics.MODELS for p in ("eeg-notwin", "eeg-noother")]
     + [("bandpower_lr", s, c, "action", p, "") for s in metrics.SPLITS for c in ("inner", "pronounced")
        for p in ("eeg", "eeg64", "eeg32", "eeg16", "eeg8")]
 )  # fmt: skip
@@ -40,7 +44,10 @@ def project(tmp_path_factory):
     for model, split, condition, window, picks, tail in ALL_RUNS:
         name = f"{model}__{split}__{condition}__{window}__{picks}{tail}"
         skill = 0.3 if model == "eegnet" and split == "within" and not tail else 0.0
-        predictions(split, skill, 3 if "net" in model else 1, rng).to_csv(root / f"results/predictions/{name}.csv", index=False)
+        pred = predictions(split, skill, 3 if "net" in model else 1, rng)
+        if picks in ("eeg-notwin", "eeg-noother"):
+            pred = pred[pred["subject"].isin([4, 5, 6, 9])]
+        pred.to_csv(root / f"results/predictions/{name}.csv", index=False)
         if "net" in model:
             folder = root / "experiments" / name
             folder.mkdir(parents=True)
@@ -57,12 +64,24 @@ def test_planted_skill_is_the_only_primary_success(project):
     _, tables, stats = project
     primary = stats["primary_tests"]
     assert len(primary) == 6
-    supported = [r for r, v in primary.items() if v["may_be_called_possible_decoding"]]
-    assert supported == ["eegnet__within__inner__action__eeg"] and stats["needs_seeds_1_2"] == ["eegnet within"]
+    supported = [r for r, v in primary.items() if v["p_holm"] < 0.05]
+    assert supported == ["eegnet__within__inner__action__eeg"]
     s = tables["summary"].set_index("run_id")
     assert s.loc[supported[0], "mean"] == pytest.approx(0.3 + 0.7 * 0.25, abs=0.04)
     assert s.loc["dummy_most_frequent__loso__inner__action__eeg", "n_subjects"] == 10
     assert stats["training"][supported[0]]["best_epoch_median"] == 8
+
+
+def test_every_score_stands_next_to_every_control(project):
+    root = project[0]
+    controls = pd.read_csv(root / "results/controls.csv")
+    count = controls.groupby(["model", "split"])["control"].nunique()
+    assert (count.xs("within", level="split") == 13).all() and (count.xs("loso", level="split") == 12).all()
+    own = controls[controls["control"].isin(["primary", "end_action 2.5-3.5 s", "shuffled labels"])]
+    assert all(r.run_id.startswith(r.model) for r in own.itertuples())
+    twins = pd.read_csv(root / "results/twins.csv")
+    assert twins.groupby("model")["subject"].apply(list).tolist() == [["4", "5", "6", "9", "mean"]] * 3
+    assert "possible_decoding" not in (root / "results/stats.json").read_text()
 
 
 def test_scores_follow_the_plan(project):
@@ -113,5 +132,5 @@ def test_all_figures_are_drawn(project, monkeypatch, capsys):
 
     monkeypatch.setattr(ml_figures, "load_trials", fake_trials)
     ml_figures.main(root)
-    assert "11 of 11 figures written" in capsys.readouterr().out
-    assert len(list((root / "figures/ml").glob("*.png"))) == len(list((root / "figures/ml").glob("*.svg"))) == 11
+    assert "13 of 13 figures written" in capsys.readouterr().out
+    assert len(list((root / "figures/ml").glob("*.png"))) == len(list((root / "figures/ml").glob("*.svg"))) == 13

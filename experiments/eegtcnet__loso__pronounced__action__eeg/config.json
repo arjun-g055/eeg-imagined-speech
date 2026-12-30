@@ -1,0 +1,264 @@
+{
+ "run_id": "eegtcnet__loso__pronounced__action__eeg",
+ "model": "eegtcnet",
+ "split": "loso",
+ "condition": "pronounced",
+ "window": "action",
+ "picks": "eeg",
+ "montage": 128,
+ "exclude_flagged": false,
+ "without_twin": false,
+ "shuffled": false,
+ "filter_config": "model",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "n_trials": 1128,
+ "n_channels": 128,
+ "n_times": 320,
+ "sfreq": 128.0,
+ "settings": {
+  "batch_size": 64,
+  "max_epochs": 60,
+  "patience": 10,
+  "optimiser": "Adam",
+  "learning_rate": 0.001
+ },
+ "device": "mps",
+ "threads_per_fit": 1,
+ "packages": {
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "torch": "2.16.0",
+  "braindecode": "2.1.0",
+  "pandas": "3.1.2",
+  "mne": "1.13.2",
+  "python": "3.13.18"
+ },
+ "dataset_checksum_file_sha256": "cede987b3adaf6a53298473c89263f6020ac81a102bfc39928b4ec8be47d95e2",
+ "sessions": [
+  {
+   "started": "2026-12-30T17:30:20",
+   "git_commit": "987b6cb001adaff0eba4b60a406a65790f6cbcfb",
+   "src_uncommitted_changes": true,
+   "src_sha256": "8339e52dfb0a8cc3e3b50bf3738074966ec0d4b5158286e3c76b1b191d052d3a",
+   "jobs": 1,
+   "wall_seconds": 427.0
+  }
+ ],
+ "fits": [
+  {
+   "fold": "sub-01",
+   "seed": 0,
+   "epochs": 37,
+   "best_epoch": 27,
+   "seconds": 22.715
+  },
+  {
+   "fold": "sub-02",
+   "seed": 0,
+   "epochs": 45,
+   "best_epoch": 35,
+   "seconds": 39.886
+  },
+  {
+   "fold": "sub-03",
+   "seed": 0,
+   "epochs": 27,
+   "best_epoch": 17,
+   "seconds": 10.15
+  },
+  {
+   "fold": "sub-04",
+   "seed": 0,
+   "epochs": 11,
+   "best_epoch": 1,
+   "seconds": 4.731
+  },
+  {
+   "fold": "sub-05",
+   "seed": 0,
+   "epochs": 13,
+   "best_epoch": 3,
+   "seconds": 5.262
+  },
+  {
+   "fold": "sub-06",
+   "seed": 0,
+   "epochs": 37,
+   "best_epoch": 27,
+   "seconds": 13.468
+  },
+  {
+   "fold": "sub-07",
+   "seed": 0,
+   "epochs": 32,
+   "best_epoch": 22,
+   "seconds": 11.406
+  },
+  {
+   "fold": "sub-08",
+   "seed": 0,
+   "epochs": 46,
+   "best_epoch": 36,
+   "seconds": 16.363
+  },
+  {
+   "fold": "sub-09",
+   "seed": 0,
+   "epochs": 50,
+   "best_epoch": 40,
+   "seconds": 25.373
+  },
+  {
+   "fold": "sub-10",
+   "seed": 0,
+   "epochs": 31,
+   "best_epoch": 21,
+   "seconds": 22.801
+  },
+  {
+   "fold": "sub-01",
+   "seed": 1,
+   "epochs": 46,
+   "best_epoch": 36,
+   "seconds": 22.996
+  },
+  {
+   "fold": "sub-02",
+   "seed": 1,
+   "epochs": 32,
+   "best_epoch": 22,
+   "seconds": 11.793
+  },
+  {
+   "fold": "sub-03",
+   "seed": 1,
+   "epochs": 17,
+   "best_epoch": 7,
+   "seconds": 8.244
+  },
+  {
+   "fold": "sub-04",
+   "seed": 1,
+   "epochs": 24,
+   "best_epoch": 14,
+   "seconds": 15.867
+  },
+  {
+   "fold": "sub-05",
+   "seed": 1,
+   "epochs": 37,
+   "best_epoch": 27,
+   "seconds": 24.465
+  },
+  {
+   "fold": "sub-06",
+   "seed": 1,
+   "epochs": 32,
+   "best_epoch": 22,
+   "seconds": 12.29
+  },
+  {
+   "fold": "sub-07",
+   "seed": 1,
+   "epochs": 32,
+   "best_epoch": 22,
+   "seconds": 11.455
+  },
+  {
+   "fold": "sub-08",
+   "seed": 1,
+   "epochs": 23,
+   "best_epoch": 13,
+   "seconds": 8.31
+  },
+  {
+   "fold": "sub-09",
+   "seed": 1,
+   "epochs": 51,
+   "best_epoch": 41,
+   "seconds": 18.339
+  },
+  {
+   "fold": "sub-10",
+   "seed": 1,
+   "epochs": 44,
+   "best_epoch": 34,
+   "seconds": 15.808
+  },
+  {
+   "fold": "sub-01",
+   "seed": 2,
+   "epochs": 29,
+   "best_epoch": 19,
+   "seconds": 10.83
+  },
+  {
+   "fold": "sub-02",
+   "seed": 2,
+   "epochs": 21,
+   "best_epoch": 11,
+   "seconds": 7.653
+  },
+  {
+   "fold": "sub-03",
+   "seed": 2,
+   "epochs": 20,
+   "best_epoch": 10,
+   "seconds": 7.3
+  },
+  {
+   "fold": "sub-04",
+   "seed": 2,
+   "epochs": 11,
+   "best_epoch": 1,
+   "seconds": 4.049
+  },
+  {
+   "fold": "sub-05",
+   "seed": 2,
+   "epochs": 23,
+   "best_epoch": 13,
+   "seconds": 8.188
+  },
+  {
+   "fold": "sub-06",
+   "seed": 2,
+   "epochs": 23,
+   "best_epoch": 13,
+   "seconds": 8.363
+  },
+  {
+   "fold": "sub-07",
+   "seed": 2,
+   "epochs": 42,
+   "best_epoch": 32,
+   "seconds": 14.892
+  },
+  {
+   "fold": "sub-08",
+   "seed": 2,
+   "epochs": 41,
+   "best_epoch": 31,
+   "seconds": 14.794
+  },
+  {
+   "fold": "sub-09",
+   "seed": 2,
+   "epochs": 46,
+   "best_epoch": 36,
+   "seconds": 16.372
+  },
+  {
+   "fold": "sub-10",
+   "seed": 2,
+   "epochs": 34,
+   "best_epoch": 24,
+   "seconds": 12.15
+  }
+ ]
+}
