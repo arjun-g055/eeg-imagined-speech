@@ -110,3 +110,12 @@ Each entry says when it was made and whether inner-speech decoding results exist
    changed. Instead the rule for interpreting them is made stricter: an above-chance `action` score may be described as
    possible inner-speech decoding only if `late_action` (1.5-3.5 s, no triangle) is above chance too. `precue` is
    unaffected.
+2. **2026-12-30, before any inner-speech decoding result.** Training everything with three seeds was estimated at 8-14
+   hours. The primary runs keep seeds 0, 1 and 2. For `eegnet` and `eegtcnet`, the label-shuffle control and the added
+   `late_action` runs use seed 0 only. If a network's primary score is significantly above chance after Holm
+   correction, seeds 1 and 2 are added to both of its secondary runs in that split.
+3. **2026-12-30, before any inner-speech decoding result.** Details the plan left open. `within` validation is the last
+   run of the training sessions (as few as 20 trials, so early stopping is noisy). `loso` validation is the next two
+   participants in order. `bandpower_lr` has no early stopping and therefore also trains on the validation rows; C is
+   chosen by balanced accuracy over up to five grouped folds. `late_action` is run on inner speech for all three models
+   as a secondary analysis, to support amendment 1.

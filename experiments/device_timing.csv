@@ -1,0 +1,9 @@
+model,batch_size,device,ms_per_batch,torch,cpu_threads
+eegnet,16,cpu,27.98,2.16.0,4
+eegnet,16,mps,53.09,2.16.0,4
+eegnet,64,cpu,103.78,2.16.0,4
+eegnet,64,mps,214.64,2.16.0,4
+eegtcnet,16,cpu,37.01,2.16.0,4
+eegtcnet,16,mps,167.87,2.16.0,4
+eegtcnet,64,cpu,119.6,2.16.0,4
+eegtcnet,64,mps,674.47,2.16.0,4
