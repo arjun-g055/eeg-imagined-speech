@@ -44,6 +44,7 @@ def parse(argv=None):
     p.add_argument("--montage", type=int, choices=(128, 64, 32, 16, 8), default=128)
     p.add_argument("--exclude-flagged", action="store_true", help="drop trials flagged for mouth EMG by the authors")
     p.add_argument("--shuffled", action="store_true", help="permute training labels within session")
+    p.add_argument("--seeds", type=int, nargs="+", help="default 0 1 2; seeds can be added to a finished run later")
     p.add_argument("--device", choices=("cpu", "mps"), default="cpu", help="cpu was faster: device_timing.csv")
     p.add_argument("--jobs", type=int, help="fits run at the same time (default 4; 1 for networks with loso)")
     a = p.parse_args(argv)
@@ -141,14 +142,15 @@ def main(argv=None, out=ROOT):
     X, meta, info = load_data(a)
     folds = make_folds(meta, a.split)
     check_folds(folds, meta, a.split)
-    seeds = [0] if a.model == "dummy_most_frequent" or (a.model == "bandpower_lr" and not a.shuffled) else [0, 1, 2]
+    repeatable = a.model == "dummy_most_frequent" or (a.model == "bandpower_lr" and not a.shuffled)
+    seeds = [0] if repeatable else a.seeds or [0, 1, 2]
 
     ids = meta["trial_id"].to_numpy()
     splits = [{"fold": f["fold"]} | {p: ids[f[p]].tolist() for p in ("train", "val", "test")} for f in folds]
     identity = {
         "run_id": name, "model": a.model, "split": a.split, "condition": a.condition, "window": a.window,
         "picks": a.picks, "montage": a.montage if a.picks == "eeg" else None, "exclude_flagged": a.exclude_flagged,
-        "shuffled": a.shuffled, "filter_config": filter_config(a.window), "seeds": seeds,
+        "shuffled": a.shuffled, "filter_config": filter_config(a.window),
         "n_trials": len(meta), "n_channels": X.shape[1], "n_times": X.shape[2], "sfreq": float(info["sfreq"]),
         "settings": deep.SETTINGS[a.split] | {"optimiser": "Adam", "learning_rate": deep.LEARNING_RATE}
         if a.model in NETWORKS else {"C_grid": list(C_GRID)} if a.model == "bandpower_lr" else {},
@@ -159,13 +161,13 @@ def main(argv=None, out=ROOT):
         if CHECKSUMS.exists() else None,
     }  # fmt: skip
 
-    config, preds, histories = identity | {"sessions": [], "fits": []}, [], []
+    config, preds, histories = identity | {"seeds": seeds, "sessions": [], "fits": []}, [], []
     if (exp / "config.json").exists():
         old = json.loads((exp / "config.json").read_text())
         changed = [k for k in identity if old.get(k) != identity[k]]
         if changed or json.loads((exp / "splits.json").read_text()) != splits:
             raise SystemExit(f"{name}: existing run used different {changed or 'splits'}; move it away first")
-        config = old
+        config = old | {"seeds": sorted(set(old["seeds"]) | set(seeds))}
         if pred_path.exists():
             preds = [pd.read_csv(pred_path)]
     done = {(f, s) for p in preds for f, s in zip(p["fold"], p["seed"])}
@@ -200,7 +202,7 @@ def main(argv=None, out=ROOT):
         write(pred_path, pd.concat(preds).to_csv(index=False))
 
     final = pd.read_csv(pred_path)
-    expected = {(t, s) for t in ids for s in seeds}
+    expected = {(t, s) for t in ids for s in config["seeds"]}
     if len(final) != len(expected) or set(zip(final["trial_id"], final["seed"])) != expected:
         raise RuntimeError(f"{name}: every trial must be predicted exactly once per seed")
     scores = [balanced_accuracy_score(g["y_true"], g["y_pred"]) for _, g in final.groupby(["fold", "seed"])]

@@ -233,6 +233,10 @@ def test_runner_writes_the_contract_and_resumes(runner, capsys):
     config = json.loads((out / f"experiments/{name}/config.json").read_text())
     assert len(config["fits"]) == 15 and len(config["sessions"]) == 2
 
+    # Seeds can be added later without repeating the finished ones.
+    assert set(runner(X, meta, *args, "--seeds", "0", "1", "2", "3")[0]["seed"]) == {0, 1, 2, 3}
+    assert "5 fits to do, 15 kept" in capsys.readouterr().out
+
     # Complete: nothing runs. Different data: refused.
     runner(X, meta, *args)
     assert "already complete" in capsys.readouterr().out
