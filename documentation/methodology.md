@@ -146,3 +146,21 @@ Each entry says when it was made and whether inner-speech decoding results exist
 8. **2026-12-30, before any inner-speech decoding result. Completes amendment 6.** The vertical EOG electrodes are also
    swapped in one participant (06), so the vertical derivation gets a per-participant sign as well, inferred without
    word labels (`VEOG_SIGN` in `src/preprocessing/loader.py`; correlations in `dataset.md`).
+9. **2026-12-30, before any inner-speech decoding result. Withdraws the interpretation rule of amendment 1.** The
+   independent audit (`verification/data_audit.md`, B1) showed that the 0.5 Hz high-pass filter carries the response to
+   the triangle beyond 1.5 s: 20 % of a constant response is left, with opposite sign, at 1.5 s and 3 % at 2.5 s. In a
+   simulation with a 10 uV response present only while the triangle was shown, `late_action` reached about 50 %. An
+   above-chance `late_action` score therefore does not rule out the cue. Changes:
+   - New secondary window `end_action`, 2.5-3.5 s, for all three models, both splits and all seeds on inner speech. It
+     holds only 1 s of data, so a chance result there is weak evidence of absence.
+   - No automatic "possible decoding" flag is computed. The results show the score next to every control (`precue`,
+     `cue`, `late_action`, `end_action`, EOG band power, signed EOG, mouth EMG, label shuffle).
+10. **2026-12-30, before any inner-speech decoding result. Limits on wording.** Each word was always cued by the same
+    arrow direction. Even a score that passes every control cannot separate inner speech from remembering, imagining or
+    attending to a direction. The strongest wording allowed is "the cued word/direction was classified above chance
+    while the participant was asked to say the word silently". Exploratory test: the primary `within` models, trained on
+    inner speech, are applied without retraining to the `visualized` trials of the same held-out session. Transfer
+    would point to direction, not speech.
+11. **2026-12-30, before any inner-speech decoding result. Completes amendment 5.** Removing the twin also removes
+    training data. For comparison, the same four folds are repeated with one non-twin training participant removed
+    instead (the first training participant, in numerical order, who is not the twin).

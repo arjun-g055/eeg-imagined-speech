@@ -51,7 +51,8 @@ Python API in `src/preprocessing/loader.py`:
 
 ```python
 WORDS = ("arriba", "abajo", "derecha", "izquierda")
-WINDOWS = {"precue": (-1.0, 0.5), "cue": (0.5, 1.0), "action": (1.0, 3.5), "late_action": (1.5, 3.5)}
+WINDOWS = {"precue": (-1.0, 0.5), "cue": (0.5, 1.0), "action": (1.0, 3.5), "late_action": (1.5, 3.5),
+           "end_action": (2.5, 3.5)}
 load_trials(config="model", condition="inner", subjects=None, window="action", picks="eeg")
     -> X float32 (n, ch, t) in microvolts, meta DataFrame (index 0..n-1), info dict(sfreq, ch_names, times)
     # picks: "eeg" | "eog" (EXG3-6) | "emg" (EXG7-8) | list of channel names

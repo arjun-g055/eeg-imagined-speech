@@ -10,7 +10,13 @@ DERIVED = Path(__file__).resolve().parents[2] / "data/derived"
 WORDS = ("arriba", "abajo", "derecha", "izquierda")
 # Seconds from trigger 42. In the recordings the triangle is on screen from 0.55 to 1.10 s, not 0.5 to 1.0 s
 # (documentation/dataset.md), so "action" still contains its last 0.1 s and "late_action" does not.
-WINDOWS = {"precue": (-1.0, 0.5), "cue": (0.5, 1.0), "action": (1.0, 3.5), "late_action": (1.5, 3.5)}
+WINDOWS = {
+    "precue": (-1.0, 0.5),
+    "cue": (0.5, 1.0),
+    "action": (1.0, 3.5),
+    "late_action": (1.5, 3.5),
+    "end_action": (2.5, 3.5),  # methodology amendment 9: cue response gone after the high-pass filter
+}
 
 EEG_CHANNELS = [f"{bank}{i}" for bank in "ABCD" for i in range(1, 33)]
 EXG_CHANNELS = [f"EXG{i}" for i in range(3, 9)]
