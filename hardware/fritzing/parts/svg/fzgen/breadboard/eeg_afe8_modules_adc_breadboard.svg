@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2.3in" height="3.2in" viewBox="0 0 2300 3200">
+<g id="breadboard">
+<rect x="10" y="10" width="2280" height="3180" rx="60" fill="#ffffff" stroke="#1c2733" stroke-width="20"/>
+<text x="1150" y="200" font-family="Droid Sans" font-size="170" font-weight="bold" text-anchor="middle" fill="#1c2733">ADS1299</text>
+<text x="1150" y="385" font-family="Droid Sans" font-size="170" font-weight="bold" text-anchor="middle" fill="#1c2733">front end</text>
+<text x="1150" y="555" font-family="Droid Sans" font-size="125" font-weight="normal" text-anchor="middle" fill="#1c2733">8 channels, 24 bit;</text>
+<text x="1150" y="725" font-family="Droid Sans" font-size="125" font-weight="normal" text-anchor="middle" fill="#1c2733">bias amplifier</text>
+<rect id="connector0pin" x="65" y="965" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="1045" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">BIASOUT</text>
+<rect id="connector1pin" x="65" y="1165" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="1245" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">IN8_CP6</text>
+<rect id="connector2pin" x="65" y="1365" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="1445" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">IN7_FC6</text>
+<rect id="connector3pin" x="65" y="1565" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="1645" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">IN6_Cz</text>
+<rect id="connector4pin" x="65" y="1765" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="1845" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">IN5_Fz</text>
+<rect id="connector5pin" x="65" y="1965" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="2045" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">IN4_CP5</text>
+<rect id="connector6pin" x="65" y="2165" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="2245" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">IN3_T7</text>
+<rect id="connector7pin" x="65" y="2365" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="2445" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">IN2_FC5</text>
+<rect id="connector8pin" x="65" y="2565" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="2645" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">IN1_F7</text>
+<rect id="connector9pin" x="65" y="2765" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="2845" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">REF_IN</text>
+<rect id="connector10pin" x="2165" y="965" width="70" height="70" fill="#b8912f"/>
+<text x="2110" y="1045" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">ADC_SCLK</text>
+<rect id="connector11pin" x="2165" y="1165" width="70" height="70" fill="#b8912f"/>
+<text x="2110" y="1245" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">ADC_DIN</text>
+<rect id="connector12pin" x="2165" y="1365" width="70" height="70" fill="#b8912f"/>
+<text x="2110" y="1445" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">SPI_MISO</text>
+<rect id="connector13pin" x="2165" y="1565" width="70" height="70" fill="#b8912f"/>
+<text x="2110" y="1645" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">nCS</text>
+<rect id="connector14pin" x="2165" y="1765" width="70" height="70" fill="#b8912f"/>
+<text x="2110" y="1845" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">START</text>
+<rect id="connector15pin" x="2165" y="1965" width="70" height="70" fill="#b8912f"/>
+<text x="2110" y="2045" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">nPWDN</text>
+<rect id="connector16pin" x="2165" y="2165" width="70" height="70" fill="#b8912f"/>
+<text x="2110" y="2245" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">nRST_ADC</text>
+<rect id="connector17pin" x="2165" y="2365" width="70" height="70" fill="#b8912f"/>
+<text x="2110" y="2445" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">nDRDY</text>
+<rect id="connector18pin" x="365" y="3065" width="70" height="70" fill="#b8912f"/>
+<text x="400" y="3010" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">+2V5</text>
+<rect id="connector19pin" x="865" y="3065" width="70" height="70" fill="#b8912f"/>
+<text x="900" y="3010" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">-2V5</text>
+<rect id="connector20pin" x="1365" y="3065" width="70" height="70" fill="#b8912f"/>
+<text x="1400" y="3010" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">+3V0</text>
+<rect id="connector21pin" x="1865" y="3065" width="70" height="70" fill="#b8912f"/>
+<text x="1900" y="3010" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">GND</text>
+</g>
+</svg>

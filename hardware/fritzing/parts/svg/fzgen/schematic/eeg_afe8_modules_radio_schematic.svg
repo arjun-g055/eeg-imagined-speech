@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1.8in" height="3.2in" viewBox="0 0 1800 3200">
+<g id="schematic">
+<rect x="10" y="10" width="1780" height="3180" rx="60" fill="#ffffff" stroke="#1c2733" stroke-width="20"/>
+<text x="900" y="200" font-family="Droid Sans" font-size="170" font-weight="bold" text-anchor="middle" fill="#1c2733">nRF52840</text>
+<text x="900" y="385" font-family="Droid Sans" font-size="170" font-weight="bold" text-anchor="middle" fill="#1c2733">radio module</text>
+<text x="900" y="555" font-family="Droid Sans" font-size="125" font-weight="normal" text-anchor="middle" fill="#1c2733">MDBT50Q-1MV2,</text>
+<text x="900" y="725" font-family="Droid Sans" font-size="125" font-weight="normal" text-anchor="middle" fill="#1c2733">Bluetooth LE</text>
+<rect id="connector0pin" x="65" y="965" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="1045" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">ADC_SCLK</text>
+<rect id="connector1pin" x="65" y="1165" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="1245" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">ADC_DIN</text>
+<rect id="connector2pin" x="65" y="1365" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="1445" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">SPI_MISO</text>
+<rect id="connector3pin" x="65" y="1565" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="1645" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">nCS</text>
+<rect id="connector4pin" x="65" y="1765" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="1845" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">START</text>
+<rect id="connector5pin" x="65" y="1965" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="2045" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">nPWDN</text>
+<rect id="connector6pin" x="65" y="2165" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="2245" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">nRST_ADC</text>
+<rect id="connector7pin" x="65" y="2365" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="2445" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">nDRDY</text>
+<rect id="connector8pin" x="365" y="3065" width="70" height="70" fill="#b8912f"/>
+<text x="400" y="3010" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">+3V0</text>
+<rect id="connector9pin" x="865" y="3065" width="70" height="70" fill="#b8912f"/>
+<text x="900" y="3010" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">GND</text>
+<rect id="connector10pin" x="1365" y="3065" width="70" height="70" fill="#b8912f"/>
+<text x="1400" y="3010" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">+BATT</text>
+</g>
+</svg>

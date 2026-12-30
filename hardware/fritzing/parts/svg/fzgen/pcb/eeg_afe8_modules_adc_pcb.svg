@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2.200in" height="0.1in" viewBox="0 0 2200 100">
+ <g id="silkscreen">
+  <rect x="5" y="5" width="2190" height="90" fill="none" stroke="#ffffff" stroke-width="10"/>
+ </g>
+ <g id="copper1">
+  <g id="copper0">
+    <circle id="connector0pin" cx="50" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector1pin" cx="150" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector2pin" cx="250" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector3pin" cx="350" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector4pin" cx="450" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector5pin" cx="550" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector6pin" cx="650" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector7pin" cx="750" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector8pin" cx="850" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector9pin" cx="950" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector10pin" cx="1050" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector11pin" cx="1150" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector12pin" cx="1250" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector13pin" cx="1350" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector14pin" cx="1450" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector15pin" cx="1550" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector16pin" cx="1650" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector17pin" cx="1750" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector18pin" cx="1850" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector19pin" cx="1950" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector20pin" cx="2050" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+    <circle id="connector21pin" cx="2150" cy="50" r="31.5" stroke="rgb(255, 191, 0)" stroke-width="25" fill="none"/>
+  </g>
+ </g>
+</svg>

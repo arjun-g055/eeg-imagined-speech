@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1.5in" height="3.2in" viewBox="0 0 1500 3200">
+<g id="schematic">
+<rect x="10" y="10" width="1480" height="3180" rx="60" fill="#ffffff" stroke="#1c2733" stroke-width="20"/>
+<text x="750" y="200" font-family="Droid Sans" font-size="170" font-weight="bold" text-anchor="middle" fill="#1c2733">Electrode</text>
+<text x="750" y="385" font-family="Droid Sans" font-size="170" font-weight="bold" text-anchor="middle" fill="#1c2733">connector</text>
+<text x="750" y="555" font-family="Droid Sans" font-size="125" font-weight="normal" text-anchor="middle" fill="#1c2733">J2, JST GH 10-way,</text>
+<text x="750" y="725" font-family="Droid Sans" font-size="125" font-weight="normal" text-anchor="middle" fill="#1c2733">cable to electrodes</text>
+<rect id="connector0pin" x="1365" y="965" width="70" height="70" fill="#b8912f"/>
+<text x="1310" y="1045" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">1  ELEC_BIAS</text>
+<rect id="connector1pin" x="1365" y="1165" width="70" height="70" fill="#b8912f"/>
+<text x="1310" y="1245" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">2  ELEC_CP6</text>
+<rect id="connector2pin" x="1365" y="1365" width="70" height="70" fill="#b8912f"/>
+<text x="1310" y="1445" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">3  ELEC_FC6</text>
+<rect id="connector3pin" x="1365" y="1565" width="70" height="70" fill="#b8912f"/>
+<text x="1310" y="1645" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">4  ELEC_Cz</text>
+<rect id="connector4pin" x="1365" y="1765" width="70" height="70" fill="#b8912f"/>
+<text x="1310" y="1845" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">5  ELEC_Fz</text>
+<rect id="connector5pin" x="1365" y="1965" width="70" height="70" fill="#b8912f"/>
+<text x="1310" y="2045" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">6  ELEC_CP5</text>
+<rect id="connector6pin" x="1365" y="2165" width="70" height="70" fill="#b8912f"/>
+<text x="1310" y="2245" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">7  ELEC_T7</text>
+<rect id="connector7pin" x="1365" y="2365" width="70" height="70" fill="#b8912f"/>
+<text x="1310" y="2445" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">8  ELEC_FC5</text>
+<rect id="connector8pin" x="1365" y="2565" width="70" height="70" fill="#b8912f"/>
+<text x="1310" y="2645" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">9  ELEC_F7</text>
+<rect id="connector9pin" x="1365" y="2765" width="70" height="70" fill="#b8912f"/>
+<text x="1310" y="2845" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">10  ELEC_REF</text>
+</g>
+</svg>

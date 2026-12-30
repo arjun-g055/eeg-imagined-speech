@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2.3in" height="1.3in" viewBox="0 0 2300 1300">
+<g id="schematic">
+<rect x="10" y="10" width="2280" height="1280" rx="60" fill="#ffffff" stroke="#1c2733" stroke-width="20"/>
+<text x="1000" y="200" font-family="Droid Sans" font-size="170" font-weight="bold" text-anchor="middle" fill="#1c2733">Battery, fuse</text>
+<text x="1000" y="385" font-family="Droid Sans" font-size="170" font-weight="bold" text-anchor="middle" fill="#1c2733">and switch</text>
+<text x="1000" y="555" font-family="Droid Sans" font-size="125" font-weight="normal" text-anchor="middle" fill="#1c2733">1 cell, removable;</text>
+<text x="1000" y="725" font-family="Droid Sans" font-size="125" font-weight="normal" text-anchor="middle" fill="#1c2733">J1, F1, Q1, S1</text>
+<rect id="connector0pin" x="2165" y="865" width="70" height="70" fill="#b8912f"/>
+<text x="2110" y="945" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">+BATT</text>
+<rect id="connector1pin" x="2165" y="1065" width="70" height="70" fill="#b8912f"/>
+<text x="2110" y="1145" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="end" fill="#1c2733">GND</text>
+</g>
+</svg>

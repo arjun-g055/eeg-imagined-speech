@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module moduleId="eeg_afe8_modules_radio" fritzingVersion="1.0.8">
+ <version>1</version>
+ <author>fzgen (Fritzing MCP)</author>
+ <title>nRF52840 radio module</title>
+ <label>J</label>
+ <date>2026-12-30</date>
+ <tags><tag>header</tag><tag>fzgen</tag></tags>
+ <properties>
+  <property name="family">eeg_afe8 module radio</property>
+  <property name="pins">11</property>
+  <property name="pitch">0.1in (2.54mm)</property>
+  <property name="pin labels">ADC_SCLK, ADC_DIN, SPI_MISO, nCS, START, nPWDN, nRST_ADC, nDRDY, +3V0, GND, +BATT</property>
+ </properties>
+ <description>nRF52840 radio module. Module-level wiring picture. The KiCad schematic is authoritative. Research prototype. Not a medical device. Not evaluated for safety on people.</description>
+ <views>
+  <iconView><layers image="breadboard/eeg_afe8_modules_radio_breadboard.svg"><layer layerId="icon"/></layers></iconView>
+  <breadboardView><layers image="breadboard/eeg_afe8_modules_radio_breadboard.svg"><layer layerId="breadboard"/></layers></breadboardView>
+  <schematicView><layers image="schematic/eeg_afe8_modules_radio_schematic.svg"><layer layerId="schematic"/></layers></schematicView>
+  <pcbView><layers image="pcb/eeg_afe8_modules_radio_pcb.svg"><layer layerId="copper0"/><layer layerId="silkscreen"/><layer layerId="copper1"/></layers></pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="ADC_SCLK" type="male">
+   <description>pin 1: ADC_SCLK</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector0pin"/><p layer="copper1" svgId="connector0pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="ADC_DIN" type="male">
+   <description>pin 2: ADC_DIN</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector1pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector1pin"/><p layer="copper1" svgId="connector1pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector2" name="SPI_MISO" type="male">
+   <description>pin 3: SPI_MISO</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector2pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector2pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector2pin"/><p layer="copper1" svgId="connector2pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector3" name="nCS" type="male">
+   <description>pin 4: nCS</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector3pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector3pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector3pin"/><p layer="copper1" svgId="connector3pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector4" name="START" type="male">
+   <description>pin 5: START</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector4pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector4pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector4pin"/><p layer="copper1" svgId="connector4pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector5" name="nPWDN" type="male">
+   <description>pin 6: nPWDN</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector5pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector5pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector5pin"/><p layer="copper1" svgId="connector5pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector6" name="nRST_ADC" type="male">
+   <description>pin 7: nRST_ADC</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector6pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector6pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector6pin"/><p layer="copper1" svgId="connector6pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector7" name="nDRDY" type="male">
+   <description>pin 8: nDRDY</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector7pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector7pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector7pin"/><p layer="copper1" svgId="connector7pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector8" name="+3V0" type="male">
+   <description>pin 9: +3V0</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector8pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector8pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector8pin"/><p layer="copper1" svgId="connector8pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector9" name="GND" type="male">
+   <description>pin 10: GND</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector9pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector9pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector9pin"/><p layer="copper1" svgId="connector9pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector10" name="+BATT" type="male">
+   <description>pin 11: +BATT</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector10pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector10pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector10pin"/><p layer="copper1" svgId="connector10pin"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>

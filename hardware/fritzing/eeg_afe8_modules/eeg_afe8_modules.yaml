@@ -1,0 +1,161 @@
+title: eeg_afe8_modules
+breadboard: eeg_afe8_modules_sheet.fzp
+parts:
+  ELECTRODES:
+    fzp: eeg_afe8_modules_electrodes.fzp
+    offboard:
+      pin: connector0
+      at:
+      - 16
+      - 17
+  PROTECTION:
+    fzp: eeg_afe8_modules_protection.fzp
+    offboard:
+      pin: connector0
+      at:
+      - 25
+      - 17
+  ADC:
+    fzp: eeg_afe8_modules_adc.fzp
+    offboard:
+      pin: connector0
+      at:
+      - 53
+      - 17
+  RADIO:
+    fzp: eeg_afe8_modules_radio.fzp
+    offboard:
+      pin: connector0
+      at:
+      - 83
+      - 17
+  BATTERY:
+    fzp: eeg_afe8_modules_battery.fzp
+    offboard:
+      pin: connector0
+      at:
+      - 24
+      - 54
+  POWER:
+    fzp: eeg_afe8_modules_power.fzp
+    offboard:
+      pin: connector0
+      at:
+      - 33
+      - 54
+wires:
+- from: ELECTRODES.connector0
+  to: PROTECTION.connector0
+  color: orange
+- from: ELECTRODES.connector1
+  to: PROTECTION.connector1
+  color: blue
+- from: ELECTRODES.connector2
+  to: PROTECTION.connector2
+  color: blue
+- from: ELECTRODES.connector3
+  to: PROTECTION.connector3
+  color: blue
+- from: ELECTRODES.connector4
+  to: PROTECTION.connector4
+  color: blue
+- from: ELECTRODES.connector5
+  to: PROTECTION.connector5
+  color: blue
+- from: ELECTRODES.connector6
+  to: PROTECTION.connector6
+  color: blue
+- from: ELECTRODES.connector7
+  to: PROTECTION.connector7
+  color: blue
+- from: ELECTRODES.connector8
+  to: PROTECTION.connector8
+  color: blue
+- from: ELECTRODES.connector9
+  to: PROTECTION.connector9
+  color: green
+- from: PROTECTION.connector10
+  to: ADC.connector0
+  color: orange
+- from: PROTECTION.connector11
+  to: ADC.connector1
+  color: blue
+- from: PROTECTION.connector12
+  to: ADC.connector2
+  color: blue
+- from: PROTECTION.connector13
+  to: ADC.connector3
+  color: blue
+- from: PROTECTION.connector14
+  to: ADC.connector4
+  color: blue
+- from: PROTECTION.connector15
+  to: ADC.connector5
+  color: blue
+- from: PROTECTION.connector16
+  to: ADC.connector6
+  color: blue
+- from: PROTECTION.connector17
+  to: ADC.connector7
+  color: blue
+- from: PROTECTION.connector18
+  to: ADC.connector8
+  color: blue
+- from: PROTECTION.connector19
+  to: ADC.connector9
+  color: green
+- from: ADC.connector10
+  to: RADIO.connector0
+  color: purple
+- from: ADC.connector11
+  to: RADIO.connector1
+  color: purple
+- from: ADC.connector12
+  to: RADIO.connector2
+  color: purple
+- from: ADC.connector13
+  to: RADIO.connector3
+  color: purple
+- from: ADC.connector14
+  to: RADIO.connector4
+  color: green
+- from: ADC.connector15
+  to: RADIO.connector5
+  color: green
+- from: ADC.connector16
+  to: RADIO.connector6
+  color: green
+- from: ADC.connector17
+  to: RADIO.connector7
+  color: green
+- from: BATTERY.connector0
+  to: POWER.connector0
+  color: red
+- from: BATTERY.connector1
+  to: POWER.connector1
+  color: black
+- from: PROTECTION.connector20
+  to: POWER.connector2
+  color: black
+- from: ADC.connector18
+  to: POWER.connector3
+  color: red
+- from: ADC.connector19
+  to: POWER.connector4
+  color: purple
+- from: ADC.connector20
+  to: POWER.connector5
+  color: red
+- from: ADC.connector21
+  to: POWER.connector6
+  color: black
+- from: RADIO.connector8
+  to: POWER.connector7
+  color: red
+- from: RADIO.connector9
+  to: POWER.connector8
+  color: black
+- from: RADIO.connector10
+  to: POWER.connector9
+  color: red
+schematic_labels: false

@@ -11,7 +11,7 @@ calculated from datasheets by `hardware/calculations.py` unless a source is name
 | Need | Source | How the board meets it |
 |---|---|---|
 | F7, FC5, T7, CP5, Fz, Cz, FC6, CP6 | `MONTAGES[8]` | ADS1299 channels 1 to 8, in that order; nets `IN1_F7` to `IN8_CP6` |
-| 0.5-40 Hz, resampled to 128 Hz | `interfaces.md` | 250 samples/s, DC-coupled; droop at 40 Hz below 0.03 dB |
+| 0.5-40 Hz, resampled to 128 Hz | `interfaces.md` | 250 samples/s, DC-coupled; droop at 40 Hz below 0.03 dB from the input RC, plus about 1.1 dB from the ADS1299 sinc3 decimation filter at 250 samples/s |
 | Signals of a few microvolts | EEG in general | 0.48 uVrms calculated noise in 0.5-40 Hz, electrodes excluded |
 | Earlobe reference | `interfaces.md` | Right-earlobe electrode on SRB1 (section 4) |
 | No mains path while worn | `interfaces.md` | One removable cell; no USB or charger; data only by Bluetooth |

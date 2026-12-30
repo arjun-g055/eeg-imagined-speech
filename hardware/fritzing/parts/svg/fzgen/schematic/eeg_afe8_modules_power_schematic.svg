@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="6.8in" height="1.3in" viewBox="0 0 6800 1300">
+<g id="schematic">
+<rect x="10" y="10" width="6780" height="1280" rx="60" fill="#ffffff" stroke="#1c2733" stroke-width="20"/>
+<text x="3400" y="560" font-family="Droid Sans" font-size="170" font-weight="bold" text-anchor="middle" fill="#1c2733">Power supply</text>
+<text x="3400" y="730" font-family="Droid Sans" font-size="125" font-weight="normal" text-anchor="middle" fill="#1c2733">U2 LM27762: +2V5 and -2V5.  U3 TPS7A20: +3V0</text>
+<rect id="connector0pin" x="65" y="865" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="945" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">+BATT</text>
+<rect id="connector1pin" x="65" y="1065" width="70" height="70" fill="#b8912f"/>
+<text x="190" y="1145" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="start" fill="#1c2733">GND</text>
+<rect id="connector2pin" x="265" y="65" width="70" height="70" fill="#b8912f"/>
+<text x="300" y="290" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">GND</text>
+<rect id="connector3pin" x="2365" y="65" width="70" height="70" fill="#b8912f"/>
+<text x="2400" y="290" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">+2V5</text>
+<rect id="connector4pin" x="2865" y="65" width="70" height="70" fill="#b8912f"/>
+<text x="2900" y="290" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">-2V5</text>
+<rect id="connector5pin" x="3365" y="65" width="70" height="70" fill="#b8912f"/>
+<text x="3400" y="290" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">+3V0</text>
+<rect id="connector6pin" x="3865" y="65" width="70" height="70" fill="#b8912f"/>
+<text x="3900" y="290" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">GND</text>
+<rect id="connector7pin" x="5365" y="65" width="70" height="70" fill="#b8912f"/>
+<text x="5400" y="290" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">+3V0</text>
+<rect id="connector8pin" x="5865" y="65" width="70" height="70" fill="#b8912f"/>
+<text x="5900" y="290" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">GND</text>
+<rect id="connector9pin" x="6365" y="65" width="70" height="70" fill="#b8912f"/>
+<text x="6400" y="290" font-family="Droid Sans" font-size="130" font-weight="normal" text-anchor="middle" fill="#1c2733">+BATT</text>
+</g>
+</svg>

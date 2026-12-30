@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module moduleId="eeg_afe8_modules_sheet" fritzingVersion="1.0.8">
+ <version>1</version>
+ <author>fzgen (Fritzing MCP)</author>
+ <title>Title sheet (no circuit)</title>
+ <label>J</label>
+ <date>2026-12-30</date>
+ <tags><tag>header</tag><tag>fzgen</tag></tags>
+ <properties>
+  <property name="family">eeg_afe8 module sheet</property>
+  <property name="pins">1</property>
+  <property name="pitch">0.1in (2.54mm)</property>
+  <property name="pin labels">unused</property>
+ </properties>
+ <description>Title sheet (no circuit). Module-level wiring picture. The KiCad schematic is authoritative. Research prototype. Not a medical device. Not evaluated for safety on people.</description>
+ <views>
+  <iconView><layers image="breadboard/eeg_afe8_modules_sheet_breadboard.svg"><layer layerId="icon"/></layers></iconView>
+  <breadboardView><layers image="breadboard/eeg_afe8_modules_sheet_breadboard.svg"><layer layerId="breadboardbreadboard"/></layers></breadboardView>
+  <schematicView><layers image="schematic/eeg_afe8_modules_sheet_schematic.svg"><layer layerId="schematic"/></layers></schematicView>
+  <pcbView><layers image="pcb/eeg_afe8_modules_sheet_pcb.svg"><layer layerId="copper0"/><layer layerId="silkscreen"/><layer layerId="copper1"/></layers></pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="unused" type="male">
+   <description>pin 1: unused</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="connector0pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector0pin"/><p layer="copper1" svgId="connector0pin"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>

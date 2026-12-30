@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<!-- Created with Fritzing (http://www.fritzing.org/) -->
+<svg xmlns:svg='http://www.w3.org/2000/svg' xmlns='http://www.w3.org/2000/svg' version='1.2' baseProfile='tiny' x='0in' y='0in' width='10.2in' height='6.8in' viewBox='0 0 10200 6800' >
+<g partID='50010'><g xmlns="http://www.w3.org/2000/svg" id="breadboardbreadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" width="10200" y="0" height="6800" x="0" fill="#eef1f4"/>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector0pin" width="10" y="20" height="10" x="20" fill="#eef1f4"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="bold" y="270" font-family="Helvetica, Arial, sans-serif" font-size="230" x="200" fill="#1c2733">eeg_afe8: 8-channel EEG board, module-level wiring</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="500" font-family="Helvetica, Arial, sans-serif" font-size="150" x="200" fill="#1c2733">Designed, not built. Pin labels are the net names of the KiCad netlist.</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="250" y="6015" height="50" x="200" fill="#418dd9"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="6085" font-family="Helvetica, Arial, sans-serif" font-size="130" x="500" fill="#1c2733">electrode signals</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="250" y="6015" height="50" x="1904" fill="#25cb35"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="6085" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2204" fill="#1c2733">reference; ADC control</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="250" y="6015" height="50" x="3968" fill="#ef6100"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="6085" font-family="Helvetica, Arial, sans-serif" font-size="130" x="4268" fill="#1c2733">bias drive</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="250" y="6015" height="50" x="5168" fill="#ab58a2"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="6085" font-family="Helvetica, Arial, sans-serif" font-size="130" x="5468" fill="#1c2733">SPI; -2V5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="250" y="6015" height="50" x="6296" fill="#cc1414"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="6085" font-family="Helvetica, Arial, sans-serif" font-size="130" x="6596" fill="#1c2733">+2V5, +3V0, +BATT</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="250" y="6015" height="50" x="8000" fill="#404040"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="6085" font-family="Helvetica, Arial, sans-serif" font-size="130" x="8300" fill="#1c2733">GND</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="bold" y="6370" font-family="Helvetica, Arial, sans-serif" font-size="170" x="200" fill="#1c2733">Module-level wiring picture. The KiCad schematic is authoritative.</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="bold" y="6590" font-family="Helvetica, Arial, sans-serif" font-size="170" x="200" fill="#1c2733">Research prototype. Not a medical device. Not evaluated for safety on people.</text>
+</g>
+</g><g partID='50070'><g transform='translate(3200,4500)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" width="6780" stroke="#1c2733" y="10" height="1280" rx="60" x="10" fill="#ffffff" stroke-width="20"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="bold" y="560" font-family="Helvetica, Arial, sans-serif" font-size="170" x="3400" fill="#1c2733">Power supply</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="730" font-family="Helvetica, Arial, sans-serif" font-size="125" x="3400" fill="#1c2733">U2 LM27762: +2V5 and -2V5.  U3 TPS7A20: +3V0</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector0pin" width="70" y="865" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="945" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">+BATT</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector1pin" width="70" y="1065" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1145" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">GND</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector2pin" width="70" y="65" height="70" x="265" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="290" font-family="Helvetica, Arial, sans-serif" font-size="130" x="300" fill="#1c2733">GND</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector3pin" width="70" y="65" height="70" x="2365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="290" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2400" fill="#1c2733">+2V5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector4pin" width="70" y="65" height="70" x="2865" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="290" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2900" fill="#1c2733">-2V5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector5pin" width="70" y="65" height="70" x="3365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="290" font-family="Helvetica, Arial, sans-serif" font-size="130" x="3400" fill="#1c2733">+3V0</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector6pin" width="70" y="65" height="70" x="3865" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="290" font-family="Helvetica, Arial, sans-serif" font-size="130" x="3900" fill="#1c2733">GND</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector7pin" width="70" y="65" height="70" x="5365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="290" font-family="Helvetica, Arial, sans-serif" font-size="130" x="5400" fill="#1c2733">+3V0</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector8pin" width="70" y="65" height="70" x="5865" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="290" font-family="Helvetica, Arial, sans-serif" font-size="130" x="5900" fill="#1c2733">GND</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector9pin" width="70" y="65" height="70" x="6365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="290" font-family="Helvetica, Arial, sans-serif" font-size="130" x="6400" fill="#1c2733">+BATT</text>
+</g>
+</g></g><g partID='50060'><g transform='translate(200,4500)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" width="2280" stroke="#1c2733" y="10" height="1280" rx="60" x="10" fill="#ffffff" stroke-width="20"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="bold" y="200" font-family="Helvetica, Arial, sans-serif" font-size="170" x="1000" fill="#1c2733">Battery, fuse</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="bold" y="385" font-family="Helvetica, Arial, sans-serif" font-size="170" x="1000" fill="#1c2733">and switch</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="555" font-family="Helvetica, Arial, sans-serif" font-size="125" x="1000" fill="#1c2733">1 cell, removable;</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="725" font-family="Helvetica, Arial, sans-serif" font-size="125" x="1000" fill="#1c2733">J1, F1, Q1, S1</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector0pin" width="70" y="865" height="70" x="2165" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="945" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2110" fill="#1c2733">+BATT</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector1pin" width="70" y="1065" height="70" x="2165" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1145" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2110" fill="#1c2733">GND</text>
+</g>
+</g></g><g partID='50050'><g transform='translate(8200,700)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" width="1780" stroke="#1c2733" y="10" height="3180" rx="60" x="10" fill="#ffffff" stroke-width="20"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="bold" y="200" font-family="Helvetica, Arial, sans-serif" font-size="170" x="900" fill="#1c2733">nRF52840</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="bold" y="385" font-family="Helvetica, Arial, sans-serif" font-size="170" x="900" fill="#1c2733">radio module</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="555" font-family="Helvetica, Arial, sans-serif" font-size="125" x="900" fill="#1c2733">MDBT50Q-1MV2,</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="725" font-family="Helvetica, Arial, sans-serif" font-size="125" x="900" fill="#1c2733">Bluetooth LE</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector0pin" width="70" y="965" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ADC_SCLK</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector1pin" width="70" y="1165" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ADC_DIN</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector2pin" width="70" y="1365" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">SPI_MISO</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector3pin" width="70" y="1565" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1645" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">nCS</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector4pin" width="70" y="1765" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1845" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">START</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector5pin" width="70" y="1965" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">nPWDN</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector6pin" width="70" y="2165" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">nRST_ADC</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector7pin" width="70" y="2365" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">nDRDY</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector8pin" width="70" y="3065" height="70" x="365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="3010" font-family="Helvetica, Arial, sans-serif" font-size="130" x="400" fill="#1c2733">+3V0</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector9pin" width="70" y="3065" height="70" x="865" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="3010" font-family="Helvetica, Arial, sans-serif" font-size="130" x="900" fill="#1c2733">GND</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector10pin" width="70" y="3065" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="3010" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1400" fill="#1c2733">+BATT</text>
+</g>
+</g></g><g partID='50040'><g transform='translate(5200,700)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" width="2280" stroke="#1c2733" y="10" height="3180" rx="60" x="10" fill="#ffffff" stroke-width="20"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="bold" y="200" font-family="Helvetica, Arial, sans-serif" font-size="170" x="1150" fill="#1c2733">ADS1299</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="bold" y="385" font-family="Helvetica, Arial, sans-serif" font-size="170" x="1150" fill="#1c2733">front end</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="555" font-family="Helvetica, Arial, sans-serif" font-size="125" x="1150" fill="#1c2733">8 channels, 24 bit;</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="725" font-family="Helvetica, Arial, sans-serif" font-size="125" x="1150" fill="#1c2733">bias amplifier</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector0pin" width="70" y="965" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">BIASOUT</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector1pin" width="70" y="1165" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">IN8_CP6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector2pin" width="70" y="1365" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">IN7_FC6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector3pin" width="70" y="1565" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1645" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">IN6_Cz</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector4pin" width="70" y="1765" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1845" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">IN5_Fz</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector5pin" width="70" y="1965" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">IN4_CP5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector6pin" width="70" y="2165" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">IN3_T7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector7pin" width="70" y="2365" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">IN2_FC5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector8pin" width="70" y="2565" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2645" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">IN1_F7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector9pin" width="70" y="2765" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2845" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">REF_IN</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector10pin" width="70" y="965" height="70" x="2165" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2110" fill="#1c2733">ADC_SCLK</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector11pin" width="70" y="1165" height="70" x="2165" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2110" fill="#1c2733">ADC_DIN</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector12pin" width="70" y="1365" height="70" x="2165" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2110" fill="#1c2733">SPI_MISO</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector13pin" width="70" y="1565" height="70" x="2165" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1645" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2110" fill="#1c2733">nCS</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector14pin" width="70" y="1765" height="70" x="2165" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1845" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2110" fill="#1c2733">START</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector15pin" width="70" y="1965" height="70" x="2165" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2110" fill="#1c2733">nPWDN</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector16pin" width="70" y="2165" height="70" x="2165" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2110" fill="#1c2733">nRST_ADC</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector17pin" width="70" y="2365" height="70" x="2165" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="2110" fill="#1c2733">nDRDY</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector18pin" width="70" y="3065" height="70" x="365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="3010" font-family="Helvetica, Arial, sans-serif" font-size="130" x="400" fill="#1c2733">+2V5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector19pin" width="70" y="3065" height="70" x="865" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="3010" font-family="Helvetica, Arial, sans-serif" font-size="130" x="900" fill="#1c2733">-2V5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector20pin" width="70" y="3065" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="3010" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1400" fill="#1c2733">+3V0</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector21pin" width="70" y="3065" height="70" x="1865" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="3010" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1900" fill="#1c2733">GND</text>
+</g>
+</g></g><g partID='50030'><g transform='translate(2400,700)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" width="2080" stroke="#1c2733" y="10" height="3180" rx="60" x="10" fill="#ffffff" stroke-width="20"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="bold" y="200" font-family="Helvetica, Arial, sans-serif" font-size="170" x="1050" fill="#1c2733">Input protection</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="bold" y="385" font-family="Helvetica, Arial, sans-serif" font-size="170" x="1050" fill="#1c2733">and filter</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="555" font-family="Helvetica, Arial, sans-serif" font-size="125" x="1050" fill="#1c2733">ESD clamps, 160k per</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="725" font-family="Helvetica, Arial, sans-serif" font-size="125" x="1050" fill="#1c2733">line, 220 pF to REF_IN</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector0pin" width="70" y="965" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ELEC_BIAS</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector1pin" width="70" y="1165" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ELEC_CP6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector2pin" width="70" y="1365" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ELEC_FC6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector3pin" width="70" y="1565" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1645" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ELEC_Cz</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector4pin" width="70" y="1765" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="1845" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ELEC_Fz</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector5pin" width="70" y="1965" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ELEC_CP5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector6pin" width="70" y="2165" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ELEC_T7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector7pin" width="70" y="2365" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ELEC_FC5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector8pin" width="70" y="2565" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2645" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ELEC_F7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector9pin" width="70" y="2765" height="70" x="65" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="start" font-weight="normal" y="2845" font-family="Helvetica, Arial, sans-serif" font-size="130" x="190" fill="#1c2733">ELEC_REF</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector10pin" width="70" y="965" height="70" x="1965" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1910" fill="#1c2733">BIASOUT</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector11pin" width="70" y="1165" height="70" x="1965" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1910" fill="#1c2733">IN8_CP6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector12pin" width="70" y="1365" height="70" x="1965" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1910" fill="#1c2733">IN7_FC6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector13pin" width="70" y="1565" height="70" x="1965" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1645" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1910" fill="#1c2733">IN6_Cz</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector14pin" width="70" y="1765" height="70" x="1965" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1845" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1910" fill="#1c2733">IN5_Fz</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector15pin" width="70" y="1965" height="70" x="1965" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1910" fill="#1c2733">IN4_CP5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector16pin" width="70" y="2165" height="70" x="1965" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1910" fill="#1c2733">IN3_T7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector17pin" width="70" y="2365" height="70" x="1965" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1910" fill="#1c2733">IN2_FC5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector18pin" width="70" y="2565" height="70" x="1965" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2645" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1910" fill="#1c2733">IN1_F7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector19pin" width="70" y="2765" height="70" x="1965" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2845" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1910" fill="#1c2733">REF_IN</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector20pin" width="70" y="3065" height="70" x="1065" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="3010" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1100" fill="#1c2733">GND</text>
+</g>
+</g></g><g partID='50020'><g transform='translate(200,700)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" width="1480" stroke="#1c2733" y="10" height="3180" rx="60" x="10" fill="#ffffff" stroke-width="20"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="bold" y="200" font-family="Helvetica, Arial, sans-serif" font-size="170" x="750" fill="#1c2733">Electrode</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="bold" y="385" font-family="Helvetica, Arial, sans-serif" font-size="170" x="750" fill="#1c2733">connector</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="555" font-family="Helvetica, Arial, sans-serif" font-size="125" x="750" fill="#1c2733">J2, JST GH 10-way,</text>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-weight="normal" y="725" font-family="Helvetica, Arial, sans-serif" font-size="125" x="750" fill="#1c2733">cable to electrodes</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector0pin" width="70" y="965" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1310" fill="#1c2733">1  ELEC_BIAS</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector1pin" width="70" y="1165" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1310" fill="#1c2733">2  ELEC_CP6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector2pin" width="70" y="1365" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1310" fill="#1c2733">3  ELEC_FC6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector3pin" width="70" y="1565" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1645" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1310" fill="#1c2733">4  ELEC_Cz</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector4pin" width="70" y="1765" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="1845" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1310" fill="#1c2733">5  ELEC_Fz</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector5pin" width="70" y="1965" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2045" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1310" fill="#1c2733">6  ELEC_CP5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector6pin" width="70" y="2165" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2245" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1310" fill="#1c2733">7  ELEC_T7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector7pin" width="70" y="2365" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2445" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1310" fill="#1c2733">8  ELEC_FC5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector8pin" width="70" y="2565" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2645" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1310" fill="#1c2733">9  ELEC_F7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" id="connector9pin" width="70" y="2765" height="70" x="1365" fill="#b8912f"/>
+ <text xmlns="http://www.w3.org/2000/svg" text-anchor="end" font-weight="normal" y="2845" font-family="Helvetica, Arial, sans-serif" font-size="130" x="1310" fill="#1c2733">10  ELEC_REF</text>
+</g>
+</g></g><g partID='50450'><line stroke-linecap='round' stroke='#8c0000' x1='9600' y1='3800' x2='9600' y2='4600' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#cc1414' x1='9600' y1='3800' x2='9600' y2='4600' stroke-width='22.2222' /></g><g partID='50440'><line stroke-linecap='round' stroke='#000000' x1='9100' y1='3800' x2='9100' y2='4600' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#404040' x1='9100' y1='3800' x2='9100' y2='4600' stroke-width='22.2222' /></g><g partID='50430'><line stroke-linecap='round' stroke='#8c0000' x1='8600' y1='3800' x2='8600' y2='4600' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#cc1414' x1='8600' y1='3800' x2='8600' y2='4600' stroke-width='22.2222' /></g><g partID='50420'><line stroke-linecap='round' stroke='#000000' x1='7100' y1='3800' x2='7100' y2='4600' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#404040' x1='7100' y1='3800' x2='7100' y2='4600' stroke-width='22.2222' /></g><g partID='50410'><line stroke-linecap='round' stroke='#8c0000' x1='6600' y1='3800' x2='6600' y2='4600' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#cc1414' x1='6600' y1='3800' x2='6600' y2='4600' stroke-width='22.2222' /></g><g partID='50400'><line stroke-linecap='round' stroke='#7a3a73' x1='6100' y1='3800' x2='6100' y2='4600' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#ab58a2' x1='6100' y1='3800' x2='6100' y2='4600' stroke-width='22.2222' /></g><g partID='50390'><line stroke-linecap='round' stroke='#8c0000' x1='5600' y1='3800' x2='5600' y2='4600' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#cc1414' x1='5600' y1='3800' x2='5600' y2='4600' stroke-width='22.2222' /></g><g partID='50380'><line stroke-linecap='round' stroke='#000000' x1='3500' y1='3800' x2='3500' y2='4600' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#404040' x1='3500' y1='3800' x2='3500' y2='4600' stroke-width='22.2222' /></g><g partID='50370'><line stroke-linecap='round' stroke='#000000' x1='2400' y1='5600' x2='3300' y2='5600' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#404040' x1='2400' y1='5600' x2='3300' y2='5600' stroke-width='22.2222' /></g><g partID='50360'><line stroke-linecap='round' stroke='#8c0000' x1='2400' y1='5400' x2='3300' y2='5400' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#cc1414' x1='2400' y1='5400' x2='3300' y2='5400' stroke-width='22.2222' /></g><g partID='50350'><line stroke-linecap='round' stroke='#00a527' x1='7400' y1='3100' x2='8300' y2='3100' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#25cc35' x1='7400' y1='3100' x2='8300' y2='3100' stroke-width='22.2222' /></g><g partID='50340'><line stroke-linecap='round' stroke='#00a527' x1='7400' y1='2900' x2='8300' y2='2900' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#25cc35' x1='7400' y1='2900' x2='8300' y2='2900' stroke-width='22.2222' /></g><g partID='50330'><line stroke-linecap='round' stroke='#00a527' x1='7400' y1='2700' x2='8300' y2='2700' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#25cc35' x1='7400' y1='2700' x2='8300' y2='2700' stroke-width='22.2222' /></g><g partID='50320'><line stroke-linecap='round' stroke='#00a527' x1='7400' y1='2500' x2='8300' y2='2500' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#25cc35' x1='7400' y1='2500' x2='8300' y2='2500' stroke-width='22.2222' /></g><g partID='50310'><line stroke-linecap='round' stroke='#7a3a73' x1='7400' y1='2300' x2='8300' y2='2300' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#ab58a2' x1='7400' y1='2300' x2='8300' y2='2300' stroke-width='22.2222' /></g><g partID='50300'><line stroke-linecap='round' stroke='#7a3a73' x1='7400' y1='2100' x2='8300' y2='2100' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#ab58a2' x1='7400' y1='2100' x2='8300' y2='2100' stroke-width='22.2222' /></g><g partID='50290'><line stroke-linecap='round' stroke='#7a3a73' x1='7400' y1='1900' x2='8300' y2='1900' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#ab58a2' x1='7400' y1='1900' x2='8300' y2='1900' stroke-width='22.2222' /></g><g partID='50280'><line stroke-linecap='round' stroke='#7a3a73' x1='7400' y1='1700' x2='8300' y2='1700' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#ab58a2' x1='7400' y1='1700' x2='8300' y2='1700' stroke-width='22.2222' /></g><g partID='50270'><line stroke-linecap='round' stroke='#00a527' x1='4400' y1='3500' x2='5300' y2='3500' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#25cc35' x1='4400' y1='3500' x2='5300' y2='3500' stroke-width='22.2222' /></g><g partID='50260'><line stroke-linecap='round' stroke='#1b5bb3' x1='4400' y1='3300' x2='5300' y2='3300' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='4400' y1='3300' x2='5300' y2='3300' stroke-width='22.2222' /></g><g partID='50250'><line stroke-linecap='round' stroke='#1b5bb3' x1='4400' y1='3100' x2='5300' y2='3100' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='4400' y1='3100' x2='5300' y2='3100' stroke-width='22.2222' /></g><g partID='50240'><line stroke-linecap='round' stroke='#1b5bb3' x1='4400' y1='2900' x2='5300' y2='2900' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='4400' y1='2900' x2='5300' y2='2900' stroke-width='22.2222' /></g><g partID='50230'><line stroke-linecap='round' stroke='#1b5bb3' x1='4400' y1='2700' x2='5300' y2='2700' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='4400' y1='2700' x2='5300' y2='2700' stroke-width='22.2222' /></g><g partID='50220'><line stroke-linecap='round' stroke='#1b5bb3' x1='4400' y1='2500' x2='5300' y2='2500' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='4400' y1='2500' x2='5300' y2='2500' stroke-width='22.2222' /></g><g partID='50210'><line stroke-linecap='round' stroke='#1b5bb3' x1='4400' y1='2300' x2='5300' y2='2300' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='4400' y1='2300' x2='5300' y2='2300' stroke-width='22.2222' /></g><g partID='50200'><line stroke-linecap='round' stroke='#1b5bb3' x1='4400' y1='2100' x2='5300' y2='2100' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='4400' y1='2100' x2='5300' y2='2100' stroke-width='22.2222' /></g><g partID='50190'><line stroke-linecap='round' stroke='#1b5bb3' x1='4400' y1='1900' x2='5300' y2='1900' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='4400' y1='1900' x2='5300' y2='1900' stroke-width='22.2222' /></g><g partID='50180'><line stroke-linecap='round' stroke='#ad6a38' x1='4400' y1='1700' x2='5300' y2='1700' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#ef6100' x1='4400' y1='1700' x2='5300' y2='1700' stroke-width='22.2222' /></g><g partID='50170'><line stroke-linecap='round' stroke='#00a527' x1='1600' y1='3500' x2='2500' y2='3500' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#25cc35' x1='1600' y1='3500' x2='2500' y2='3500' stroke-width='22.2222' /></g><g partID='50160'><line stroke-linecap='round' stroke='#1b5bb3' x1='1600' y1='3300' x2='2500' y2='3300' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='1600' y1='3300' x2='2500' y2='3300' stroke-width='22.2222' /></g><g partID='50150'><line stroke-linecap='round' stroke='#1b5bb3' x1='1600' y1='3100' x2='2500' y2='3100' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='1600' y1='3100' x2='2500' y2='3100' stroke-width='22.2222' /></g><g partID='50140'><line stroke-linecap='round' stroke='#1b5bb3' x1='1600' y1='2900' x2='2500' y2='2900' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='1600' y1='2900' x2='2500' y2='2900' stroke-width='22.2222' /></g><g partID='50130'><line stroke-linecap='round' stroke='#1b5bb3' x1='1600' y1='2700' x2='2500' y2='2700' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='1600' y1='2700' x2='2500' y2='2700' stroke-width='22.2222' /></g><g partID='50120'><line stroke-linecap='round' stroke='#1b5bb3' x1='1600' y1='2500' x2='2500' y2='2500' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='1600' y1='2500' x2='2500' y2='2500' stroke-width='22.2222' /></g><g partID='50110'><line stroke-linecap='round' stroke='#1b5bb3' x1='1600' y1='2300' x2='2500' y2='2300' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='1600' y1='2300' x2='2500' y2='2300' stroke-width='22.2222' /></g><g partID='50100'><line stroke-linecap='round' stroke='#1b5bb3' x1='1600' y1='2100' x2='2500' y2='2100' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='1600' y1='2100' x2='2500' y2='2100' stroke-width='22.2222' /></g><g partID='50090'><line stroke-linecap='round' stroke='#1b5bb3' x1='1600' y1='1900' x2='2500' y2='1900' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#418dd9' x1='1600' y1='1900' x2='2500' y2='1900' stroke-width='22.2222' /></g><g partID='50080'><line stroke-linecap='round' stroke='#ad6a38' x1='1600' y1='1700' x2='2500' y2='1700' stroke-width='44.4444' /><line stroke-linecap='round' stroke='#ef6100' x1='1600' y1='1700' x2='2500' y2='1700' stroke-width='22.2222' /></g></svg>

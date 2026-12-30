@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module moduleId="eeg_afe8_modules_protection" fritzingVersion="1.0.8">
+ <version>1</version>
+ <author>fzgen (Fritzing MCP)</author>
+ <title>Input protection and filter</title>
+ <label>J</label>
+ <date>2026-12-30</date>
+ <tags><tag>header</tag><tag>fzgen</tag></tags>
+ <properties>
+  <property name="family">eeg_afe8 module protection</property>
+  <property name="pins">21</property>
+  <property name="pitch">0.1in (2.54mm)</property>
+  <property name="pin labels">ELEC_BIAS, ELEC_CP6, ELEC_FC6, ELEC_Cz, ELEC_Fz, ELEC_CP5, ELEC_T7, ELEC_FC5, ELEC_F7, ELEC_REF, BIASOUT, IN8_CP6, IN7_FC6, IN6_Cz, IN5_Fz, IN4_CP5, IN3_T7, IN2_FC5, IN1_F7, REF_IN, GND</property>
+ </properties>
+ <description>Input protection and filter. Module-level wiring picture. The KiCad schematic is authoritative. Research prototype. Not a medical device. Not evaluated for safety on people.</description>
+ <views>
+  <iconView><layers image="breadboard/eeg_afe8_modules_protection_breadboard.svg"><layer layerId="icon"/></layers></iconView>
+  <breadboardView><layers image="breadboard/eeg_afe8_modules_protection_breadboard.svg"><layer layerId="breadboard"/></layers></breadboardView>
+  <schematicView><layers image="schematic/eeg_afe8_modules_protection_schematic.svg"><layer layerId="schematic"/></layers></schematicView>
+  <pcbView><layers image="pcb/eeg_afe8_modules_protection_pcb.svg"><layer layerId="copper0"/><layer layerId="silkscreen"/><layer layerId="copper1"/></layers></pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="ELEC_BIAS" type="male">
+   <description>pin 1: ELEC_BIAS</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector0pin"/><p layer="copper1" svgId="connector0pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="ELEC_CP6" type="male">
+   <description>pin 2: ELEC_CP6</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector1pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector1pin"/><p layer="copper1" svgId="connector1pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector2" name="ELEC_FC6" type="male">
+   <description>pin 3: ELEC_FC6</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector2pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector2pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector2pin"/><p layer="copper1" svgId="connector2pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector3" name="ELEC_Cz" type="male">
+   <description>pin 4: ELEC_Cz</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector3pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector3pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector3pin"/><p layer="copper1" svgId="connector3pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector4" name="ELEC_Fz" type="male">
+   <description>pin 5: ELEC_Fz</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector4pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector4pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector4pin"/><p layer="copper1" svgId="connector4pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector5" name="ELEC_CP5" type="male">
+   <description>pin 6: ELEC_CP5</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector5pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector5pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector5pin"/><p layer="copper1" svgId="connector5pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector6" name="ELEC_T7" type="male">
+   <description>pin 7: ELEC_T7</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector6pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector6pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector6pin"/><p layer="copper1" svgId="connector6pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector7" name="ELEC_FC5" type="male">
+   <description>pin 8: ELEC_FC5</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector7pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector7pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector7pin"/><p layer="copper1" svgId="connector7pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector8" name="ELEC_F7" type="male">
+   <description>pin 9: ELEC_F7</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector8pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector8pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector8pin"/><p layer="copper1" svgId="connector8pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector9" name="ELEC_REF" type="male">
+   <description>pin 10: ELEC_REF</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector9pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector9pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector9pin"/><p layer="copper1" svgId="connector9pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector10" name="BIASOUT" type="male">
+   <description>pin 11: BIASOUT</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector10pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector10pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector10pin"/><p layer="copper1" svgId="connector10pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector11" name="IN8_CP6" type="male">
+   <description>pin 12: IN8_CP6</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector11pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector11pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector11pin"/><p layer="copper1" svgId="connector11pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector12" name="IN7_FC6" type="male">
+   <description>pin 13: IN7_FC6</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector12pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector12pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector12pin"/><p layer="copper1" svgId="connector12pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector13" name="IN6_Cz" type="male">
+   <description>pin 14: IN6_Cz</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector13pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector13pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector13pin"/><p layer="copper1" svgId="connector13pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector14" name="IN5_Fz" type="male">
+   <description>pin 15: IN5_Fz</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector14pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector14pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector14pin"/><p layer="copper1" svgId="connector14pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector15" name="IN4_CP5" type="male">
+   <description>pin 16: IN4_CP5</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector15pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector15pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector15pin"/><p layer="copper1" svgId="connector15pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector16" name="IN3_T7" type="male">
+   <description>pin 17: IN3_T7</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector16pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector16pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector16pin"/><p layer="copper1" svgId="connector16pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector17" name="IN2_FC5" type="male">
+   <description>pin 18: IN2_FC5</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector17pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector17pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector17pin"/><p layer="copper1" svgId="connector17pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector18" name="IN1_F7" type="male">
+   <description>pin 19: IN1_F7</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector18pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector18pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector18pin"/><p layer="copper1" svgId="connector18pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector19" name="REF_IN" type="male">
+   <description>pin 20: REF_IN</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector19pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector19pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector19pin"/><p layer="copper1" svgId="connector19pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector20" name="GND" type="male">
+   <description>pin 21: GND</description>
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector20pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector20pin"/></schematicView>
+    <pcbView><p layer="copper0" svgId="connector20pin"/><p layer="copper1" svgId="connector20pin"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>
