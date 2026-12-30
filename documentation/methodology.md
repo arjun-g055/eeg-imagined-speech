@@ -98,3 +98,15 @@ inner speech cannot show anything, so the same ablation is also run on `pronounc
 
 Above-chance `precue`; above-chance label-shuffled runs; EOG/EMG-only matching EEG; `cue` well above `action`; one
 participant carrying the average. Each is reported whether or not it occurs.
+
+## Part 2. Amendments and deviations
+
+Each entry says when it was made and whether inner-speech decoding results existed at that time.
+
+1. **2026-12-30, before any decoding result.** The recorded triggers show that the trial timing is later than the
+   paper states. In participant 01 (500 trials), measured from trigger 42: the cue appears at 0.532-0.551 s (paper:
+   0.5), disappears at 1.066-1.101 s (paper: 1.0), and the relax period starts at 3.60-3.65 s (paper: 3.5). The planned
+   `action` window (1.0-3.5 s) therefore still contains up to about 0.1 s of the triangle. The windows are **not**
+   changed. Instead the rule for interpreting them is made stricter: an above-chance `action` score may be described as
+   possible inner-speech decoding only if `late_action` (1.5-3.5 s, no triangle) is above chance too. `precue` is
+   unaffected.
