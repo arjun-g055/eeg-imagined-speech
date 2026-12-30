@@ -1,0 +1,24 @@
+[project]
+name = "eeg-imagined-speech"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "braindecode>=2.1.0",
+    "matplotlib>=3.11.2",
+    "mne>=1.13.2",
+    "mne-bids>=0.21.0",
+    "moabb>=1.7.2",
+    "neurokit2>=0.3.0",
+    "numpy>=2.6.0",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "streamlit>=1.69.0",
+    "torch>=2.16.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
