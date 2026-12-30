@@ -2,5 +2,19 @@
 .pytest_cache/
 __pycache__/
 .DS_Store
+.serena/
 /data/
-/results/
+# large or regenerable; small CSV/JSON results and the demo checkpoint are committed
+/checkpoints/*
+!/checkpoints/demo/
+/experiments/**/*.pt
+/experiments/**/*.npz
+/results/**/*.npz
+# manufacturer PDFs are copyrighted: hardware/datasheets/SOURCES.md lists URLs and checksums instead
+/hardware/datasheets/*.pdf
+/hardware/kicad/*-backups/
+/hardware/kicad/.history/
+/hardware/kicad/.schgen-backup/
+/hardware/kicad/.pcbgen-backup/
+/hardware/kicad/*.kicad_prl
+/hardware/kicad/fp-info-cache
