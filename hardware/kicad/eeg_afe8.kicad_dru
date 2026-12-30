@@ -1,0 +1,12 @@
+(version 1)
+# hardware_design.md section 8, rule 1. An engineering choice, not a figure from a safety standard.
+(rule "electrode_to_battery_2mm"
+  (constraint clearance (min 2.0mm))
+  (condition "(A.NetName == '/Electrode inputs/ELEC_*' || A.NetName == '/Electrode inputs/BIAS_MID') && (B.NetName == '/Power/VBAT_IN' || B.NetName == '/Power/VBAT_F' || B.NetName == '/Power/VBAT_P' || B.NetName == '/Power/Q1_G' || B.NetName == '+BATT' || B.NetName == '/Power/CFLY_A' || B.NetName == '/Power/CFLY_B' || B.NetName == '/Power/VNEG_CP')"))
+# Clearance is judged layer by layer. These two rules also stop overlap between layers.
+(rule "electrode_zone_nets"
+  (constraint disallow track via pad zone)
+  (condition "A.intersectsArea('ELECTRODE_ZONE') && A.NetName != '/Electrode inputs/ELEC_*' && A.NetName != '/Electrode inputs/BIAS_MID' && A.NetName != 'GND' && A.NetName != 'unconnected-*'"))
+(rule "electrode_guard_2mm"
+  (constraint disallow track via pad zone)
+  (condition "(A.intersectsArea('ELECTRODE_GUARD') || A.intersectsArea('ELECTRODE_ZONE')) && (A.NetName == '/Power/VBAT_IN' || A.NetName == '/Power/VBAT_F' || A.NetName == '/Power/VBAT_P' || A.NetName == '/Power/Q1_G' || A.NetName == '+BATT' || A.NetName == '/Power/CFLY_A' || A.NetName == '/Power/CFLY_B' || A.NetName == '/Power/VNEG_CP')"))

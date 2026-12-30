@@ -1,0 +1,50 @@
+pad nets: 360 pads compared with 359 schematic pins, 0 differences
+electrode-side to battery-side copper, any layer seen from above: 18.14 mm (R19.1 to TP1.1)
+nets in the electrode zone, all layers: BIAS_MID, ELEC_*, GND, no net
+  F7: J2 to resistor 10.5 mm, resistor to ADC 9.2 mm, vias 0
+  FC5: J2 to resistor 11.0 mm, resistor to ADC 8.9 mm, vias 0
+  T7: J2 to resistor 10.7 mm, resistor to ADC 8.7 mm, vias 0
+  CP5: J2 to resistor 10.8 mm, resistor to ADC 8.4 mm, vias 0
+  Fz: J2 to resistor 10.5 mm, resistor to ADC 8.2 mm, vias 0
+  Cz: J2 to resistor 10.8 mm, resistor to ADC 8.2 mm, vias 0
+  FC6: J2 to resistor 10.1 mm, resistor to ADC 8.5 mm, vias 0
+  CP6: J2 to resistor 10.5 mm, resistor to ADC 8.7 mm, vias 0
+  REF: J2 to resistor 10.1 mm, REF_IN tree total 68.2 mm, vias 0
+  BIAS: J2 to R21 11.0 mm, BIAS_MID 1.6 mm, BIASOUT total 16.4 mm
+ADC capacitors, pad edge to pin edge (supply pin / return pin); copper path on the top layer without a via:
+  C38: 4.1 mm yes / 4.7 mm yes (U1.54/53)
+  C39: 2.8 mm yes / 3.8 mm yes (U1.54/53)
+  C40: 2.1 mm yes / 3.8 mm yes (U1.59/58)
+  C41: 2.1 mm yes / 3.5 mm yes (U1.56/57)
+  C42: 2.8 mm yes / 4.5 mm yes (U1.21/23)
+  C43: 2.0 mm yes / 3.6 mm yes (U1.22/23)
+  C44: 3.2 mm yes / 4.6 mm yes (U1.19/20)
+  C45: 2.3 mm yes / 4.8 mm yes (U1.48/49)
+  C46: 0.7 mm yes / 3.2 mm yes (U1.48/49)
+  C47: 3.8 mm yes / 5.1 mm yes (U1.50/51)
+  C31: 4.6 mm yes / 7.7 mm yes (U1.28/32)
+  C32: 1.9 mm yes / 3.1 mm yes (U1.30/32)
+  C33: 2.2 mm yes / 3.5 mm yes (U1.55/53)
+  C34: 1.9 mm yes / 3.5 mm yes (U1.55/57)
+  C35: 2.0 mm yes / 3.3 mm yes (U1.26/32)
+  C36: 1.6 mm yes / 3.5 mm yes (U1.24/25)
+  C37: 1.7 mm yes / 3.3 mm yes (U1.24/25)
+LM27762 loops through pad centres:
+  flying capacitor C3: perimeter 6.4 mm, area 2.2 mm2
+  input C2: perimeter 6.4 mm, area 2.2 mm2
+  negative pump output C4: perimeter 7.9 mm, area 2.2 mm2
+  negative regulator C6: perimeter 7.8 mm, area 3.2 mm2
+  positive regulator C5: perimeter 9.1 mm, area 1.5 mm2
+  U2 centre to nearest ADC input pin: 21.3 mm
+In1 ground plane: 1 piece(s), 0 tracks; under the analogue part 16 openings (antipads and screw holes), widest first, mm: 2.70 0.90 0.90 0.90
+  pour N2V5_FEED F.Cu: 1 piece(s), mm2: 91.8
+  pour N2V5_ADC F.Cu: 1 piece(s), mm2: 70.9
+  pour GND_TOP F.Cu: 12 piece(s), mm2: 1685.3 19.9 6.8 3.1 2.8 1.9 0.5 0.5 0.5 0.4 0.3 0.2
+  pour N2V5_TOP F.Cu: 1 piece(s), mm2: 10.4
+  pour GND_BOTTOM B.Cu: 1 piece(s), mm2: 2578.6
+  pour GND_PLANE In1.Cu: 1 piece(s), mm2: 2662.8
+  pour P2V5 In2.Cu: 1 piece(s), mm2: 461.3
+  pour P3V0 In2.Cu: 1 piece(s), mm2: 659.0
+  pour GND_IN2 In2.Cu: 1 piece(s), mm2: 1444.5
+antenna strip 4.25 x 24 mm: 0 pads/tracks/vias, 0.000 mm2 of pour, all layers
+faults: 0

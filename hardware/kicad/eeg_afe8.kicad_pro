@@ -21,10 +21,139 @@
         "priority": 2147483647,
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Electrode",
+        "wire_width": 6,
+        "bus_width": 12,
+        "track_width": 0.2,
+        "clearance": 0.15,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "line_style": 0,
+        "priority": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Battery",
+        "wire_width": 6,
+        "bus_width": 12,
+        "track_width": 0.5,
+        "clearance": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "line_style": 0,
+        "priority": 1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Supply",
+        "wire_width": 6,
+        "bus_width": 12,
+        "track_width": 0.3,
+        "clearance": 0.15,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "line_style": 0,
+        "priority": 2,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
       }
     ],
     "meta": {
       "version": 5
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "Electrode",
+        "pattern": "/Electrode inputs/ELEC_*"
+      },
+      {
+        "netclass": "Electrode",
+        "pattern": "/Electrode inputs/BIAS_MID"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "/Power/VBAT_IN"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "/Power/VBAT_F"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "/Power/VBAT_P"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "/Power/Q1_G"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "+BATT"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "/Power/CFLY_A"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "/Power/CFLY_B"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "/Power/VNEG_CP"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "/Power/V*_RAW"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "+2V5"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "-2V5"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "+3V0"
+      }
+    ]
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.5,
+        "min_through_hole_diameter": 0.3,
+        "min_via_annular_width": 0.1,
+        "min_copper_edge_clearance": 0.4,
+        "min_hole_to_hole": 0.25,
+        "min_hole_clearance": 0.25,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.12
+      }
     }
   }
 }

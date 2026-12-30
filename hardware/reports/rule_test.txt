@@ -1,0 +1,4 @@
+  electrode_guard_2mm: 1 report(s) e.g. Items not allowed (rule 'electrode_guard_2mm') Track [+BATT] on B.Cu, length 1.0000 mm
+  electrode_to_battery_2mm: 3 report(s) e.g. Clearance violation (rule 'electrode_to_battery_2mm' clearance 2.0000 mm; actual 1.5500 mm) Track [/Electrode inputs/ELEC_BIAS] on F.Cu, length 3.7500 mm / Track [+BATT] on F.Cu, length 1.0000 mm
+  electrode_zone_nets: 1 report(s) e.g. Items not allowed (rule 'electrode_zone_nets') Track [+3V0] on B.Cu, length 1.0000 mm
+faults: 0

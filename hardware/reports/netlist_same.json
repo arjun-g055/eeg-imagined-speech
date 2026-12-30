@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "command": "netlist same",
+  "answer": "yes",
+  "data": {
+    "a": "/Users/arjun/Documents/mitthink/hardware/kicad/eeg_afe8.kicad_sch",
+    "a_kind": "schematic",
+    "b": "/Users/arjun/Documents/mitthink/hardware/kicad/eeg_afe8.kicad_pcb",
+    "b_kind": "board",
+    "same": true,
+    "only_in_a": [],
+    "only_in_b": []
+  },
+  "skipped": []
+}
