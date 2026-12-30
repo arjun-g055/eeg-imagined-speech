@@ -126,3 +126,20 @@ Each entry says when it was made and whether inner-speech decoding results exist
    1e-13. On random input a batch of 64 took about 29 ms instead of 104-143 ms. Seeds 0, 1 and 2 are therefore used for
    every network run again, including the label-shuffle and `late_action` runs. Dropout draws differ between CPU and
    GPU, so individual scores can differ from a CPU run; the device is recorded with every run.
+5. **2026-12-30, before any inner-speech decoding result. Repeated word orders.** Participants 05 and 09 received the
+   same word order in all 15 runs; 04 and 06 received the same order in session 1 and in runs 1-2 of session 2. Trials
+   of these pairs are not independent in `loso`. Trial position is not a model input, but slow drift could carry it.
+   The primary `loso` analysis is unchanged. A sensitivity analysis repeats the four affected folds, for all three
+   models and seeds, with the twin participant removed from training *and* validation, and reports both scores side by
+   side. `within` is unaffected: no order repeats within a participant.
+6. **2026-12-30, before any inner-speech decoding result. Stronger eye-movement control.** Band power ignores the sign
+   of a deflection, so the planned EOG-only control cannot tell a look to the left from a look to the right. The
+   recordings suggest gaze follows the cue on average (descriptive, untested). An exploratory control is added:
+   logistic regression on the *signed* EOG time course, 0.25 s means of the horizontal (EXG3 minus EXG4) and vertical
+   (EXG6 minus EXG5) derivations, each trial referred to its own mean over the 0.5 s before the cue, on inner speech
+   in the `cue`, `action` and `late_action` windows and both splits. The temple electrodes are swapped between
+   participants, so the horizontal sign is corrected per participant from its correlation with F7/F8. That uses no word
+   labels, but in `loso` it does use unlabelled data of the test participant and is therefore transductive. If this
+   control is above chance, an above-chance EEG score, above all from the networks, cannot be attributed to speech.
+7. **2026-12-30.** Amendment 1's timing holds in all 30 sessions: cue on 0.532-0.566 s, cue off 1.066-1.116 s, relax
+   3.600-3.666 s, with no difference between words. No cue appears before 0.5 s, so `precue` is clean.
