@@ -1,0 +1,152 @@
+"""Design calculations for eeg_afe8. Run: uv run python hardware/calculations.py
+
+Research prototype. Not a medical device. Not evaluated for safety on people.
+All results are calculated, not measured. Page numbers refer to the files listed in hardware/datasheets/SOURCES.md.
+"""
+import numpy as np
+
+K, T = 1.380649e-23, 310.0          # Boltzmann constant; body temperature is the conservative choice for noise
+R_E, C_DIFF = 160e3, 220e-12        # R11-R19, C21-C28
+R_BIAS = 2 * R_E                    # R20 + R21 in series
+R_FB, C_FB = 1e6, 10e-9            # R10, C12
+R_FILT = 4.7                        # R6, R7
+TOL = 0.01                          # all resistors 1 %
+GAIN, FS, F_MOD = 12, 250, 1.024e6  # default gain, samples/s, modulator clock (SBAS499C p.9)
+F_LO, F_HI = 0.5, 40.0              # decoder band (documentation/interfaces.md)
+V_BAT = (3.3, 3.7, 4.2)             # firmware cut-off, nominal, full
+LIMIT_SFC, LIMIT_NC = 50e-6, 10e-6  # d.c. patient auxiliary current: IEC 60601-1:2005 Table 3 p.171, see hardware_design.md
+
+rows = []
+
+
+def show(name, value, unit, note="", ok=None):
+    rows.append(ok)
+    print(f"  {name:<58}{value:>10.4g} {unit:<8}{'' if ok is None else 'ok  ' if ok else 'FAIL'} {note}")
+
+
+def par(*r):
+    return 1 / sum(1 / x for x in r)
+
+
+print("Supply rails (LM27762 VFB p.5, dividers 110k/100k, ADS1299 IAVDD 7.14 mA typ. p.10)")
+i_avdd = 7.14e-3
+k = 1 + 110 / 100
+kmin, kmax = 1 + 110 * (1 - TOL) / (100 * (1 + TOL)), 1 + 110 * (1 + TOL) / (100 * (1 - TOL))
+pos, neg = 1.2 * k, 1.22 * k
+span = pos + neg - 2 * i_avdd * R_FILT
+span_min = (1.182 + 1.202) * kmin - 2 * i_avdd * R_FILT * 1.1
+span_max = (1.218 + 1.238) * kmax
+show("+2V5 at the regulator", pos, "V")
+show("-2V5 at the regulator", -neg, "V")
+show("AVDD - AVSS, typical at the ADC", span, "V")
+show("AVDD - AVSS, minimum", span_min, "V", "needs >= 4.75 V (SBAS499C sec. 7.3)", span_min >= 4.75)
+show("AVDD - AVSS, maximum", span_max, "V", "needs <= 5.25 V", span_max <= 5.25)
+show("+3V0 headroom at 3.3 V battery", 3.3 - 3.0, "V", "TPS7A20 needs VOUT + 0.3 V", 3.3 - 3.0 >= 0.3 - 1e-9)
+show("-2V5 regulator headroom at 3.3 V battery", 3.3 - 25 * 7.5e-3 - neg, "V", "25 ohm charge pump (Fig. 5-4)",
+     3.3 - 25 * 7.5e-3 - neg > 0.2)
+
+print("\nInput range and resolution (SBAS499C eq. 8 and eq. 4 p.23)")
+fs_v = 4.5 / GAIN
+lsb = 2 * 4.5 / GAIN / 2**24
+cm = span_min / 2 - 0.2 - GAIN * 0.3 / 2
+show("full scale at gain 12, plus and minus", fs_v * 1e3, "mV", "electrode offset allowed for: 300 mV", fs_v > 0.3)
+show("full scale at gain 24, plus and minus", 4.5 / 24 * 1e3, "mV", "why gain 24 is not the default")
+show("LSB", lsb * 1e9, "nV")
+show("common-mode range left with 300 mV offset, plus and minus", cm, "V", "held near 0 V by the bias loop", cm > 0.3)
+show("offset from 300 pA input bias current", 300e-12 * R_E * 1e6, "uV")
+
+print("\nNoise, 0.5-40 Hz, input referred")
+band = F_HI - F_LO
+en = np.sqrt(4 * K * T * R_E)
+n_r = en * np.sqrt(2 * band)                    # signal and reference resistor
+n_adc = 0.16e-6 * np.sqrt(band / 65)            # Table 1 p.16: 0.16 uVrms in 65 Hz at gain 12, taken as white
+n_tot = np.hypot(n_r, n_adc)
+show("one series resistor", en * 1e9, "nV/rtHz")
+show("signal + reference resistors", n_r * 1e6, "uVrms")
+show("ADS1299 at gain 12", n_adc * 1e6, "uVrms")
+show("total", n_tot * 1e6, "uVrms", "own target < 0.5; electrode noise is extra", n_tot < 0.5e-6)
+
+print("\nInput filter")
+fc = 1 / (2 * np.pi * 2 * R_E * C_DIFF)
+att = 20 * np.log10(np.hypot(1, F_MOD / fc))
+droop = -20 * np.log10(np.hypot(1, F_HI / fc))
+f_ref = 1 / (2 * np.pi * (R_E + 8 * R_E) * C_DIFF)     # same signal on all eight channels: REF carries 8 currents
+droop8 = -20 * np.log10(np.hypot(1, F_HI / f_ref))
+xtalk = 20 * np.log10(2 * np.pi * F_HI * C_DIFF * R_E)
+cm2dm = 20 * np.log10(2 * np.pi * 60 * R_E * 7 * 20e-12)  # REF pin load 8 x 20 pF against 20 pF on a channel
+show("corner, one channel driven", fc, "Hz")
+show("corner, all channels driven alike", f_ref, "Hz")
+show("attenuation at the 1.024 MHz modulator clock", att, "dB", "first alias band", att > 40)
+show("droop at 40 Hz, worst case", droop8, "dB", "", droop8 > -0.1)
+show("coupling between channels through R19 at 40 Hz", xtalk, "dB", "", xtalk < -35)
+show("60 Hz common mode turned into signal, before bias drive", cm2dm, "dB", "", cm2dm < -35)
+
+print("\nBias loop (gain set by 330k per input, eq. 11; 16 inputs; amplifier GBW 100 kHz p.9)")
+f = np.logspace(0, 6, 60001)
+s = 2j * np.pi * f
+z_in, z_fb = 330e3 / 16, 1 / (1 / R_FB + s * C_FB)
+amp = 2 * np.pi * 100e3 / s
+h = (z_fb / z_in) / (1 + (1 + z_fb / z_in) / amp)
+show("gain at 60 Hz", abs(np.interp(60, f, abs(h))), "")
+for c_body in (50e-12, 200e-12, 500e-12):
+    body = 1 / (1 + s * R_BIAS * c_body)
+    sense = 0.5 / (1 + s * R_E * 20e-12) + 0.5 / (1 + s * R_E * 180e-12)
+    loop = h * body * sense
+    i = np.argmax(abs(loop) < 1)
+    pm = 180 + np.degrees(np.unwrap(np.angle(loop)))[i]
+    show(f"phase margin, body to board {c_body * 1e12:.0f} pF", pm, "deg", f"crossover {f[i]:.0f} Hz", pm > 45)
+
+print("\nD.c. fault current through one electrode, resistors at -1 %, body resistance taken as 0")
+r, rb, bat, cp = R_E * (1 - TOL), R_BIAS * (1 - TOL), 4.2, 4.2
+v_adc, v_all = span_max, bat + cp
+one_vs_rest = r + r / 8
+single = {
+    "ADC input stuck at a rail, BIAS at the other": v_adc / (r + rb),
+    "two inputs at opposite rails": v_adc / (2 * r),
+    "ADC failed: one input against the other eight": v_adc / one_vs_rest,
+    "ADC failed: all nine inputs against BIAS": v_adc / (r / 9 + rb),
+    "as above with R20 or R21 shorted": v_adc / (r / 9 + rb / 2),
+    "one series resistor shorted, that input at a rail": v_adc / (r / 8),
+    "+BATT touches the chip side of one resistor": (bat + span_max / 2) / one_vs_rest,
+    "U2 shorted (rails +4.2/-4.2 V) and the ADC failed with it": v_all / one_vs_rest,
+}
+for name, i_f in single.items():
+    if name.startswith("one series"):            # two faults: resistor and ADC. Listed so that nobody assumes it is covered
+        show(name, i_f * 1e6, "uA", "two independent faults, NOT covered")
+    else:
+        show(name, i_f * 1e6, "uA", "limit 50", i_f < LIMIT_SFC)
+show("same worst case with 100k instead of 160k", v_all / (99e3 * 1.125) * 1e6, "uA", "why R is 160k")
+touch = (bat + span_max / 2) / rb + 8 * (bat - span_max / 2 - 0.3) / r     # other inputs clamp at AVDD + 0.3 V
+show("+BATT touches electrode-side copper", touch * 1e6, "uA", "single fault, NOT covered by R: prevented only by spacing")
+show("lead-off source set to 24 uA (+20 %) by mistake", min(28.8e-6, span_max / one_vs_rest) * 1e6, "uA",
+     "above the 10 uA normal limit: firmware must block it")
+show("lead-off source at 6 nA (+20 %)", 7.2e-3, "uA", "limit 10", 7.2e-9 < LIMIT_NC)
+show("normal leakage: 300 pA input + 0.5 nA ESD", 0.8e-3, "uA", "limit 10", 0.8e-9 < LIMIT_NC)
+
+print("\nRadio (Nordic S140 throughput table: 702.8 kbit/s at LE 1M, 50 ms interval, MTU 247)")
+rate = (24 + 8 * 24) * FS
+show("payload, 8 channels and status word", rate / 1e3, "kbit/s")
+show("share of the published LE 1M throughput", rate / 702.8e3 * 100, "%", "", rate < 0.25 * 702.8e3)
+show("SPI time per sample at 2 MHz", 216 / 2e6 * 1e6, "us", "of 4000 us", 216 / 2e6 < 0.1 / FS)
+
+print("\nPower")
+budget = {"ADC analogue, both rails (7.14 mA each)": 14.28, "LM27762 quiescent": 0.39, "ADC digital": 1.0,
+          "nRF52840 average (estimate, not measured)": 4.0, "LED on": 1.0, "three pull-downs held high": 0.9}
+total = sum(budget.values())
+for name, ma in budget.items():
+    show(name, ma, "mA")
+show("total", total, "mA")
+show("run time, 500 mAh cell, 80 % usable", 0.8 * 500 / total, "h", "", 0.8 * 500 / total > 8)
+i_max = (total - 4 + 16.4 + 3.3) * 1e-3          # radio at +8 dBm and CPU running
+show("peak current", i_max * 1e3, "mA", "PTC holds 200 mA", i_max < 0.1)
+drop = i_max * (2.6 + 0.085)
+show("drop across F1 and Q1 at peak", drop * 1e3, "mV", "", drop < 0.15)
+p_u2 = (4.2 - pos) * 7.3e-3 + (4.2 - neg) * 7.3e-3 + 4.2 * 0.39e-3
+p_u3 = (4.2 - 3.0) * 27e-3
+show("U2 dissipation at 4.2 V", p_u2 * 1e3, "mW", f"rise {p_u2 * 62.2:.1f} K", p_u2 * 62.2 < 10)
+show("U3 dissipation at 4.2 V, peak load", p_u3 * 1e3, "mW", f"rise {p_u3 * 187.1:.1f} K", p_u3 * 187.1 < 10)
+show("battery sense at 4.2 V", 2.1, "V", "ADC range 0 to 3.0 V", True)
+
+checks = [r for r in rows if r is not None]
+print(f"\n{sum(checks)} of {len(checks)} margins pass")
+assert all(checks), "a margin failed, see FAIL above"

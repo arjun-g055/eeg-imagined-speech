@@ -1,0 +1,779 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "c86f0d35-edae-53bb-ab8e-993718631709")
+	(paper "A4")
+	(title_block
+		(title "8-channel wireless EEG acquisition board")
+		(date "2026-12-30")
+		(rev "A")
+		(company "eeg_afe8")
+		(comment 1 "Research prototype. Not a medical device. Not evaluated for safety on people.")
+	)
+	(lib_symbols
+	)
+	(text "Research prototype. Not a medical device. Not evaluated for safety on people."
+		(exclude_from_sim no)
+		(at 38.1 27.94 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "7bd58613-599b-5936-a483-72cfaf282f0a")
+	)
+	(text "Eight electrodes, reference (right earlobe) and bias (Fpz) enter on J2. ADS1299: 250 samples/s, 24 bit, gain 12.\nData leaves by Bluetooth Low Energy only."
+		(exclude_from_sim no)
+		(at 38.1 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a6804a62-3d85-5cf3-8aaf-6f35f159d0c4")
+	)
+	(text "Supplies: one removable 1S cell -> +BATT (3.0 to 4.2 V)\n+BATT -> U2 -> +2V5 and -2V5: ADS1299 analogue\n+BATT -> U3 -> +3V0: ADS1299 digital, radio module\nThe rails are global power symbols, so they have no sheet pins."
+		(exclude_from_sim no)
+		(at 96.52 134.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f10ad1b7-70f5-5092-b267-7315be088346")
+	)
+	(wire
+		(pts
+			(xy 175.26 60.96) (xy 208.28 60.96)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "26c585d1-2932-5d8d-b7b6-a45fb5e6f904")
+	)
+	(wire
+		(pts
+			(xy 175.26 71.12) (xy 208.28 71.12)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "29bd638f-f85c-5069-bd47-4654e2f22fb7")
+	)
+	(wire
+		(pts
+			(xy 88.9 55.88) (xy 121.92 55.88)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "36b9e02d-ccd1-5588-82fc-47cc3382ee5e")
+	)
+	(wire
+		(pts
+			(xy 175.26 91.44) (xy 208.28 91.44)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "3c0a5c63-7ac8-5d30-b72e-1540ee6c717f")
+	)
+	(wire
+		(pts
+			(xy 88.9 60.96) (xy 121.92 60.96)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "51fd9ecc-82c4-5f84-b2ef-339cb541acd5")
+	)
+	(wire
+		(pts
+			(xy 88.9 86.36) (xy 121.92 86.36)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "5238f96e-2389-569d-b2fc-dce265da32cb")
+	)
+	(wire
+		(pts
+			(xy 88.9 91.44) (xy 121.92 91.44)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "5fd20249-1f53-5aa7-8283-87d04343a4b9")
+	)
+	(wire
+		(pts
+			(xy 88.9 71.12) (xy 121.92 71.12)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "6ab875e7-8c4d-5dd1-a30a-ad2ae6a1a33d")
+	)
+	(wire
+		(pts
+			(xy 175.26 55.88) (xy 208.28 55.88)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "7f7f0b58-f489-5e98-b2d3-15963a30661b")
+	)
+	(wire
+		(pts
+			(xy 175.26 66.04) (xy 208.28 66.04)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "879ca741-78da-5b42-8303-681b9835ce67")
+	)
+	(wire
+		(pts
+			(xy 88.9 66.04) (xy 121.92 66.04)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "9933e26a-f5b7-5e4a-b57a-385d41da781c")
+	)
+	(wire
+		(pts
+			(xy 175.26 81.28) (xy 208.28 81.28)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "a2121d8c-3091-55b5-bf1b-6ec2f6bdf7b1")
+	)
+	(wire
+		(pts
+			(xy 175.26 86.36) (xy 208.28 86.36)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "b40e0763-0126-5933-980f-30acca623123")
+	)
+	(wire
+		(pts
+			(xy 88.9 96.52) (xy 121.92 96.52)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "b9d4cae4-7681-58e7-9216-9e9820ca5b6e")
+	)
+	(wire
+		(pts
+			(xy 175.26 76.2) (xy 208.28 76.2)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "ba07bc33-89f8-539e-8c19-f12a49a916bd")
+	)
+	(wire
+		(pts
+			(xy 88.9 76.2) (xy 121.92 76.2)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "dfda45f5-ad92-521c-9d33-8c44ccf7e8f3")
+	)
+	(wire
+		(pts
+			(xy 88.9 101.6) (xy 121.92 101.6)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "e7b19d17-7a56-529e-ad2a-11720efc96c0")
+	)
+	(wire
+		(pts
+			(xy 88.9 81.28) (xy 121.92 81.28)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "f4945811-ae23-51e4-a263-6ec6299740ca")
+	)
+	(sheet
+		(at 208.28 48.26)
+		(size 50.8 60.96)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0838bacf-6c2b-5d7b-83ca-68f182028047")
+		(property "Sheetname" "Microcontroller and radio"
+			(at 208.28 47.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "eeg_afe8_mcu.kicad_sch"
+			(at 208.28 110.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ADC_SCLK" output
+			(at 208.28 55.88 180)
+			(uuid "6b1f2af4-c304-592c-9219-b49f861f4733")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_DIN" output
+			(at 208.28 60.96 180)
+			(uuid "193ca93b-0dc3-59e3-b3d5-de3190dff6d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MISO" input
+			(at 208.28 66.04 180)
+			(uuid "ab9f32bf-445c-547b-9f38-3aa5e9d48188")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "nCS" output
+			(at 208.28 71.12 180)
+			(uuid "c2cd2ffc-08de-5a82-abfc-ddbac729cdcb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "nDRDY" input
+			(at 208.28 76.2 180)
+			(uuid "7fb8b41d-78b9-5c8b-8b96-94958f198756")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "START" output
+			(at 208.28 81.28 180)
+			(uuid "b0e04989-b3ed-51ea-be08-3b52a08adcbf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "nPWDN" output
+			(at 208.28 86.36 180)
+			(uuid "2a294368-128f-53b0-ac68-db12b1e68574")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "nRST_ADC" output
+			(at 208.28 91.44 180)
+			(uuid "7b16a577-f608-58a7-b4f6-202b93ec4ee6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "eeg_afe8"
+				(path "/c86f0d35-edae-53bb-ab8e-993718631709"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 38.1 129.54)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5221791d-e9e1-5fb3-a07e-a3bad5a09c32")
+		(property "Sheetname" "Power"
+			(at 38.1 128.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "eeg_afe8_power.kicad_sch"
+			(at 38.1 156.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "eeg_afe8"
+				(path "/c86f0d35-edae-53bb-ab8e-993718631709"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 121.92 48.26)
+		(size 53.34 60.96)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "55ce7d1a-11d5-559c-b881-44d14fe1c487")
+		(property "Sheetname" "ADS1299 analogue front end"
+			(at 121.92 47.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "eeg_afe8_adc.kicad_sch"
+			(at 121.92 110.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "IN1_F7" input
+			(at 121.92 55.88 180)
+			(uuid "5ebb4f8d-edd6-5277-862e-36733f93dca6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "IN2_FC5" input
+			(at 121.92 60.96 180)
+			(uuid "1bc3d78b-44bb-58c1-90af-fcdbba71725a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "IN3_T7" input
+			(at 121.92 66.04 180)
+			(uuid "20c2613e-ba5b-5d24-af49-d7ead4ab94e9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "IN4_CP5" input
+			(at 121.92 71.12 180)
+			(uuid "31a57fc4-7cbc-5776-816d-fbaceafe34a5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "IN5_Fz" input
+			(at 121.92 76.2 180)
+			(uuid "ad851e30-c4e4-50e1-a38d-9e686fd8d564")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "IN6_Cz" input
+			(at 121.92 81.28 180)
+			(uuid "c6ed379b-100d-5d64-9904-365f00c83afd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "IN7_FC6" input
+			(at 121.92 86.36 180)
+			(uuid "60d98d3d-4a42-582c-9b93-d45830fc50b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "IN8_CP6" input
+			(at 121.92 91.44 180)
+			(uuid "6ad1bef6-927c-5c7e-a862-2409a298d83d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "REF_IN" input
+			(at 121.92 96.52 180)
+			(uuid "73690a1e-5f5e-5f9e-aaec-3c635ce66754")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BIASOUT" output
+			(at 121.92 101.6 180)
+			(uuid "b4b4f204-b509-577a-bef0-7881675e4eca")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_SCLK" input
+			(at 175.26 55.88 0)
+			(uuid "0382a50d-8f52-5480-9cce-2cf66c730186")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC_DIN" input
+			(at 175.26 60.96 0)
+			(uuid "dad82d8a-36ba-56a1-884f-59c01f91e24a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SPI_MISO" output
+			(at 175.26 66.04 0)
+			(uuid "56ea7f68-34b8-593e-828e-f5e0e90fdf4e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "nCS" input
+			(at 175.26 71.12 0)
+			(uuid "32f467a7-be1d-54fa-9ed1-bdf07563b727")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "nDRDY" output
+			(at 175.26 76.2 0)
+			(uuid "44d96c75-bcfb-5a7c-8382-c4c3d7fa37ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "START" input
+			(at 175.26 81.28 0)
+			(uuid "4279c40f-e4c0-5842-9bc1-5646ff6c16b4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "nPWDN" input
+			(at 175.26 86.36 0)
+			(uuid "410a3b21-e91d-5ed9-9191-65d0b2815b0b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "nRST_ADC" input
+			(at 175.26 91.44 0)
+			(uuid "18e2de97-8f32-5445-82ef-2f52de69c1bd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "eeg_afe8"
+				(path "/c86f0d35-edae-53bb-ab8e-993718631709"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 38.1 48.26)
+		(size 50.8 60.96)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "cc388ecb-a627-568b-9021-3f780e5f0e21")
+		(property "Sheetname" "Electrode inputs"
+			(at 38.1 47.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "eeg_afe8_electrodes.kicad_sch"
+			(at 38.1 110.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "IN1_F7" output
+			(at 88.9 55.88 0)
+			(uuid "cc55e495-6204-5b73-afd1-8b4dde93d64a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "IN2_FC5" output
+			(at 88.9 60.96 0)
+			(uuid "a0067cb2-2a3e-5646-bad9-0aa281d670a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "IN3_T7" output
+			(at 88.9 66.04 0)
+			(uuid "616a237a-af19-5038-8642-8ec8711cb1ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "IN4_CP5" output
+			(at 88.9 71.12 0)
+			(uuid "1f121919-ebb9-51eb-966b-487cb70288f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "IN5_Fz" output
+			(at 88.9 76.2 0)
+			(uuid "b8195171-5863-5868-8114-c6cdf59093b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "IN6_Cz" output
+			(at 88.9 81.28 0)
+			(uuid "f1bb1019-bd19-5c5e-adca-6d898851be01")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "IN7_FC6" output
+			(at 88.9 86.36 0)
+			(uuid "ef901723-f18f-5d64-bd27-617dbe51bfec")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "IN8_CP6" output
+			(at 88.9 91.44 0)
+			(uuid "71e5a14e-f17e-52ad-89df-1a015e0138ac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "REF_IN" output
+			(at 88.9 96.52 0)
+			(uuid "d8e09d85-2a6f-5856-8971-b006926a9118")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BIASOUT" input
+			(at 88.9 101.6 0)
+			(uuid "fb2ad177-ec0c-501d-a1ad-ba34145712f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "eeg_afe8"
+				(path "/c86f0d35-edae-53bb-ab8e-993718631709"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

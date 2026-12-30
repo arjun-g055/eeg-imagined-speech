@@ -1,0 +1,35 @@
+ref,qty,value,manufacturer,MPN,package,footprint,supplier,supplier part number,supplier URL,unit price USD,price date,extended price,notes
+C1 C7 C8 C10 C36 C48,6,10uF,Samsung Electro-Mechanics,CL21A106KAYNNNE,0805,Capacitor_SMD:C_0805_2012Metric,LCSC,C15850,https://www.lcsc.com/product-detail/C15850.html,0.0194,2026-12-30,0.1164,price break 20+.
+C2 C4,2,4.7uF,Samsung Electro-Mechanics,CL10A475KO8NNNC,0603,Capacitor_SMD:C_0603_1608Metric,LCSC,C19666,https://www.lcsc.com/product-detail/C19666.html,0.0115,2026-12-30,0.023,price break 10+.
+C3 C9 C32 C33 C35 C38 C40 C42 C45,9,1uF,Samsung Electro-Mechanics,CL10A105KB8NNNC,0603,Capacitor_SMD:C_0603_1608Metric,LCSC,C15849,https://www.lcsc.com/product-detail/C15849.html,0.0088,2026-12-30,0.0792,price break 50+. LCSC stock was 0
+C5 C6,2,2.2uF,Samsung Electro-Mechanics,CL10A225KO8NNNC,0603,Capacitor_SMD:C_0603_1608Metric,LCSC,C23630,https://www.lcsc.com/product-detail/C23630.html,0.0063,2026-12-30,0.0126,price break 50+.
+C11 C34 C37 C39 C41 C43 C44 C46 C47 C49,10,100nF,YAGEO,CC0603KRX7R9BB104,0603,Capacitor_SMD:C_0603_1608Metric,LCSC,C14663,https://www.lcsc.com/product-detail/C14663.html,0.0043,2026-12-30,0.043,price break 100+.
+C12,1,10nF C0G,Murata,GRM1885C1H103JA01D,0603,Capacitor_SMD:C_0603_1608Metric,LCSC,C85973,https://www.lcsc.com/product-detail/C85973.html,0.0349,2026-12-30,0.0349,price break 10+. C0G only
+C21 C22 C23 C24 C25 C26 C27 C28,8,220pF C0G,Samsung Electro-Mechanics,CL10C221JB8NNNC,0603,Capacitor_SMD:C_0603_1608Metric,LCSC,C27675,https://www.lcsc.com/product-detail/C27675.html,0.0064,2026-12-30,0.0512,price break 20+. C0G only
+C31,1,100uF,Samsung Electro-Mechanics,CL31A107MQHNNNE,1206,Capacitor_SMD:C_1206_3216Metric,LCSC,C15008,https://www.lcsc.com/product-detail/C15008.html,0.0883,2026-12-30,0.0883,price break 10+.
+D1 D2 D3,3,TPD4E1B06,Texas Instruments,TPD4E1B06DCKR,SOT-363_SC-70-6,Package_TO_SOT_SMD:SOT-363_SC-70-6,LCSC,C840093,https://www.lcsc.com/product-detail/C840093.html,0.4297,2026-12-30,1.2891,
+D4,1,STATUS,Everlight,19-217/G7C-AN1P2/6T,0603,LED_SMD:LED_0603_1608Metric,LCSC,C2986030,https://www.lcsc.com/product-detail/C2986030.html,0.0157,2026-12-30,0.0157,price break 50+.
+F1,1,0.2A hold,Littelfuse,1206L020YR,1206,Fuse:Fuse_1206_3216Metric,LCSC,C207035,https://www.lcsc.com/product-detail/C207035.html,0.0948,2026-12-30,0.0948,price break 5+.
+J1,1,1S LiPo,JST,S2B-PH-K-S(LF)(SN),JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,LCSC,C173752,https://www.lcsc.com/product-detail/C173752.html,0.0401,2026-12-30,0.0401,price break 20+. Check cell polarity: pin 1 is +
+J2,1,ELECTRODES,JST,SM10B-GHS-TB(LF)(SN),JST_GH_SM10B-GHS-TB_1x10-1MP_P1.25mm_Horizontal,Connector_JST:JST_GH_SM10B-GHS-TB_1x10-1MP_P1.25mm_Horizontal,LCSC,C2683602,https://www.lcsc.com/product-detail/C2683602.html,0.3917,2026-12-30,0.3917,price break 5+.
+J3,1,SWD,Samtec,FTSH-105-01-L-DV-K,PinHeader_2x05_P1.27mm_Vertical_SMD,Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD,LCSC,C5155080,https://www.lcsc.com/product-detail/C5155080.html,1.6631,2026-12-30,1.6631,Bench use only
+Q1,1,AO3401A,Alpha & Omega Semiconductor,AO3401A,SOT-23,Package_TO_SOT_SMD:SOT-23,LCSC,C15127,https://www.lcsc.com/product-detail/C15127.html,0.0795,2026-12-30,0.0795,price break 5+.
+R1 R3 R5,3,100k,UNI-ROYAL,0603WAF1003T5E,0603,Resistor_SMD:R_0603_1608Metric,LCSC,C25803,https://www.lcsc.com/product-detail/C25803.html,0.0015,2026-12-30,0.0045,price break 100+.
+R2 R4,2,110k,UNI-ROYAL,0603WAF1103T5E,0603,Resistor_SMD:R_0603_1608Metric,LCSC,C25805,https://www.lcsc.com/product-detail/C25805.html,0.0018,2026-12-30,0.0036,price break 100+.
+R6 R7,2,4.7,UNI-ROYAL,0603WAF470KT5E,0603,Resistor_SMD:R_0603_1608Metric,LCSC,C23164,https://www.lcsc.com/product-detail/C23164.html,0.0036,2026-12-30,0.0072,price break 100+. LCSC stock was 0
+R8 R9 R10,3,1M,UNI-ROYAL,0603WAF1004T5E,0603,Resistor_SMD:R_0603_1608Metric,LCSC,C22935,https://www.lcsc.com/product-detail/C22935.html,0.0016,2026-12-30,0.0048,price break 100+.
+R11 R12 R13 R14 R15 R16 R17 R18 R19 R20 R21,11,160k 1%,UNI-ROYAL,0603WAF1603T5E,0603,Resistor_SMD:R_0603_1608Metric,LCSC,C22813,https://www.lcsc.com/product-detail/C22813.html,0.002,2026-12-30,0.022,price break 100+. Electrode fault-current resistors: do not substitute a lower value
+R22 R23 R24 R25 R26 R27 R28 R29 R30,9,10k,UNI-ROYAL,0603WAF1002T5E,0603,Resistor_SMD:R_0603_1608Metric,LCSC,C25804,https://www.lcsc.com/product-detail/C25804.html,0.0014,2026-12-30,0.0126,price break 100+.
+R31 R32 R33,3,49.9,UNI-ROYAL,0603WAF499JT5E,0603,Resistor_SMD:R_0603_1608Metric,LCSC,C23185,https://www.lcsc.com/product-detail/C23185.html,0.0018,2026-12-30,0.0054,price break 100+.
+R34,1,1k,UNI-ROYAL,0603WAF1001T5E,0603,Resistor_SMD:R_0603_1608Metric,LCSC,C21190,https://www.lcsc.com/product-detail/C21190.html,0.0015,2026-12-30,0.0015,price break 100+.
+S1,1,POWER,C&K,PCM12SMTR,SW_SPDT_PCM12,Button_Switch_SMD:SW_SPDT_PCM12,LCSC,C221841,https://www.lcsc.com/product-detail/C221841.html,1.2754,2026-12-30,1.2754,LCSC stock was 0
+U1,1,ADS1299IPAGR,Texas Instruments,ADS1299IPAGR,TQFP-64_10x10mm_P0.5mm,Package_QFP:TQFP-64_10x10mm_P0.5mm,LCSC,C476817,https://www.lcsc.com/product-detail/C476817.html,127.8337,2026-12-30,127.8337,"Largest cost. ti.com listed the tray version ADS1299IPAG from USD 68.245 on the same day, out of stock"
+U2,1,LM27762,Texas Instruments,LM27762DSSR,WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65,Package_SON:WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65,LCSC,C473398,https://www.lcsc.com/product-detail/C473398.html,0.9596,2026-12-30,0.9596,
+U3,1,TPS7A2030,Texas Instruments,TPS7A2030PDBVR,SOT-23-5,Package_TO_SOT_SMD:SOT-23-5,LCSC,C963429,https://www.lcsc.com/product-detail/C963429.html,0.3083,2026-12-30,0.3083,price break 5+.
+U4,1,MDBT50Q-1MV2,Raytac,MDBT50Q-1MV2,module 10.5x15.5 mm,RF_Module:Raytac_MDBT50Q,SparkFun,WRL-21605,https://www.sparkfun.com/nordic-nrf52840-ble-module-mdbt50q-1mv2.html,8.95,2026-12-30,8.95,Not stocked by LCSC
+BT1,1,"3.7 V 500 mAh LiPo, protected",Adafruit,1578,cell with JST-PH lead,off board,Adafruit,1578,https://www.adafruit.com/product/1578,7.95,2026-12-30,7.95,Off board. Unplug to charge
+J2 mate,1,10-way GH housing,JST,GHR-10V-S,cable,off board,LCSC,C485359,https://www.lcsc.com/product-detail/C485359.html,0.1148,2026-12-30,0.1148,"price break 5+. Off board, electrode cable"
+J2 mate,10,GH crimp contact,JST,SSHL-002T-P0.2,cable,off board,LCSC,C189897,https://www.lcsc.com/product-detail/C189897.html,0.0108,2026-12-30,0.108,"price break 100+. Off board, electrode cable"
+W1,1,"Electrode cable, ten DIN 42802 touchproof ends",,,cable,off board,,,,,,,not verified. No part chosen
+PCB,1,Bare board,,,,,,,,,,,not verified. No quotation requested
+TOTAL,,verified lines only,,,,,,,,,,151.58,"31 lines priced, 2 lines not verified. Parts for one board at the first price break; minimum order quantities, shipping and tax not included"
