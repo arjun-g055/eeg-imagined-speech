@@ -1,0 +1,116 @@
+{
+ "run_id": "bandpower_lr__loso__inner__action__eeg8",
+ "model": "bandpower_lr",
+ "split": "loso",
+ "condition": "inner",
+ "window": "action",
+ "picks": "eeg",
+ "montage": 8,
+ "exclude_flagged": false,
+ "without": null,
+ "transfer_run_id": null,
+ "shuffled": false,
+ "filter_config": "model",
+ "seeds": [
+  0
+ ],
+ "n_trials": 2236,
+ "n_channels": 8,
+ "n_times": 320,
+ "sfreq": 128.0,
+ "settings": {
+  "C_grid": [
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ]
+ },
+ "device": "cpu",
+ "threads_per_fit": 1,
+ "packages": {
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "torch": "2.16.0",
+  "braindecode": "2.1.0",
+  "pandas": "3.1.2",
+  "mne": "1.13.2",
+  "python": "3.13.18"
+ },
+ "dataset_checksum_file_sha256": "cede987b3adaf6a53298473c89263f6020ac81a102bfc39928b4ec8be47d95e2",
+ "data_sha256": "e6ade00c382438ce5154c850caf1f092ab1c906850c0d254c9a8e1fb727cc63a",
+ "sessions": [
+  {
+   "started": "2026-12-30T23:29:43",
+   "git_commit": "b215184c58798c1665311d1d8fd14a7d437a1d5e",
+   "src_uncommitted_changes": false,
+   "training_code_sha256": "86e0b820942e63ce926a3bac0d74c282612f19b8d9bbadd70f8a06e29ef29244",
+   "jobs": 4,
+   "wall_seconds": 2.3
+  }
+ ],
+ "fits": [
+  {
+   "fold": "sub-01",
+   "seed": 0,
+   "C": 0.1,
+   "seconds": 0.259
+  },
+  {
+   "fold": "sub-02",
+   "seed": 0,
+   "C": 0.1,
+   "seconds": 0.265
+  },
+  {
+   "fold": "sub-04",
+   "seed": 0,
+   "C": 1.0,
+   "seconds": 0.27
+  },
+  {
+   "fold": "sub-03",
+   "seed": 0,
+   "C": 0.1,
+   "seconds": 0.272
+  },
+  {
+   "fold": "sub-05",
+   "seed": 0,
+   "C": 0.01,
+   "seconds": 0.244
+  },
+  {
+   "fold": "sub-08",
+   "seed": 0,
+   "C": 1.0,
+   "seconds": 0.254
+  },
+  {
+   "fold": "sub-06",
+   "seed": 0,
+   "C": 0.1,
+   "seconds": 0.259
+  },
+  {
+   "fold": "sub-07",
+   "seed": 0,
+   "C": 1.0,
+   "seconds": 0.259
+  },
+  {
+   "fold": "sub-09",
+   "seed": 0,
+   "C": 0.0001,
+   "seconds": 0.203
+  },
+  {
+   "fold": "sub-10",
+   "seed": 0,
+   "C": 0.1,
+   "seconds": 0.212
+  }
+ ]
+}

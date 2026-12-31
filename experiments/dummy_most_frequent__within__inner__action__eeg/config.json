@@ -1,0 +1,198 @@
+{
+ "run_id": "dummy_most_frequent__within__inner__action__eeg",
+ "model": "dummy_most_frequent",
+ "split": "within",
+ "condition": "inner",
+ "window": "action",
+ "picks": "eeg",
+ "montage": 128,
+ "exclude_flagged": false,
+ "without": null,
+ "transfer_run_id": null,
+ "shuffled": false,
+ "filter_config": "model",
+ "seeds": [
+  0
+ ],
+ "n_trials": 2236,
+ "n_channels": 128,
+ "n_times": 320,
+ "sfreq": 128.0,
+ "settings": {},
+ "device": "cpu",
+ "threads_per_fit": 1,
+ "packages": {
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "torch": "2.16.0",
+  "braindecode": "2.1.0",
+  "pandas": "3.1.2",
+  "mne": "1.13.2",
+  "python": "3.13.18"
+ },
+ "dataset_checksum_file_sha256": "cede987b3adaf6a53298473c89263f6020ac81a102bfc39928b4ec8be47d95e2",
+ "data_sha256": "0912febb89ce32a652c6bae90e4f212573b863660b797df87b827746a494545a",
+ "sessions": [
+  {
+   "started": "2026-12-30T20:34:14",
+   "git_commit": "111eb35945df5d57b345caf19d24108ddda8cbaf",
+   "src_uncommitted_changes": false,
+   "training_code_sha256": "86e0b820942e63ce926a3bac0d74c282612f19b8d9bbadd70f8a06e29ef29244",
+   "jobs": 4,
+   "wall_seconds": 2.3
+  }
+ ],
+ "fits": [
+  {
+   "fold": "sub-01_ses-01",
+   "seed": 0,
+   "seconds": 0.015
+  },
+  {
+   "fold": "sub-01_ses-02",
+   "seed": 0,
+   "seconds": 0.015
+  },
+  {
+   "fold": "sub-01_ses-03",
+   "seed": 0,
+   "seconds": 0.015
+  },
+  {
+   "fold": "sub-02_ses-01",
+   "seed": 0,
+   "seconds": 0.016
+  },
+  {
+   "fold": "sub-03_ses-02",
+   "seed": 0,
+   "seconds": 0.005
+  },
+  {
+   "fold": "sub-03_ses-01",
+   "seed": 0,
+   "seconds": 0.006
+  },
+  {
+   "fold": "sub-02_ses-03",
+   "seed": 0,
+   "seconds": 0.007
+  },
+  {
+   "fold": "sub-02_ses-02",
+   "seed": 0,
+   "seconds": 0.007
+  },
+  {
+   "fold": "sub-03_ses-03",
+   "seed": 0,
+   "seconds": 0.004
+  },
+  {
+   "fold": "sub-04_ses-01",
+   "seed": 0,
+   "seconds": 0.005
+  },
+  {
+   "fold": "sub-04_ses-02",
+   "seed": 0,
+   "seconds": 0.005
+  },
+  {
+   "fold": "sub-04_ses-03",
+   "seed": 0,
+   "seconds": 0.006
+  },
+  {
+   "fold": "sub-05_ses-01",
+   "seed": 0,
+   "seconds": 0.004
+  },
+  {
+   "fold": "sub-05_ses-02",
+   "seed": 0,
+   "seconds": 0.005
+  },
+  {
+   "fold": "sub-05_ses-03",
+   "seed": 0,
+   "seconds": 0.005
+  },
+  {
+   "fold": "sub-06_ses-01",
+   "seed": 0,
+   "seconds": 0.004
+  },
+  {
+   "fold": "sub-06_ses-02",
+   "seed": 0,
+   "seconds": 0.004
+  },
+  {
+   "fold": "sub-06_ses-03",
+   "seed": 0,
+   "seconds": 0.003
+  },
+  {
+   "fold": "sub-07_ses-01",
+   "seed": 0,
+   "seconds": 0.004
+  },
+  {
+   "fold": "sub-07_ses-02",
+   "seed": 0,
+   "seconds": 0.005
+  },
+  {
+   "fold": "sub-08_ses-01",
+   "seed": 0,
+   "seconds": 0.004
+  },
+  {
+   "fold": "sub-07_ses-03",
+   "seed": 0,
+   "seconds": 0.005
+  },
+  {
+   "fold": "sub-08_ses-02",
+   "seed": 0,
+   "seconds": 0.003
+  },
+  {
+   "fold": "sub-08_ses-03",
+   "seed": 0,
+   "seconds": 0.004
+  },
+  {
+   "fold": "sub-09_ses-01",
+   "seed": 0,
+   "seconds": 0.005
+  },
+  {
+   "fold": "sub-09_ses-02",
+   "seed": 0,
+   "seconds": 0.006
+  },
+  {
+   "fold": "sub-09_ses-03",
+   "seed": 0,
+   "seconds": 0.004
+  },
+  {
+   "fold": "sub-10_ses-01",
+   "seed": 0,
+   "seconds": 0.004
+  },
+  {
+   "fold": "sub-10_ses-02",
+   "seed": 0,
+   "seconds": 0.004
+  },
+  {
+   "fold": "sub-10_ses-03",
+   "seed": 0,
+   "seconds": 0.004
+  }
+ ]
+}
