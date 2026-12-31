@@ -139,3 +139,9 @@ decode that set is confirmed.
   first 1, 2, 3 and 4 s of each trial, and spoken and whispered words of the same people.
 - We found on development people that the mean over the repetitions of one cue does not improve `riemann16` (`bcic` 21.3 % for one repetition, 20.4 % for four,
   chance 20 %). A true weak word signal must improve with more repetitions. This is a warning before the final test.
+
+## Note 3 (2026-12-31): held-back step complete, final method selected
+
+Mean kappa on held-back people without `agu_trad`: `riemann16` +1.8, `multiscale_net` +0.4, `reference` +2.9. No finalist is above chance in any set after
+correction, and no finalist is better than the reference. The rule of amendment 3 selects `riemann16`. We do not change the rule after we saw that the
+reference is better. The sealed step scores both. Tests S1 and S2 use `riemann16` only, and the reference is exploratory.

@@ -22,7 +22,7 @@ FINALISTS = {
     "multiscale_net": dict(fit_predict=clipped, params={"kernels": [17, 33, 65, 97], "tag": "final"}, seeds=(0, 1, 2), workers=4),
     "reference": dict(fit_predict=clipped, params={"decoder": "riemann"}, workers=4),
 }
-FINAL = None  # set after the held-back step, by the rule in the plan
+FINAL = "riemann16"  # by the rule in the plan: held-back kappa without agu_trad +1.8, network +0.4 (reference +2.9)
 
 
 def early(task):
