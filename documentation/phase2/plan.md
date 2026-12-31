@@ -117,3 +117,16 @@ occur in the same direction in all people, so the 15 people are not fully indepe
    group mean is also higher than all 20 shifted means, the position-only control and the control window.
 5. `agu_trad` has 40 independent control samples, because the 3 repetitions of a cue share one rest period.
 6. The fixed 8 electrodes come from `info["fixed8"]`. The nm000174 cap has no FC5, CP5, FC6 or CP6.
+
+## Amendment 2. Cue groups in `bcic` (2026-12-31)
+
+At this time, test scores existed for the other three sets. No clean `bcic` score existed. One replay score of 71 % for
+person 1 existed, from a split that did not keep the cues whole. It is not valid.
+
+1. Exact shared samples give 3,087 of 4,500 links between repetitions. The DC level gives the other 1,413 links. On
+   hidden exact links, the DC method found 99.6 % or more. All epochs are now in cue groups.
+2. 40 % of the exact links cross the official split. The official split and a random split are thus not valid tests.
+3. The score on the cue-group split is not only an upper limit for this reason. But the time order of the cues is
+   unknown. If the words were in blocks, slow drift could increase the score. The paper says that the cue order was
+   random. Cues with a similar DC level have the same word in 19.9 % of cases, and chance is 19.2 %. This is weak
+   evidence, because the DC level also changes much in one cue. Give this limit with each `bcic` score.
