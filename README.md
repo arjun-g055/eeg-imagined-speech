@@ -15,7 +15,7 @@ It does **not** restore speech, decode free speech, or record live EEG. The boar
 | Part | State | Where |
 |---|---|---|
 | Dataset (OpenNeuro ds003626, 10 people, 5,640 trials) | downloaded, checked, audited | `documentation/dataset.md` |
-| Analysis plan and its dated amendments | fixed before the inner-speech runs | `documentation/methodology.md` |
+| Analysis plan and its dated amendments | fixed before the inner-speech runs, except one exploratory amendment (13) made after them | `documentation/methodology.md` |
 | Spoken-word runs (positive control) | done | `results/summary.csv` |
 | Inner-speech runs | done: **not significantly better than guessing** | `documentation/preliminary_results.md` |
 | Replay demo | works; the silent-speech model is at chance, and the page says so | `demo/` |
@@ -24,7 +24,7 @@ It does **not** restore speech, decode free speech, or record live EEG. The boar
 | Fritzing wiring picture | matches the schematic netlist | `hardware/fritzing/` |
 | Limits of all of this | | `documentation/limitations.md` |
 
-Start with `documentation/system_overview.md`. `documentation/figures/end_to_end.png` shows what runs and what is only
+Start with `documentation/technical_report.md`, then `documentation/system_overview.md`. `documentation/figures/end_to_end.png` shows what runs and what is only
 proposed.
 
 ## Reproduce the analysis
@@ -67,7 +67,7 @@ Running `gen_schematic.py` can rewrite the project file; run `gen_pcb.py` after 
 This repository was produced with Claude Code (Anthropic) at the direction of Arjun Gulati, who set the goal, the
 requirements and the constraints. The AI system, working as several agents, selected the dataset, wrote the analysis
 plan, the code, the schematic, the board layout, the figures and these documents, and ran the experiments. A separate
-AI agent audited the schematic, the data pipeline and the statistics; its reports are in `verification/`. No human
+AI agent audited the schematic, the circuit board, the data pipeline and the results; its reports are in `verification/`. No human
 expert has reviewed the work. The literature review, the research question of the proposal and the proposal itself are
 not part of this repository and are left to the student. Anyone submitting material based on it should describe this
 assistance as the rules of the competition require.

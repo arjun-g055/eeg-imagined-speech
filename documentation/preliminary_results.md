@@ -22,8 +22,8 @@ same person nor in a new person.
 
 The closest is EEGNet on new people: 26.5 %, 1.5 points above guessing, Holm p = 0.059. This is **not** evidence of
 inner-speech decoding: it misses the threshold set in advance, and the same model is at or below 25 % in both later
-time windows, where the triangle's influence is smaller. If there is an effect, it sits in the first half second, where
-the response to the triangle and eye movement are also present.
+time windows, where the triangle's influence is smaller. If there is an effect, it may sit in the first half second,
+where the response to the triangle and eye movement are also present.
 
 "Not demonstrated" is not "impossible". With 10 people and small standard models, a weak effect could be missed.
 
@@ -75,10 +75,13 @@ Networks, inner speech:
 
 - Training on **shuffled labels** gives chance for every model, as it must.
 - **Eye direction while the triangle is on screen** gives the highest inner-speech score of all (held-out session). Gaze
-  seems to follow the triangle in some people. This is exploratory and uncorrected.
+  seems to follow the triangle in some people. This is exploratory and uncorrected, and it leans on participant 08.
+- **Random guessing** in proportion to the word counts scored 26.1 % in the held-out-session split (p = 0.041). That
+  is pure luck, and about as high as the models.
 - **Mouth muscle** channels are at chance.
 - 6 of 49 tests on inner speech have p <= 0.05 without correction. The tests share data, so the number expected
-  by chance is not exact, but about 1 in 20 is normal without any effect. Single small p-values here mean little.
+  by chance is not exact, but without any effect it would be about 2 or 3. So there are somewhat more than expected;
+  they are mostly in windows or inputs that hold the triangle, gaze or its after-effects.
 
 ### One warning sign: the pre-cue control
 
@@ -92,9 +95,12 @@ it was 27.1 %. The checks added after seeing this (exploratory):
 | Pronounced | Band power + logistic regression | 22.4 (20.1-24.6) | 0.967 |
 | Inner | EEGNet | 24.9 (24.1-25.9) | 0.624 |
 
-It does not appear in the two independent sets of trials or with EEGNet. Removing the participant with the same word
+It does not appear in the two other sets of trials (same people, different trials) or with EEGNet. Removing the participant with the same word
 order does not lower it, and word order alone, without EEG, predicts nothing (23.7-23.9 %,
-`verification/precue_followup.py`). The most likely explanation is chance among many tests, but no cause was proven. It
+`verification/precue_followup.py`). The auditor looked for a leak through overlap with the previous trial, the
+previous word, slow drift, word order and the filter, and found none; the score moves between 24.9 and 27.8 % when the
+training trials are resampled. It is probably chance, but this was one of only two planned pre-cue tests, so chance is
+not a complete explanation, and the cause is not proven. It
 is also **larger than every primary score**, which shows how little a score of 26-27 % means in this dataset.
 
 ![Scores by time window](../figures/ml/window_controls.png)
@@ -158,7 +164,7 @@ that is confused in particular.
 |---|---|---|---|---|---|---|
 | EEGNet | session | 90 | 3.3 | 4 | 0.15 | 1.99 |
 | EEGNet | person | 30 | 5.3 | 5 | 1.20 | 1.48 |
-| EEG-TCNet | session | 90 | 4.9 | 20 | 1.21 | 1.46 |
+| EEG-TCNet | session | 90 | 4.9 | 20.5 | 1.21 | 1.46 |
 | EEG-TCNet | person | 30 | 9.7 | 17 | 1.39 | 1.39 |
 
 **Overfitting is clear**, most of all for EEGNet within one person: it learns its training trials almost perfectly while
