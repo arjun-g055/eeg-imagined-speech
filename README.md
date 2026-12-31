@@ -20,7 +20,7 @@ It does **not** restore speech, decode free speech, or record live EEG. The boar
 | Inner-speech runs | running; no result is reported here yet | `documentation/preliminary_results.md` (to be written) |
 | Replay demo | works with spoken words | `demo/` |
 | Schematic | audited independently, corrected | `documentation/hardware_design.md`, `verification/schematic_audit.md` |
-| Circuit board | passes DRC and parity; independent review pending | `hardware/kicad/`, `hardware/renders/` |
+| Circuit board | passes DRC and parity; reviewed independently, open points listed | `hardware/kicad/`, `hardware/renders/`, `verification/board_audit.md` |
 | Fritzing wiring picture | matches the schematic netlist | `hardware/fritzing/` |
 | Limits of all of this | | `documentation/limitations.md` |
 

@@ -194,6 +194,11 @@ clock idle low, data sampled on the falling edge.
 | `calculations.py` | all 35 margins pass |
 | ERC, all severities | 1 error, explained below |
 | `check_netlist.py` | 359 pins, 102 parts, 66 nets, 0 faults; also compares pin names and footprint pad numbers |
+| DRC with parity, all severities | 0 violations, 0 unconnected, 0 parity faults |
+| Pad nets, independent comparison | 359 of 359 match the schematic |
+| 2.0 mm rule, broken on purpose | reported for all 88 net pairs on three layers |
+| Smallest electrode-side to battery-side distance | 18.1 mm |
+| Independent review | `verification/schematic_audit.md`, `verification/board_audit.md` |
 
 **The ERC error** is `pin_to_pin` on U2 pin 1. PGOOD is an unused open-drain output, and the LM27762 datasheet says to connect it
 to ground (table 4-1). KiCad treats the flag that marks GND as supplied as a power output and objects to the pair. It is
@@ -202,6 +207,17 @@ harmless and has been left visible.
 Footprint dimensions were compared with the manufacturer drawings by eye and by sampled pads, not pad by pad. The audit
 found that Samtec recommends longer pads for J3 (6.86 mm overall; KiCad has 6.30 mm). Accepted: the 5.84 mm leads still fit, with less
 solder at the toe, and J3 is for bench use.
+
+**Before anyone orders or assembles a board** (findings of the board review):
+
+- **Part rotations are raw KiCad values.** All 91 rows of `hardware/gerbers/eeg_afe8_cpl.csv` are uncorrected, and an
+  assembler's zero angle can differ. Check every polarised part and every IC in the assembler's preview.
+- 22 small parts have no printed reference. Use the assembly drawing in `hardware/renders/`.
+- The lever of S1 ends 1.2 mm inside the board edge, so an enclosure needs a cut-out or another switch.
+- No enclosure is specified, and battery voltage is exposed on test point TP1.
+- The Gerber job file gives the revision as "rev?", the silkscreen as rev A.
+- The 2.0 mm rule does not see overlaps between different layers outside the guarded electrode area. The present board
+  has none; check again after any change.
 
 ## 10. Safety: what is and is not covered
 
