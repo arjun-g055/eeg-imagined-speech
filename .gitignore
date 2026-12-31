@@ -18,3 +18,6 @@ __pycache__/
 /hardware/kicad/.pcbgen-backup/
 /hardware/kicad/*.kicad_prl
 /hardware/kicad/fp-info-cache
+# nm000174 is CC-BY-NC-ND: figures that show its signals, and models trained on it, stay local
+/figures/phase2/**/*nm000174*
+/checkpoints/phase2/

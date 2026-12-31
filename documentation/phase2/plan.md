@@ -130,3 +130,9 @@ person 1 existed, from a split that did not keep the cues whole. It is not valid
    unknown. If the words were in blocks, slow drift could increase the score. The paper says that the cue order was
    random. Cues with a similar DC level have the same word in 19.9 % of cases, and chance is 19.2 %. This is weak
    evidence, because the DC level also changes much in one cue. Give this limit with each `bcic` score.
+
+## Correction to Amendment 2 (2026-12-31)
+
+The value "99.6 % or more" for hidden links was wrong. The DC method found 3,077 of 3,087 hidden links (99.7 %) in total.
+For person 4 it found 96 %. All 3,026 high-confidence links were correct. Person 11 has one group of 8 epochs that the
+method cannot divide. The method limits a chain to 4 epochs. Thus "all chains have 4 epochs" is not independent proof.
