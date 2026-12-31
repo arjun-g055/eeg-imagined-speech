@@ -22,6 +22,7 @@ from src.evidence.controls import one_draw
 from src.evidence.run import make_sequences
 
 RAW, PEOPLE = ROOT / "data/raw/nm000139", range(1, 10)
+CUE = 2.0  # s: the event is the start of the trial (beep). The arrow comes 2 s later (README, and the mean response at POz).
 MOVEMENTS = ["left_hand", "right_hand", "feet", "tongue"]
 
 
@@ -40,7 +41,7 @@ def load(subject):
                 raise ValueError(f"{path.name}: {len(names)} EEG channels at {sfreq} Hz")
             events = pd.read_csv(str(path).replace("_eeg.bdf", "_events.tsv"), sep="\t")
             for e in events[events.trial_type.isin(MOVEMENTS)].itertuples():
-                a = round(e.onset * 250) + 125
+                a = round((e.onset + CUE + 0.5) * 250)
                 X.append(signal[:, a : a + 875])
                 rows.append((day, run, MOVEMENTS.index(e.trial_type), e.trial_type))
     meta = pd.DataFrame(rows, columns=["session", "block", "label", "word"])

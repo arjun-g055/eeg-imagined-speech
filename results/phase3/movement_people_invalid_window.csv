@@ -1,0 +1,10 @@
+subject,approach,standard,adaptive_matched,fixed_matched,standard_same_pair,pair,band,electrodes
+1,0.61806,0.58681,0.61806,0.47034,0.61806,left_hand|tongue,alpha,CP4 P2 FC3 CP3 POz C4 FC1 Fz FCz P1 C6 C3 FC2 Pz CP2 C2 FC4 Cz C1 CP1 CPz C5
+2,0.55556,0.50231,0.55556,0.49103,0.55556,feet|tongue,delta,POz Fz Cz CP2 C2 C1 CPz P1 Pz CP1 CP4 C4 P2 C3 FC1 FC4
+3,0.56250,0.61111,0.56250,0.59722,0.52083,feet|tongue,theta,POz P1 P2 Pz
+4,0.53472,0.55093,0.53472,0.51924,0.57639,left_hand|feet,delta,CP1 CPz Cz CP3 C1 P1 Pz CP2 C3 C2 Fz C5 FC2 C4 CP4 C6 P2 FC3 FC1 FC4 FCz POz
+5,0.56250,0.59722,0.56250,0.57620,0.66667,right_hand|feet,theta,CPz Cz CP1 CP2
+6,0.38194,0.59144,0.38194,0.34819,0.47222,left_hand|feet,delta,Fz FCz FC2 FC1 Cz FC4 P2 C5 FC3 C2 CP4 C1 CP2 C4 C3 C6 CP1 Pz P1 CPz CP3 POz
+7,0.50694,0.56019,0.50694,0.49913,0.52083,left_hand|right_hand,delta,POz C6 P1 P2 CP4 Pz C4 CP2 CP3 CPz CP1 C2 FCz FC1 C5 FC4 FC2 C3 Fz C1 FC3 Cz
+8,0.62500,0.58218,0.62500,0.51823,0.59722,feet|tongue,alpha,Pz CPz P1 P2 CP2 CP1 POz CP4
+9,0.59028,0.60764,0.59028,0.52083,0.65278,right_hand|tongue,alpha,CP3 C3 C1 C5

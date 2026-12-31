@@ -112,3 +112,17 @@ M1 includes the gain from the selection of an easy pair. That is part of the met
 thus also give the standard decoder on the same selected pair, without a claim. We also give 100 shuffled runs.
 
 A good result shows that the method can help **if the EEG has a signal**. It does not show that the method decodes speech.
+
+## Correction to Amendment 1 (2026-12-31, after one run with an error)
+
+The first run on `mi` used the wrong time window. The event in the file is the start of the trial, not the arrow. The arrow
+comes 2 s later. The run thus used 1.5 s before the arrow and only 2 s after it, not 0.5 to 4.0 s after the cue as the
+amendment says.
+
+We saw the scores of that run before we found the error (approach 54.9 %, standard decoder 57.7 %, M1 not significant,
+M2 corrected p = 0.074). We looked for an error because the standard decoder was much lower than usual for these data. We
+confirmed it without a decoder: the README gives the interval as 2 to 6 s, and the mean response of all people at POz to
+all arrows starts at 2.0 s.
+
+The only change is the window. The invalid result stays in `results/phase3/movement_test_invalid_window.json`. Because we saw
+a score before the correction, a reader must know about this repeat.
