@@ -665,10 +665,12 @@ dependencies = [
     { name = "matplotlib" },
     { name = "mne" },
     { name = "mne-bids" },
+    { name = "mne-lsl" },
     { name = "moabb" },
     { name = "neurokit2" },
     { name = "numpy" },
     { name = "pandas" },
+    { name = "pyriemann" },
     { name = "scikit-learn" },
     { name = "scipy" },
     { name = "seaborn" },
@@ -687,10 +689,12 @@ requires-dist = [
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "mne", specifier = ">=1.13.2" },
     { name = "mne-bids", specifier = ">=0.21.0" },
+    { name = "mne-lsl", specifier = ">=1.15.0" },
     { name = "moabb", specifier = ">=1.7.2" },
     { name = "neurokit2", specifier = ">=0.3.0" },
     { name = "numpy", specifier = ">=2.6.0" },
     { name = "pandas", specifier = ">=3.1.2" },
+    { name = "pyriemann", specifier = ">=0.12" },
     { name = "scikit-learn", specifier = ">=1.10.0" },
     { name = "scipy", specifier = ">=1.18.1" },
     { name = "seaborn", specifier = ">=0.13.2" },
@@ -1262,6 +1266,35 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/93/9f/524877e9f999f3f664328d9aef384d89b9d58adf586aa1ca52a524a71d30/mne_bids-0.21.0.tar.gz", hash = "sha256:09c16b4688b060c69893702158591a72dc4f3953d554418c6e21cd5dec115d28", size = 179487, upload-time = "2026-12-09T01:07:40.859Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/20/01/fb3e26abc0b8fa454ed7b8628f29b0beb0365abfd64ed83dc4314c5187aa/mne_bids-0.21.0-py3-none-any.whl", hash = "sha256:50e220d349fd1be9d2e83699302f6cd981f53efba1b68adaaf4f7182d3c943ec", size = 214293, upload-time = "2026-12-09T01:07:39.498Z" },
+]
+
+[[package]]
+name = "mne-lsl"
+version = "1.15.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "click" },
+    { name = "mne" },
+    { name = "numpy" },
+    { name = "packaging" },
+    { name = "pooch" },
+    { name = "psutil" },
+    { name = "pyqtgraph" },
+    { name = "qtpy" },
+    { name = "scipy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/bd/74/592ace88559912c332bb43a16d7a7ef187c8c720f4ceb2b58a289a82c849/mne_lsl-1.15.0.tar.gz", hash = "sha256:af839b6a78ebd6216c899cc6e696607926f91231a1ba27367a8b9c70637c47fb", size = 1920624, upload-time = "2026-11-12T17:52:26.543Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fc/92/7ca6d86160792120d412304660f0226ef9f45bdc0e4ab26aa7ec59bb47ec/mne_lsl-1.15.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:a3846cda12ebd848b4f89ec2659121805f567893f1db941fa1ab0de128ca4b0f", size = 461640, upload-time = "2026-11-12T17:52:10.165Z" },
+    { url = "https://files.pythonhosted.org/packages/0f/fc/d68d3ea30f3f71cf3282d8efd4ad12a90761c1f41c7cc9982af023b8b28d/mne_lsl-1.15.0-cp311-abi3-macosx_11_0_x86_64.whl", hash = "sha256:fd6207e1335568617fcb4d67819d1e1af00fc643ba0c4e9ada6f337ce630fc19", size = 478979, upload-time = "2026-11-12T17:52:11.956Z" },
+    { url = "https://files.pythonhosted.org/packages/83/6f/fb5d39b6a02367268b2b2e331f5f327d44e3479b1bb0e3f2f64f5fbc69b7/mne_lsl-1.15.0-cp311-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a8a5b09aa0419142d69b3e64b865ce05d3e561c4d1ed4c7bc60e4ec31fc78047", size = 499396, upload-time = "2026-11-12T17:52:13.585Z" },
+    { url = "https://files.pythonhosted.org/packages/df/de/d5fef4262c2c307216552499df6bccebfd0db1b928ecb354d91f270be1eb/mne_lsl-1.15.0-cp311-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f2941eb71a9a8dfeeec6aa53adb27013b7a12ab9a37f47b7916864a36dc0b0e1", size = 537006, upload-time = "2026-11-12T17:52:15.993Z" },
+    { url = "https://files.pythonhosted.org/packages/b5/6b/1f5944b22ee84bfbc103dc11d3659cd4d63f61c0a5ac377438f28ac6e6bc/mne_lsl-1.15.0-cp311-abi3-win_amd64.whl", hash = "sha256:c612f5b5c55919979ab0fb41bc5db685716d6c206c99eb514aec46eb4907aa2c", size = 425093, upload-time = "2026-11-12T17:52:17.511Z" },
+    { url = "https://files.pythonhosted.org/packages/af/09/8646321a9cb7480e979dccf28e6925da2ac9d0c8dd60c6557fca114baec2/mne_lsl-1.15.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:7687e91842a813d2811e10fdbb6f928e879c56093da2f3402de9d98b90267636", size = 461642, upload-time = "2026-11-12T17:52:19.044Z" },
+    { url = "https://files.pythonhosted.org/packages/81/0b/d4bc8e279ef7c53ed3429f57d30e9fb25bc9b3cdee2ef0a7f69ef0a9dc66/mne_lsl-1.15.0-cp314-cp314t-macosx_11_0_x86_64.whl", hash = "sha256:50e2caceaa61aa3988670383b3fc37b883ae1be1bf9d907606c0825508b46241", size = 478979, upload-time = "2026-11-12T17:52:20.61Z" },
+    { url = "https://files.pythonhosted.org/packages/14/03/24ebc12707cd002607dc63db9fef98ab4e8322f5b7c897f9536c841bf8fd/mne_lsl-1.15.0-cp314-cp314t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:6fbc2a22042808ef6021bb74e9d15f8dc848bef4b8903dacd9ab734eeae897d1", size = 499399, upload-time = "2026-11-12T17:52:22.134Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/93/ea2d7ec58da19530764ba70a7d834e12daffa274a645788083087cbf6a8c/mne_lsl-1.15.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:20590339707a1e0a5844855832bfbc937650f1df3dd5b6cbfb3a38fd8c63967d", size = 537006, upload-time = "2026-11-12T17:52:23.624Z" },
+    { url = "https://files.pythonhosted.org/packages/3e/37/40fe4046154ef31c481bfb56bb29d53d418dc42ae2aa17c086f4138e0c51/mne_lsl-1.15.0-cp314-cp314t-win_amd64.whl", hash = "sha256:dc01a4b7fdaf20c146d296e517963c0764d203b7534c48bbbab9270c7c2d1cea", size = 433136, upload-time = "2026-11-12T17:52:24.985Z" },
 ]
 
 [[package]]
@@ -2014,6 +2047,18 @@ wheels = [
 ]
 
 [[package]]
+name = "pyqtgraph"
+version = "0.14.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "colorama" },
+    { name = "numpy" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/32/36/4c242f81fdcbfa4fb62a5645f6af79191f4097a0577bd5460c24f19cc4ef/pyqtgraph-0.14.0-py3-none-any.whl", hash = "sha256:7abb7c3e17362add64f8711b474dffac5e7b0e9245abdf992e9a44119b7aa4f5", size = 1924755, upload-time = "2025-11-16T19:43:22.251Z" },
+]
+
+[[package]]
 name = "pyriemann"
 version = "0.12"
 source = { registry = "https://pypi.org/simple" }
@@ -2176,6 +2221,18 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/eb/d7/b00074526c27e4fb2076a4d8e749c9647b8124ca21b2429f9bb8d67e6db1/pyyaml-6.0.5-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:ac872f477d3bc86414a25276fa040f2845e90436b9d1ab1615a59e67435b88df", size = 846283, upload-time = "2026-12-15T00:32:37.545Z" },
     { url = "https://files.pythonhosted.org/packages/26/16/4ac78656daf5b8882e19d779e85039bc70869a01ef8d855f9c7caf9d0319/pyyaml-6.0.5-cp315-cp315t-win_amd64.whl", hash = "sha256:0ca525bb8f626a083c253ec7ce5ab1df26e9452055511fab49b936b080a012fd", size = 163718, upload-time = "2026-12-15T00:32:38.68Z" },
     { url = "https://files.pythonhosted.org/packages/bb/39/75ea031221bd3a4529c1004e500591678965377152abb2c6fd6a6d8cbf26/pyyaml-6.0.5-cp315-cp315t-win_arm64.whl", hash = "sha256:36eb9133875df9c67a76d2896f6ca8bfd02202e7b1b133ded8986c585e7a02a3", size = 157506, upload-time = "2026-12-15T00:32:39.681Z" },
+]
+
+[[package]]
+name = "qtpy"
+version = "2.4.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "packaging" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/70/01/392eba83c8e47b946b929d7c46e0f04b35e9671f8bb6fc36b6f7945b4de8/qtpy-2.4.3.tar.gz", hash = "sha256:db744f7832e6d3da90568ba6ccbca3ee2b3b4a890c3d6fbbc63142f6e4cdf5bb", size = 66982, upload-time = "2025-02-11T15:09:25.759Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/69/76/37c0ccd5ab968a6a438f9c623aeecc84c202ab2fabc6a8fd927580c15b5a/QtPy-2.4.3-py3-none-any.whl", hash = "sha256:72095afe13673e017946cc258b8d5da43314197b741ed2890e563cf384b51aa1", size = 95045, upload-time = "2025-02-11T15:09:24.162Z" },
 ]
 
 [[package]]
