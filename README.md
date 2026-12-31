@@ -1,0 +1,79 @@
+# EEG inner-speech decoding: preliminary study and acquisition-board design
+
+Research prototype. Not a medical device. Not evaluated for safety on people.
+
+Preliminary work for a research proposal. It asks two narrow questions:
+
+1. Can standard baseline models tell which of four words a person silently says, from scalp EEG in a public dataset,
+   better than chance, and can cues, eye movement or muscle activity explain the score?
+2. What would a low-cost, battery-powered 8-channel board for this kind of recording look like?
+
+It does **not** restore speech, decode free speech, or record live EEG. The board is a design on paper.
+
+## Status
+
+| Part | State | Where |
+|---|---|---|
+| Dataset (OpenNeuro ds003626, 10 people, 5,640 trials) | downloaded, checked, audited | `documentation/dataset.md` |
+| Analysis plan and its dated amendments | fixed before the inner-speech runs | `documentation/methodology.md` |
+| Spoken-word runs (positive control) | done | `results/summary.csv` |
+| Inner-speech runs | running; no result is reported here yet | `documentation/preliminary_results.md` (to be written) |
+| Replay demo | works with spoken words | `demo/` |
+| Schematic | audited independently, corrected | `documentation/hardware_design.md`, `verification/schematic_audit.md` |
+| Circuit board | passes DRC and parity; independent review pending | `hardware/kicad/`, `hardware/renders/` |
+| Fritzing wiring picture | matches the schematic netlist | `hardware/fritzing/` |
+| Limits of all of this | | `documentation/limitations.md` |
+
+Start with `documentation/system_overview.md`. `documentation/figures/end_to_end.png` shows what runs and what is only
+proposed.
+
+## Reproduce the analysis
+
+Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), about 25 GB of disk and an internet connection. Training was
+run on an Apple M4 GPU (MPS).
+
+```sh
+uv sync --locked
+uv run python -m src.preprocessing.download   # 19.6 GB, resumes, checks every file
+uv run python -m src.preprocessing.build      # filters and cuts all trials
+uv run pytest
+zsh experiments/reproduce.sh pronounced       # spoken-word control
+zsh experiments/reproduce.sh primary          # inner speech, the planned main analysis
+zsh experiments/reproduce.sh controls         # shuffles, time windows, eyes, muscles, fewer electrodes
+uv run streamlit run demo/app.py              # recorded-data replay
+```
+
+Finished runs are skipped, so any stage can be stopped and started again. Each run saves its settings, split, seeds,
+package versions, device and git commit in `experiments/`, and every prediction in `results/predictions/`.
+
+## Reproduce the hardware files
+
+Needs KiCad 10.0.7. The files are generated: change the scripts, not the drawings.
+
+```sh
+uv run python hardware/kicad/gen_schematic.py     # schematic
+uv run python hardware/kicad/check_netlist.py     # compare with the datasheet-based netlist
+uv run python hardware/calculations.py            # noise, fault currents, battery life
+/Applications/KiCad10.0.7.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/kicad/gen_pcb.py
+uv run python hardware/kicad/export_pcb.py        # checks, Gerbers, renders
+```
+
+Running `gen_schematic.py` can rewrite the project file; run `gen_pcb.py` after it to restore the board settings.
+
+**Do not build this board and connect it to a person** without review and measurement by a qualified person.
+
+## Use of AI
+
+This repository was produced with Claude Code (Anthropic) at the direction of Arjun Gulati, who set the goal, the
+requirements and the constraints. The AI system, working as several agents, selected the dataset, wrote the analysis
+plan, the code, the schematic, the board layout, the figures and these documents, and ran the experiments. A separate
+AI agent audited the schematic, the data pipeline and the statistics; its reports are in `verification/`. No human
+expert has reviewed the work. The literature review, the research question of the proposal and the proposal itself are
+not part of this repository and are left to the student. Anyone submitting material based on it should describe this
+assistance as the rules of the competition require.
+
+## Data and licence
+
+Nieto et al. (2022), *Thinking out loud, an open-access EEG-based BCI dataset for inner speech recognition*,
+Scientific Data 9:52, doi:10.1038/s41597-022-01147-2. Dataset: OpenNeuro ds003626 v2.1.2, CC0. The recordings are not
+stored in this repository.
