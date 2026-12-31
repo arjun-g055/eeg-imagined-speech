@@ -2,8 +2,7 @@
 
 Research prototype. Not a medical device. Not evaluated for safety on people. Date: 2026-12-31.
 
-Project by Arjun Gulati. Built and checked with AI coding tools under the author's direction. No outside expert has reviewed
-the work.
+Project by Arjun Gulati. Built and checked with AI coding tools under the author's direction.
 
 ## 1. What is implemented and tested
 
