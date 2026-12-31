@@ -77,6 +77,9 @@ def _araya(condition, subject, part):
         names = [c for c in raw.ch_names if kinds.get(c) == want]
         ev = pd.read_csv(path, sep="\t")
         ev = ev[ev.trial_type.isin(COLOURS)].reset_index(drop=True)
+        if eeg.suffix == ".edf":  # people 1 to 3 (documentation/phase4/plan.md, amendment 1)
+            joined = ev.onset.iloc[0] == 0  # person 3, day 2: 11.25 s pieces joined, and the speech is the last 6.25 s
+            ev["onset"] += 5 if joined else -6.25  # other files: the marker is the END of the speech
         d = raw.get_data(names) * 1e6
         if want == "EEG":
             d -= np.median(d, axis=0, keepdims=True)  # robust common reference, each sample alone
@@ -87,7 +90,7 @@ def _araya(condition, subject, part):
             sos = signal.butter(4, 20, "highpass", fs=raw.info["sfreq"], output="sos")
             d = np.abs(signal.sosfilt(sos, d, axis=1))
         d = causal(d, raw.info["sfreq"], 50)
-        start, seconds = (-1.5, 1.25) if part == "pre" else (0, 6.25)
+        start, seconds = (-1.5, 1.25) if part == "pre" else (0, 6.25)  # "pre" can contain the cue: not a baseline without the word
         ev = ev[ev.onset + 6.25 <= d.shape[1] / raw.info["sfreq"] + 0.5].reset_index(drop=True)  # a few last trials are cut off
         X.append(windows(d, raw.info["sfreq"], ev.onset, start, seconds))
         session = int(re.search(r"ses-(\d+)", path.name)[1])

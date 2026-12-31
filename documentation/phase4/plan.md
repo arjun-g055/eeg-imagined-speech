@@ -69,3 +69,26 @@ electrodes only, a check of shared cue groups, calibration, accuracy against tim
   from small lip movements. Neither is proof of imagined speech without its control.
 
 # Amendments
+
+## Amendment 1 (2026-12-31): time window of `araya`, people 1 to 3
+
+**Error.** Our loader used the 6.25 s after the marker. For people 1 to 3 the marker is at the **end** of the speech. We found this
+because the lip-muscle activity of the spoken trials was before the marker, not after it.
+
+**Evidence.** In spoken trials, a check with lip-muscle signals gives the word with 89 to 98 % accuracy in the window −6.25 to 0 s, and with 23 to
+47 % in our first window (chance 20 %). The authors' code agrees. On its second day, person 3 has 11.25 s pieces joined together, and the speech is
+the last 6.25 s of each piece. The README states that the marker of people 4 to 9 is the start of the speech window.
+
+**Action.** We corrected the loader and added a test that needs the lip muscles to give the spoken word. The 27 rows with the wrong window stay in
+the log with the mark `INVALID WINDOW`. The wrong window gave a mean kappa of +3.7 to +6.4 for imagined speech. The correct window gives −1.1 to
++3.7. This shows how large the scores without information can be.
+
+**First control, people 1 to 3, correct window, band power with LDA (exploratory):**
+
+| Task | EEG | Lip muscles | Eyes | 1.25 s before the speech |
+|---|---|---|---|---|
+| Spoken | 40.7 % | 77.2 % | 42.5 % | 19.9 % |
+| Whispered | 33.8 % | 57.7 % | 33.4 % | 19.0 % |
+| Imagined | 23.0 % | 22.6 % | 18.2 % | 21.3 % |
+
+Chance is 20 %. The EEG score in spoken trials can come from muscles. It is a control of the pipeline, not a result.

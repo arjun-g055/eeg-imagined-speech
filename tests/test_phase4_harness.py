@@ -51,3 +51,15 @@ def test_labels_of_other_people_are_blocked_where_the_order_is_shared():
     task = harness.Task("agu_trad", 1, 0, 0, None, None, None, None, {}, 4, {})
     with pytest.raises(PermissionError):
         next(task.others())
+
+
+def test_araya_window_holds_the_spoken_word():
+    """The lip muscles must give the spoken word. A window at a wrong time fails this test."""
+    if not list((data.RAW / "ds007591/sub-1").glob("ses-*/eeg/*_task-overt_*_eeg.edf")):
+        pytest.skip("no raw data")
+    from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+    from sklearn.model_selection import KFold, cross_val_score
+
+    X, meta, _ = data.load("araya_overt", 1, "emg")
+    F = np.log(np.abs(X[..., : 5 * 160]).reshape(len(X), -1, 5, 160).mean(2).reshape(len(X), -1, 8).mean(-1) + 1e-3)
+    assert cross_val_score(LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto"), F, meta.label, cv=KFold(5)).mean() > 0.8

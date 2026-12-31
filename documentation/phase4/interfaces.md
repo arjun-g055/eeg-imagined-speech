@@ -6,7 +6,7 @@
   positive control. They are not a score of imagined speech.
 - `from src.phase4.harness import experiment, leaderboard`: read the first lines of the file. `experiment` logs each attempt.
 - Shapes (channels, samples, classes): `ds_inner` 128, 320, 4. `bcic` 64, 398, 5. `agu_*` 22, 180, 4. `coretto` 6, 448, 6.
-  `araya_covert` 128, 800, 5: five repetitions of one word, 160 samples each.
+  `araya_covert` 128, 800, 5 (loader corrected, plan amendment 1): five repetitions of one word, 160 samples each.
 - One file for each area: `src/phase4/ssl.py`, `src/phase4/nets.py`, `src/phase4/neuro.py`. Do not edit `data.py`, `harness.py` or the files of
   another agent. Send a message to the lead if they have an error.
 - A model must train in a clean process: `fit_predict` is a top-level function, and all settings are in `params`.
