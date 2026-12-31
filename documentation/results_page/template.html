@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>EEG silent-speech study</title>
+<meta name="claude:search" content="Results page of a preliminary EEG study: can standard models tell which of four words a person silently says? Dot charts of scores per participant against guessing, control tests, a labelled render of a proposed 8-channel EEG circuit board, limits and next questions. White scientific-plate look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--soft:light-dark(#4d5462,#a9b0bd);--line:light-dark(#d5d9e0,#323946);--red:light-dark(#c1121f,#ff6b70);--blue:light-dark(#0b4f8a,#7db8ee);--field:light-dark(#0b4f8a,#123a60)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Literata,Georgia,serif;overflow-x:clip}
+section>div,header>div,footer>div{max-width:1160px;margin:auto;padding:52px 20px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 18px;font-weight:600;max-width:20ch;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 14px;font-weight:600;max-width:26ch;text-wrap:balance}
+h3{font-size:18px;margin:26px 0 6px;font-weight:600}p{margin:0 0 14px;max-width:66ch}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+.field{background:var(--field);color:#fff}
+.row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 58px;gap:12px;align-items:center;min-height:34px;font-size:15px;line-height:1.25}
+.track{position:relative;height:30px;border-bottom:1px solid var(--line)}
+.track i{position:absolute;top:0;bottom:0;border-left:2px dashed currentColor;opacity:.75}
+.track b{position:absolute;top:50%;width:9px;height:9px;margin:-4px;border-radius:50%;opacity:.4}
+.track u{position:absolute;top:4px;bottom:4px;width:4px;margin-left:-2px;border-radius:2px}
+.track s{position:absolute;top:50%;height:4px;margin-top:-2px;border-radius:2px;opacity:.45}
+.v{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.red{color:var(--red)}.blue{color:var(--blue)}.track.red *{border-color:var(--ink)}.track b,.track u,.track s{background:currentColor}
+.key{font-size:14px;color:var(--soft);margin-top:12px}
+figure{margin:0}img{width:100%;height:auto;display:block}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin:26px 0 0}
+.nums strong{display:block;font-size:32px;line-height:1.1}.nums span{font-size:15px}
+ul{padding-left:20px;margin:0;max-width:68ch}li{margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:36px}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}footer>div{padding-block:30px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:28px}section>div,header>div{padding-block:36px}}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,112px) minmax(0,1fr) 50px;font-size:14px;gap:8px}}
+</style></head><body>
+<header><div class="two"><div>
+<h1>Standard models could not read silent words from EEG</h1>
+<p>Ten people silently said "up", "down", "left" or "right" in Spanish while 128 electrodes recorded their EEG. Three models tried to tell which word it was. None did significantly better than guessing.</p>
+<p>The same models do work on words said aloud. Those scores probably come mostly from muscle and eye activity.</p>
+</div><figure><div id="hero"></div><p class="key">Same person, new session. Pale dots are the ten people, bars are means. The dashed line is guessing, 25 %.</p></figure></div></header>
+<section class="field"><div><h2>What was tested</h2>
+<div class="nums"><p><strong>5,640</strong><span>recorded trials from a public dataset, 2,236 of them silent speech</span></p><p><strong>0.059</strong><span>smallest corrected p-value for silent speech; the limit set in advance was 0.05</span></p><p><strong>0</strong><span>overlaps found between training and test trials in 77 runs</span></p><p><strong>92</strong><span>automatic tests pass</span></p></div></div></section>
+<section><div class="two"><div><h2>Controls that hold no speech also score 26 to 28&nbsp;%</h2>
+<p>Controls show how little a score just above 25 % means here.</p>
+<ul><li><b>Eye direction</b>, with no EEG, scored highest while the arrow cue was on screen. This check was exploratory.</li>
+<li><b>Before the cue</b>, no word had been shown, yet one model scored 27.1 % on new people. No leak was found. It is probably chance, but the cause is not proven.</li>
+<li><b>Random guessing</b> reached 26.1 % by luck.</li></ul></div>
+<figure><div id="ctrl"></div><p class="key">Silent-speech trials. Bars are means, bands are 95 % intervals. Blue: models on EEG. Red: controls.</p></figure></div></section>
+<section class="field"><div class="two"><figure><img src="board.jpg" width="1300" height="985" alt="Render of the circuit board: electrode connector on the left, ADS1299 chip in the centre, Bluetooth module on the right, battery connector at the bottom right"></figure>
+<div><h2>A proposed 8-channel board, designed but not built</h2>
+<p>Electrodes plug in on the left, the ADS1299 chip in the centre measures them, and the module on the right sends the data by Bluetooth. It runs from one removable battery and has no USB port or charger.</p>
+<div class="nums"><p><strong>62 x 47 mm</strong><span>four layers</span></p><p><strong>18.1 mm</strong><span>smallest gap between electrode and battery copper</span></p><p><strong>USD 152</strong><span>priced parts, without board, cable and assembly</span></p></div>
+<p style="margin-top:22px">It passes KiCad's layout check with no violations. Nothing has been measured, and it must not be connected to a person.</p></div></div></section>
+<section><div><div class="cols"><div><h2>What this cannot show</h2><ul>
+<li>Each word always came with the same arrow. Even a high score could not separate silent speech from thinking of a direction.</li>
+<li>Ten people recorded on one day each. A weak effect could have been missed.</li>
+<li>Only standard models with published settings were tried.</li>
+<li>No human expert has reviewed the analysis or the board.</li></ul></div>
+<div><h2>What is still open</h2><ul>
+<li>Do words without a direction, or cues that vary, give a cleaner test?</li>
+<li>Can eye, face and throat activity be recorded well enough to rule it out?</li>
+<li>Does more data per person, over several days, change the result?</li>
+<li>Does a built board reach its calculated noise and start up safely?</li></ul></div></div></div></section>
+<footer><div><p>Research prototype. Not a medical device. Not evaluated for safety on people. Offline analysis of recorded data, not live decoding.</p>
+<p>Data: Nieto et al. 2022, <a href="https://doi.org/10.1038/s41597-022-01147-2" style="color:inherit">Thinking out loud</a>, OpenNeuro ds003626, CC0. Code, designs, analysis and this page were made with Claude Code under a student's direction and audited by a separate AI agent.</p></div></footer>
+<script>{
+const D=/*DATA*/,lo=10,hi=66,x=(v,a=lo,b=hi)=>100*(v-a)/(b-a);
+document.getElementById('hero').innerHTML=D.hero.map(r=>`<div class="row"><span>${r.n}</span><div class="track ${r.c}"><i style="left:${x(25)}%"></i>${r.d.map(v=>`<b style="left:${x(v)}%"></b>`).join('')}<u style="left:${x(r.m)}%"></u></div><span class="v ${r.c}">${r.m.toFixed(1)} %</span></div>`).join('');
+document.getElementById('ctrl').innerHTML=D.ctrl.map(r=>`<div class="row"><span>${r.n}</span><div class="track ${r.c}"><i style="left:${x(25,20,34)}%"></i><s style="left:${x(r.l,20,34)}%;width:${x(r.h,20,34)-x(r.l,20,34)}%"></s><u style="left:${x(r.m,20,34)}%"></u></div><span class="v ${r.c}">${r.m.toFixed(1)} %</span></div>`).join('');
+}</script></body></html>
