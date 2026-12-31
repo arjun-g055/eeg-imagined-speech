@@ -98,3 +98,22 @@ All other results are exploratory. Give their p-values without a claim, and give
 - Report all failed runs.
 
 # Part 2. Amendments
+
+## Amendment 1. One word order in nm000174 (2026-12-31, before any phase 2 score)
+
+**Finding.** All 15 people got the same word sequence in `agu_trad`, and the same sequence in `agu_game`. In the game, the
+previous word partly predicts the next word. The time before the arrow in the game shows the previous movement.
+
+**Problem.** The trial position gives the word. A slow change in the signal can thus look like a word effect. It can also
+occur in the same direction in all people, so the 15 people are not fully independent tests of a word effect.
+
+**Changes.**
+
+1. `cross_subject` on `agu_trad` and `agu_game` is not evidence for decoding. Report it only with this warning.
+2. Add a position-only control: the same folds and the same LDA, with only functions of the trial position as input.
+3. Add a shift control. Move the word sequence by k cues in a circle, with the same k for all people. Use 20 values of k
+   that spread evenly over the sequence. Repeat all selection steps. Compare the group mean with these 20 group means.
+4. The 14 tests do not change. But a positive result on `agu_trad` or `agu_game` supports a word effect only if the
+   group mean is also higher than all 20 shifted means, the position-only control and the control window.
+5. `agu_trad` has 40 independent control samples, because the 3 repetitions of a cue share one rest period.
+6. The fixed 8 electrodes come from `info["fixed8"]`. The nm000174 cap has no FC5, CP5, FC6 or CP6.
