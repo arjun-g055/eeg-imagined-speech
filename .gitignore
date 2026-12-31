@@ -22,3 +22,4 @@ __pycache__/
 /figures/phase2/**/*nm000174*
 /checkpoints/phase2/
 /results/phase2/decoding/parts/
+/results/phase4/predictions/
