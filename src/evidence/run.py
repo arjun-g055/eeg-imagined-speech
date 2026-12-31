@@ -59,34 +59,36 @@ def make_sequences(condition, X, meta):
     return C.reshape(n * T, *C.shape[2:]), np.repeat(np.arange(n), T), np.arange(n * T).reshape(n, T), 0
 
 
+def fold_predictions(meta, label, c, train, test, inner, C, row, seqs, make_decoder):
+    """One outer fold: out-of-fold training sequences and test sequences, as (P, y, inner fold or first observation)."""
+    assert_no_leak(meta, train, test)
+    channels = [c["ch_names"].index(x) for x in c["channels"]]
+    F = C[np.ix_(range(len(C)), [list(BANDS).index(c["band"])], channels, channels)]
+    in_pair, y = np.isin(label, c["words"]), (label == c["words"][1]).astype(int)
+
+    def predict(fit_rows, rows):
+        use = np.isin(row, fit_rows) & in_pair[row]
+        model = make_decoder(c["decoder"]).fit(F[use], y[row[use]])
+        s = seqs[np.isin(row[seqs[:, 0]], rows) & in_pair[row[seqs[:, 0]]]]
+        return model.predict_proba(F[s.ravel()]).reshape(*s.shape, 2), y[row[s[:, 0]]], s[:, 0]
+
+    parts = []
+    for i, (a, b) in enumerate(inner):
+        assert_no_leak(meta, a, b)
+        P, t, _ = predict(a, b)
+        parts.append((P, t, np.full(len(t), i)))
+    return [np.concatenate(x) for x in zip(*parts)], predict(train, test)
+
+
 def nested(meta, condition, configs, C, row, seqs, make_decoder, rng=None):
-    """For each outer fold: out-of-fold training sequences and test sequences, as (P, y, inner fold)."""
-    names = configs[0]["ch_names"]
-    for k, (train, test) in enumerate(outer_folds(meta, condition)):
-        assert_no_leak(meta, train, test)
-        c = configs[k]
-        pick = np.ix_(range(len(C)), [list(BANDS).index(c["band"])], *[[names.index(x) for x in c["channels"]]] * 2)
-        F, label = C[pick], meta.label.to_numpy().copy()
-        in_pair = np.isin(label, c["words"])
-        if rng is not None:  # permute the words between the cue groups of the training rows
-            g = meta.iloc[train][in_pair[train]].drop_duplicates("cue_group")
-            swap = dict(zip(g.cue_group, rng.permutation(g.label)))
-            hit = train[in_pair[train]]
-            label[hit] = meta.cue_group.iloc[hit].map(swap)
-        y = (label == c["words"][1]).astype(int)
-
-        def predict(fit_rows, rows):
-            use = np.isin(row, fit_rows) & in_pair[row]
-            model = make_decoder(c["decoder"]).fit(F[use], y[row[use]])
-            s = seqs[np.isin(row[seqs[:, 0]], rows) & in_pair[row[seqs[:, 0]]]]
-            return model.predict_proba(F[s.ravel()]).reshape(*s.shape, 2), y[row[s[:, 0]]], s[:, 0]
-
-        parts = []
-        for i, (a, b) in enumerate(inner_folds(meta, train, condition)):
-            assert_no_leak(meta, a, b)
-            P, t, s = predict(a, b)
-            parts.append((P, t, np.full(len(t), i)))
-        yield [np.concatenate(x) for x in zip(*parts)], predict(train, test)
+    """``fold_predictions`` for each outer fold. ``rng`` shuffles the two words between the training cue groups."""
+    for c, (train, test) in zip(configs, outer_folds(meta, condition), strict=True):
+        label = meta.label.to_numpy().copy()
+        if rng is not None:
+            hit = train[np.isin(label[train], c["words"])]
+            g = meta.iloc[hit].drop_duplicates("cue_group")
+            label[hit] = meta.cue_group.iloc[hit].map(dict(zip(g.cue_group, rng.permutation(g.label))))
+        yield fold_predictions(meta, label, c, train, test, inner_folds(meta, train, condition), C, row, seqs, make_decoder)
 
 
 def decide(P_oof, y_oof, fold, P):
@@ -214,7 +216,7 @@ def run_subject(args):
 def run(config, shuffle=0, conditions=CONDITIONS):
     from src.preprocessing.unified import SUBJECTS
 
-    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()  # noqa: E731
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     OUT.mkdir(parents=True, exist_ok=True)
     for condition in conditions:
         with ProcessPoolExecutor(2) as pool:

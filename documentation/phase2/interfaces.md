@@ -55,3 +55,5 @@ The Mac has 10 cores and 16 GB. Use a maximum of 4 processes for each agent, and
 
 Write all Markdown in ASD-STE100: short sentences (20 words maximum in a procedure, 25 in a description), active voice,
 simple tenses, one meaning for each word, one instruction in each sentence.
+
+`fold` starts at 1 in `selected.json` and in all prediction files. `outer_folds(...)[fold - 1]` gives the rows.

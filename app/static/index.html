@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEG replay bench</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<p class="banner" id="banner">Replay of recorded EEG. Not live brain decoding. Research prototype. Not a medical device.</p>
+
+<header>
+  <h1>EEG replay bench</h1>
+  <div role="tablist" aria-label="Views">
+    <button role="tab" id="tab-replay" aria-controls="view-replay" aria-selected="true">Replay</button>
+    <button role="tab" id="tab-calibration" aria-controls="view-calibration" aria-selected="false" tabindex="-1">Calibration</button>
+    <button role="tab" id="tab-practice" aria-controls="view-practice" aria-selected="false" tabindex="-1">Practice (simulation)</button>
+  </div>
+</header>
+
+<p class="error" id="error" role="alert" hidden></p>
+
+<main>
+<section id="view-replay" role="tabpanel" aria-labelledby="tab-replay">
+  <form class="controls" id="controls">
+    <label>Recording <select id="condition"></select></label>
+    <label>Participant <select id="subject"></select></label>
+    <label>Session <select id="session"></select></label>
+    <label>Speed <select id="speed"></select></label>
+    <label id="lsl-label" hidden>Stream <select id="lsl"></select></label>
+    <label>Certainty needed
+      <select id="threshold">
+        <option value="trained">From training trials</option>
+        <option value="0.6">60 %</option><option value="0.7">70 %</option>
+        <option value="0.8">80 %</option><option value="0.9">90 %</option>
+      </select>
+    </label>
+    <label class="wide">Decoder <select id="setup"></select></label>
+    <div class="buttons">
+      <button type="button" class="primary" id="play" disabled>Play</button>
+      <button type="button" id="restart" disabled>Start again</button>
+      <button type="button" id="speak" aria-pressed="false">Voice off</button>
+    </div>
+  </form>
+
+  <p class="caution" id="caution" hidden></p>
+
+  <figure class="strip">
+    <canvas id="chart" role="img" aria-label="Scrolling EEG and the evidence for each word"></canvas>
+    <figcaption>
+      <span id="source-line">Loading the first recording.</span>
+      <span class="scale">
+        <label for="gain">Row height</label>
+        <select id="gain"><option>20</option><option>50</option><option>100</option><option>200</option><option>500</option></select> µV
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="readings">
+    <section class="prediction" aria-labelledby="h-prediction">
+      <h2 id="h-prediction">Prediction</h2>
+      <p class="word" id="word" data-state="waiting">Press play</p>
+      <p class="truth" id="truth">The true word shows after each prediction.</p>
+      <div id="bars"></div>
+      <p class="reliability" id="reliability"></p>
+      <p class="live" id="announce" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="h-electrodes">
+      <h2 id="h-electrodes">Electrodes</h2>
+      <div class="head" id="head" role="group" aria-label="Electrodes. Use the arrow keys to move and Space to show or hide one."></div>
+      <p class="key"><span class="dot shown"></span> on the chart <span class="dot used"></span> used by the decoder</p>
+      <p id="electrode-line" class="small"></p>
+      <button type="button" id="decode-shown">Train on the electrodes shown</button>
+    </section>
+
+    <section aria-labelledby="h-session">
+      <h2 id="h-session">This session</h2>
+      <dl id="totals"></dl>
+    </section>
+  </div>
+
+  <section class="transcript" aria-labelledby="h-transcript">
+    <div class="row">
+      <h2 id="h-transcript">Transcript</h2>
+      <label class="check"><input type="checkbox" id="show-unsure" checked> Include “not sure”</label>
+      <button type="button" data-export="csv">Export CSV</button>
+      <button type="button" data-export="json">Export JSON</button>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Transcript table">
+      <table>
+        <thead><tr><th>Time</th><th>Predicted</th><th>True word</th><th>Result</th><th>Certainty</th><th>Looks</th><th>Decoder, held out</th></tr></thead>
+        <tbody id="rows"><tr class="empty"><td colspan="7">No predictions yet. Press play.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</section>
+
+<section id="view-calibration" role="tabpanel" aria-labelledby="tab-calibration" hidden>
+  <h2 id="cal-title">Calibration</h2>
+  <p class="prose" id="cal-text"></p>
+  <canvas id="cal-chart" role="img" aria-label="Inner and held-out score of each part. The table below has the same numbers."></canvas>
+  <div class="scroll" tabindex="0" role="region" aria-label="Calibration table">
+    <table><thead><tr><th>Held-out part</th><th>Words</th><th>Band</th><th>Electrodes</th><th>Inner score</th><th>Held-out score</th><th>Held-out trials</th></tr></thead>
+    <tbody id="cal-rows"></tbody></table>
+  </div>
+  <p class="prose small" id="cal-note"></p>
+</section>
+
+<section id="view-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+  <p class="simulation">Simulation. The signals come from a random generator, not from a person. A result here only shows that the software runs.</p>
+  <div class="practice">
+    <form id="nf-form" class="settings">
+      <h2>Session settings</h2>
+      <label>Condition <select name="condition" id="nf-condition"></select></label>
+      <p class="small" id="sham-note" hidden></p>
+      <label class="check" id="sham-check" hidden><input type="checkbox" name="sham_note_read"> I have read this note</label>
+      <label>Classifier
+        <select name="mode" id="nf-mode"><option value="static">Static: calibration trials only</option><option value="adaptive">Adaptive: learns from finished trials</option></select>
+      </label>
+      <div class="pair">
+        <label>Update after (trials) <input type="number" name="every" value="4" min="1" max="40" required></label>
+        <label>Trials remembered <input type="number" name="memory" min="8" max="400" placeholder="all"></label>
+        <label>Imagery period (s) <input type="number" name="imagery_s" value="3" min="1.5" max="10" step="0.5" required></label>
+        <label>Trials per word and block <input type="number" name="trials_per_word" value="4" min="4" max="16" step="4" required></label>
+        <label>Cue-only trials per word <input type="number" name="cue_only_per_word" value="1" min="0" max="4" required></label>
+        <label>Schedule seed <input type="number" name="seed" value="1" min="0" max="99999" required></label>
+        <label>Simulated effect (0–1) <input type="number" name="effect" value="0.02" min="0" max="1" step="0.01" required></label>
+        <label>Speed
+          <select name="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="20">20×</option><option value="60">60×</option></select>
+        </label>
+      </div>
+      <div class="buttons"><button class="primary">Start simulated session</button> <button type="button" id="nf-stop">Stop</button></div>
+    </form>
+    <div>
+      <div class="stage" id="stage"><p>The participant’s screen shows here.</p></div>
+      <p class="small" id="nf-status" role="status">No session is running.</p>
+      <ol class="blocks" id="blocks"></ol>
+    </div>
+    <section aria-labelledby="h-nf">
+      <h2 id="h-nf">Performance and controls</h2>
+      <dl id="nf-totals"><dt>Results</dt><dd>show at the end</dd></dl>
+      <p class="small" id="nf-file"></p>
+      <div class="buttons"><button type="button" data-export="csv" data-what="practice">Export CSV</button> <button type="button" data-export="json" data-what="practice">Export JSON</button></div>
+    </section>
+  </div>
+</section>
+</main>
+<noscript><p class="error">This page needs JavaScript to draw the signals.</p></noscript>
+</body>
+</html>

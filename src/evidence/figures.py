@@ -13,7 +13,8 @@ FIG = ROOT / "figures/phase2/evidence"
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"  # validated: first three slots of the dataviz palette
 TITLE = {"ds_inner": "ds_inner: 1 s windows in one trial", "bcic": "bcic: up to 4 real repetitions",
          "agu_trad": "agu_trad*: up to 3 real repetitions", "agu_game": "agu_game*: 1 s windows in one trial"}  # fmt: skip
-NOTE = "Default decoder, two words. Research prototype. Not a medical device."
+NOTE = ("Default decoder, two words. Research prototype. Not a medical device.\n"
+        "Accuracy is near chance, so these data cannot show whether the method helps when a real signal exists.")
 CAVEAT = "* All people got the same word order, so the trial position gives the word: not evidence for silent speech."
 
 
@@ -90,7 +91,8 @@ def accuracy_coverage(conditions):
 
 def throughput(conditions):
     s = pd.read_csv(OUT / "summary.csv")
-    arms = {"single": "one", "fixed_count": "fixed", "majority": "majority", "adaptive": "adaptive", "adaptive_abstain": "adaptive,\nabstain"}
+    arms = {"single": "one", "fixed_count": "fixed", "majority": "majority", "adaptive": "adaptive", "adaptive_abstain": "adaptive,\nabstain",
+            "personalised_adaptive": "personal,\nadaptive"}
     fig, axes = panels(conditions, 3.1, sharey=True)
     for ax, c in zip(axes, conditions):
         d = s[s.condition == c].set_index("arm").loc[list(arms)]
@@ -105,7 +107,7 @@ def throughput(conditions):
     axes[0].set_ylabel("Outputs per minute of protocol")
     axes[0].legend(loc="upper left", fontsize=6.5, ncols=2)
     axes[0].set_ylim(0, axes[0].get_ylim()[1] * 1.12)
-    save(fig, "throughput", "Mean and 95 % interval over people. At chance, correct and wrong outputs are equal. " + NOTE)
+    save(fig, "throughput", "Mean and 95 % interval over people. At chance, correct and wrong outputs are equal. Personal: words, band and electrodes from selected.json. " + NOTE)
 
 
 def matched(conditions):
@@ -138,10 +140,10 @@ def paths(conditions):
             for i, r in enumerate(d[(d.y == d.decision) == ok].head(2).itertuples()):
                 e = o[(o.fold == r.fold) & (o.sequence == r.sequence)].sort_values("count")
                 p = np.where(r.y == 1, e.posterior, 1 - e.posterior) * 100
-                ax.plot(range(0, r.count + 1), np.r_[50, p[: r.count]], color=color, ls=ls, label=("correct" if ok else "wrong") if not i else None)
+                ax.plot(range(r.count + 1), np.r_[50, p[: r.count]], color=color, ls=ls, label=("correct" if ok else "wrong") if not i else None)
                 ax.plot(r.count, p[r.count - 1], "o" if ok else "X", color=color, ms=6, mec="white", mew=0.6, zorder=3)
         chance(ax)
-        ax.set(xlabel="Observations", xticks=range(0, o["count"].max() + 1))
+        ax.set(xlabel="Observations", xticks=range(o["count"].max() + 1))
     axes[0].set_ylabel("Posterior of the true word (%)")
     axes[-1].legend(loc="upper left", fontsize=6.5)
     save(fig, "evidence_paths", "Person 1: first 2 correct and first 2 wrong decisions of the adaptive rule. A flat path: calibration found no signal. " + NOTE)
@@ -158,13 +160,13 @@ def simulated():
             ax.fill_between(d.mean_count, d.score_low * 100, d.score_high * 100, color=color, alpha=0.13, lw=0)
             ax.plot(d.mean_count, d.score * 100, color=color, marker=marker, ms=4, mec="white", mew=0.6, label=label)
         e = cal[cal.case == case].set_index("stage").ece * 100
-        ax.set_title("SIMULATED: " + case, fontsize=8)
+        ax.set_title("Simulation: " + case, fontsize=8)
         ax.set(xlabel=f"Mean observations\nECE at the end: plain sum {e['all observations, plain sum']:.1f} %, "
                       f"discounted {e['all observations, discounted']:.1f} %", ylim=(40, 100))  # fmt: skip
         ax.xaxis.label.set_size(7)
     axes[0].set_ylabel("Balanced accuracy (%)")
     axes[0].legend(loc="upper left", fontsize=6.5)
-    save(fig, "simulated_known_truth", "Simulation, not EEG. 30 simulated people, d' = 0.8 or 0, correlation 0 or 0.3.", caveat=False)
+    save(fig, "simulated_known_truth", "Simulation, not EEG: the only support for the method itself. 30 simulated people, d' = 0.8 or 0, correlation 0 or 0.3.", caveat=False)
 
 
 def main():

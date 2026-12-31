@@ -37,7 +37,7 @@ def _log_loss(logq, y):
 def _fit_calibration(P, y, prior, platt):
     k = P.shape[-1]
     # The slope stays positive: a decoder below chance on the inner folds is not turned over.
-    unpack = lambda v: {"slope": v[0], "bias": np.r_[0, v[1:]] if platt else np.zeros(k)}  # noqa: E731
+    unpack = lambda v: {"slope": v[0], "bias": np.r_[0, v[1:]] if platt else np.zeros(k)}
     fit = minimize(lambda v: _log_loss(calibrated_log(P, unpack(v)), y), np.r_[1.0, np.zeros((k - 1) * platt)],
                    method="L-BFGS-B", bounds=[(0.01, 10)] + [(-3, 3)] * ((k - 1) * platt))  # fmt: skip
     p = unpack(fit.x)
