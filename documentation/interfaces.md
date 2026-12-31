@@ -1,21 +1,7 @@
-# Shared interfaces and file ownership
+# Shared interfaces
 
-The lead edits this file. Agents follow it and report conflicts instead of changing it. All commands run from the
+All commands run from the
 repository root as `uv run python -m src.<package>.<module>`.
-
-## Ownership (one writer per path)
-
-| Path | Owner |
-|---|---|
-| `src/preprocessing/`, `src/evaluation/signal_figures.py`, `tests/test_data.py`, `documentation/dataset.md`, `figures/signal/`, `data/` | A, EEG data |
-| `src/models/`, `src/training/`, rest of `src/evaluation/`, `tests/test_models.py`, `experiments/`, `results/`, `checkpoints/`, `figures/ml/`, `demo/`, `tests/test_demo.py`, `documentation/preliminary_results.md` | B, machine learning |
-| `hardware/kicad/*sch*`, `hardware/kicad/gen_schematic.py`, `hardware/kicad/expected_netlist.csv`, `hardware/datasheets/`, `hardware/BOM.csv`, `hardware/calculations.py`, `documentation/hardware_design.md` | C, electrical |
-| `hardware/kicad/*pcb*`, `hardware/kicad/gen_pcb.py`, `hardware/gerbers/`, `hardware/renders/`, `hardware/reports/` | D, PCB |
-| `hardware/fritzing/`, `documentation/figures/`, `documentation/system_overview.md` | E, Fritzing and docs |
-| `verification/`, `documentation/verification_report.md` | F, verification (never fixes what it reviews) |
-| `README.md`, `CLAUDE.md`, `pyproject.toml`, `uv.lock`, `.gitignore`, `documentation/{methodology,interfaces,limitations}.md`, git commits | Lead |
-
-Agents do not run `git commit`, `git checkout`, `git stash` or `uv add`. Ask the lead for a dependency.
 
 ## Data
 

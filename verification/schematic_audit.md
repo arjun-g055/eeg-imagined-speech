@@ -1,7 +1,7 @@
 # Schematic audit: eeg_afe8, gate before PCB layout
 
 **Research prototype. Not a medical device. Not evaluated for safety on people.**
-Agent F, 2026-12-30. Everything here is a paper check: nothing was built, simulated in SPICE or measured.
+2026-12-30. Everything here is a paper check: nothing was built, simulated in SPICE or measured.
 
 **Verdict: pass with fixes.** No BLOCKER. Three MAJOR findings; M1 and M2 should be settled before placement starts, because
 they change a part or a layout rule.
@@ -52,7 +52,7 @@ Page numbers are PDF pages. "ADS" is SBAS499C, "LM" is SNVSAF7C. Scripts: `check
 One error, zero warnings, exit code 5: U2 PGOOD (open drain) on GND. The datasheet says "Connect to ground if not used" (LM p.3) and
 repeats it on p.8, p.12 and p.13. The connection is **correct** and the author's explanation holds.
 
-## Answers to the lead's questions
+## Answers to open questions
 - **SRB1 or SRB2: SRB1 is right.** ADS figure 73 (p.67) and p.68 put the reference on SRB1, which MISC1 bit 5 connects to all *inverting*
   inputs (p.59). Output is electrode minus reference. Figure 18 (p.20) shows SRB2 switching to the *positive* side, so using it
   would mean electrodes on INxN and inverted polarity.

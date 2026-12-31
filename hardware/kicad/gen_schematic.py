@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / ".claude/skills/kicad-schematic-layout/scripts"))
+sys.path.insert(0, str(HERE.parents[1] / "tools/kicad-schematic-layout/scripts"))
 sys.dont_write_bytecode = True
 from schlib import Design  # noqa: E402
 

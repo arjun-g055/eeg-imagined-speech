@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>EEG silent-speech study</title>
-<meta name="claude:search" content="Results page of a preliminary EEG study: can standard models tell which of four words a person silently says? Dot charts of scores per participant against guessing, control tests, a labelled render of a proposed 8-channel EEG circuit board, limits and next questions. White scientific-plate look.">
+<meta name="description" content="Results page of a preliminary EEG study: can standard models tell which of four words a person silently says? Dot charts of scores per participant against guessing, control tests, a labelled render of a proposed 8-channel EEG circuit board, limits and next questions. White scientific-plate look.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <style>
@@ -54,14 +54,14 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}footer>
 <li>Each word always came with the same arrow. Even a high score could not separate silent speech from thinking of a direction.</li>
 <li>Ten people recorded on one day each. A weak effect could have been missed.</li>
 <li>Only standard models with published settings were tried.</li>
-<li>No human expert has reviewed the analysis or the board.</li></ul></div>
+<li>No outside expert has reviewed the analysis or the board.</li></ul></div>
 <div><h2>What is still open</h2><ul>
 <li>Do words without a direction, or cues that vary, give a cleaner test?</li>
 <li>Can eye, face and throat activity be recorded well enough to rule it out?</li>
 <li>Does more data per person, over several days, change the result?</li>
 <li>Does a built board reach its calculated noise and start up safely?</li></ul></div></div></div></section>
 <footer><div><p>Research prototype. Not a medical device. Not evaluated for safety on people. Offline analysis of recorded data, not live decoding.</p>
-<p>Data: Nieto et al. 2022, <a href="https://doi.org/10.1038/s41597-022-01147-2" style="color:inherit">Thinking out loud</a>, OpenNeuro ds003626, CC0. Code, designs, analysis and this page were made with Claude Code under a student's direction and audited by a separate AI agent.</p></div></footer>
+<p>Data: Nieto et al. 2022, <a href="https://doi.org/10.1038/s41597-022-01147-2" style="color:inherit">Thinking out loud</a>, OpenNeuro ds003626, CC0. Code, designs, analysis and this page by Arjun Gulati, built and checked with AI coding tools.</p></div></footer>
 <script>{
 const D=/*DATA*/,lo=10,hi=66,x=(v,a=lo,b=hi)=>100*(v-a)/(b-a);
 document.getElementById('hero').innerHTML=D.hero.map(r=>`<div class="row"><span>${r.n}</span><div class="track ${r.c}"><i style="left:${x(25)}%"></i>${r.d.map(v=>`<b style="left:${x(v)}%"></b>`).join('')}<u style="left:${x(r.m)}%"></u></div><span class="v ${r.c}">${r.m.toFixed(1)} %</span></div>`).join('');

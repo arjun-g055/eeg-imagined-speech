@@ -1,4 +1,4 @@
-"""Agent F: pads on the board equal the stock KiCad library pads. KiCad's python."""
+"""pads on the board equal the stock KiCad library pads. KiCad's python."""
 import sys, os, pcbnew
 b = pcbnew.LoadBoard(sys.argv[1]); L = '/Applications/KiCad10.0.7.app/Contents/SharedSupport/footprints'; n = bad = 0; miss = set()
 key = lambda f, o: sorted((p.GetNumber(), round((p.GetFPRelativePosition()).x / 1e4), round(p.GetFPRelativePosition().y / 1e4), p.GetSize().x // 1000, p.GetSize().y // 1000, p.GetDrillSize().x // 1000, p.GetShape()) for p in f.Pads())

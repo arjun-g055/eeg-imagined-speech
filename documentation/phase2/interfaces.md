@@ -1,18 +1,5 @@
 # Phase 2 interfaces
 
-The lead owns this file, `plan.md` and `src/decoding/core.py`. Tell the lead about a conflict. Do not change them.
-Agents do not run `git commit`, `git stash`, `git checkout` or `uv add`. Do not change `hardware/` or any phase 1 file.
-
-## Owners
-
-| Agent | Paths |
-|---|---|
-| Data | `src/preprocessing/{nemar,unified}.py`, `tests/test_unified.py`, `documentation/phase2/datasets.md`, `figures/phase2/signal/`, `data/derived/unified/` |
-| Decoding | `src/decoding/` (not `core.py`), `tests/test_decoding.py`, `results/phase2/decoding/`, `figures/phase2/decoding/`, `experiments/phase2/`, `checkpoints/phase2/` |
-| Evidence | `src/evidence/`, `tests/test_evidence.py`, `results/phase2/evidence/`, `figures/phase2/evidence/` |
-| Application | `app/`, `src/streaming/`, `src/neurofeedback/`, `tests/test_{app,neurofeedback}.py`, `documentation/phase2/neurofeedback_protocol.md` |
-| Validation | `verification/phase2/` |
-
 ## Data
 
 ```python
@@ -37,19 +24,19 @@ make_decoder(name)   # "lda" | "logreg" | "fbcsp" | "riemann"; fit(C, y), predic
 ```
 
 A configuration is JSON: `{"condition","subject","fold","words":[a,b],"band","channels":[names],"decoder"}`.
-The decoding agent writes the `stability` choice of each fold to `results/phase2/decoding/selected.json`. The evidence agent
+The decoding code writes the `stability` choice of each fold to `results/phase2/decoding/selected.json`. The evidence code
 and the application read this file. Until it exists, use `broad`, `fixed8`, `lda` and the first two words.
 
 ## Outputs
 
 - `results/phase2/decoding/predictions/<condition>__<arm>.csv`: `trial_id, subject, fold, arm, y_true, y_pred, p_1, pair`.
 - `results/phase2/decoding/{per_subject,summary,controls}.csv`; `results/phase2/evidence/{per_subject,summary,curves}.csv`.
-- `per_subject.csv`: `condition, arm, subject, score, n_test, chance`. The lead calculates the 14 confirmatory tests from it.
+- `per_subject.csv`: `condition, arm, subject, score, n_test, chance`. A separate step calculates the 14 confirmatory tests from it.
 - Fix all seeds. Record the seed, the git commit and the package versions in a `config.json` for each run.
 
 ## Compute
 
-The Mac has 10 cores and 16 GB. Use a maximum of 4 processes for each agent, and set `OMP_NUM_THREADS=1`.
+The Mac has 10 cores and 16 GB. Use a maximum of 4 processes, and set `OMP_NUM_THREADS=1`.
 
 ## Text
 

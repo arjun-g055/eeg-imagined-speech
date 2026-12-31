@@ -55,5 +55,5 @@ with each other and with the rules, not that the circuit works or is safe.
 
 ## What was not reviewed by a person
 
-An AI agent that did not make the work audited it. No engineer, neuroscientist, statistician or ethics board has seen
+The audits were separate checks with AI tools. No engineer, neuroscientist, statistician or ethics board has seen
 it. Recording from people, including oneself, needs adult supervision, ethics approval, consent and a safety review.

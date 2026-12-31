@@ -1,4 +1,4 @@
-"""Agent F: does the 2 mm rule fire for every net? Works on a copy. KiCad's python.
+"""does the 2 mm rule fire for every net? Works on a copy. KiCad's python.
 usage: check_dru.py copied_board.kicad_pcb (its .kicad_dru and .kicad_pro beside it)"""
 import sys, json, subprocess, shutil, os, pcbnew
 src = sys.argv[1]; d = os.path.dirname(src); mm = pcbnew.FromMM

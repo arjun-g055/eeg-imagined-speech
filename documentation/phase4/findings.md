@@ -104,7 +104,7 @@ good as our approach.
 
 | Data | Trap | Evidence |
 |---|---|---|
-| `ds_inner` | People 5 and 9 had the same words in the same order. People 4 and 6 had 70 % of the words at the same position | A control without EEG gets kappa +43 for people 5 and 9 with the labels of the other person |
+| `ds_inner` | Phase 1 found this first. People 5 and 9 had the same words in the same order. People 4 and 6 had 70 % of the words at the same position | A control without EEG gets kappa +43 for people 5 and 9 with the labels of the other person |
 | `ds006465` | All 80 runs have the same syllable order | Position gives the label. We did not decode this set |
 | `agu_trad` | One word order for all people | Neighbouring trials in time give kappa +10 to +13 without EEG |
 | `ds007591` | The marker is the end of the speech for people 1 to 3 and the start for people 4 to 9 | Lip muscles give the spoken word at 89 to 98 % in the correct window, and at 23 to 47 % in the wrong one |
@@ -115,7 +115,7 @@ before you call them new.
 ## 7. One effect that we did not plan
 
 After the planned tests failed, we saw that the old `reference` had a mean kappa of +2.4 [1.2, 3.5] in the held-back and sealed people without the `agu`
-sets (26 of 37 scores above chance). This is 2 % of the way from chance to perfect. An independent agent tried to destroy it:
+sets (26 of 37 scores above chance). This is 2 % of the way from chance to perfect. A separate audit tried to destroy it:
 
 - Shuffled labels cannot explain it (60 runs, maximum +1.7). Slow drift is unlikely.
 - 12 of the 37 scores are of people that phase 2 had already scored with this decoder.
@@ -149,7 +149,7 @@ in section 7 is speech.
 - Most methods ran with one seed. We did not fine-tune REVE and LaBraM. We did not test soft-DTW.
 - We did not add a phase 4 model to the replay application, because no model was better on new people.
 - We deleted `curves/nets_final.csv`, because a software test had written artificial rows in it. No result used this file.
-- AI agents wrote the code, and a separate AI agent did the audit. No human expert has examined the work.
+- The audit was a separate check with its own code. No outside expert has examined the work.
 
 ## 10. Reproduce
 

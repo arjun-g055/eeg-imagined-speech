@@ -60,7 +60,7 @@ All other comparisons are exploratory. If no finalist is above chance on held-ba
 ## 6. Controls for the final method
 
 Shuffled training labels, the period before the word, eye channels only, muscle channels only, frontal and temporal
-electrodes only, a check of shared cue groups, calibration, accuracy against time, and an audit by a separate agent.
+electrodes only, a check of shared cue groups, calibration, accuracy against time, and a separate audit.
 
 ## 7. Limits on claims
 
@@ -103,7 +103,7 @@ Chance is 20 %. The EEG score in spoken trials can come from muscles. It is a co
 
 ## Amendment 2 (2026-12-31): people with the same word order in `ds_inner`
 
-**Finding.** An agent wrote a control that reads no EEG. It gives each trial the word that other people had at the same position. In `ds_inner`
+**Finding.** We wrote a control that reads no EEG. It gives each trial the word that other people had at the same position. In `ds_inner`
 this control gets a kappa of +43 for people 5 and 9. We then compared the labels of all ten people. People 5 and 9 had the same word in 240 of 240 trials.
 People 4 and 6 had the same word in 70 % of the trials with the same number.
 

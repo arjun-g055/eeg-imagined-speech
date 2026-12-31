@@ -1,4 +1,4 @@
-"""Agent F: splits.json, predictions and trials.csv agree, for every finished run; commits; checkpoints reproduce predictions."""
+"""splits.json, predictions and trials.csv agree, for every finished run; commits; checkpoints reproduce predictions."""
 import json, subprocess, sys, pandas as pd, numpy as np
 from pathlib import Path
 T = pd.read_csv('data/derived/model/trials.csv').set_index('trial_id'); Tc = pd.read_csv('data/derived/causal/trials.csv').set_index('trial_id')

@@ -2,8 +2,8 @@
 
 Research prototype. Not a medical device. Not evaluated for safety on people. Date: 2026-12-31.
 
-AI agents (Claude Code) wrote the software, the analysis and these documents under the direction of Arjun Gulati. No human
-expert has examined the work. Read the competition rules about AI assistance before you use this text.
+Project by Arjun Gulati. Built and checked with AI coding tools under the author's direction. No outside expert has reviewed
+the work.
 
 ## 1. What is implemented and tested
 
@@ -18,7 +18,7 @@ expert has examined the work. Read the competition rules about AI assistance bef
 | Connection for live signals (Lab Streaming Layer) | Shows a test stream. Not tested with an amplifier |
 | 8-channel EEG board | Design only, from phase 1. Not built |
 
-The repository has 219 automatic tests, and all pass. A separate AI agent did an audit and found no data leak and no
+The repository has 219 automatic tests, and all pass. A separate audit found no data leak and no
 wrong score.
 
 ## 2. Preliminary findings

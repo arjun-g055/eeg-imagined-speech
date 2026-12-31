@@ -19,7 +19,7 @@ import pcbnew
 HERE = Path(__file__).resolve().parent
 APP = Path("/Applications/KiCad10.0.7.app/Contents")
 os.environ.setdefault("KICAD10_FOOTPRINT_DIR", str(APP / "SharedSupport/footprints"))
-sys.path.insert(0, str(HERE.parents[1] / ".claude/skills/kicad-pcb-placement/scripts"))
+sys.path.insert(0, str(HERE.parents[1] / "tools/kicad-pcb-placement/scripts"))
 import autoroute_pcb  # noqa: E402
 import pcblib  # noqa: E402
 import routelib  # noqa: E402

@@ -174,8 +174,8 @@ there: their chance levels are different. Relative to chance, the two phases agr
 
 ## 9. What was checked
 
-A separate AI agent did an audit with its own code. It found no leak and no wrong score. Its report is
+A separate audit used its own code. It found no leak and no wrong score. Its report is
 `verification/phase2/audit.md`. The audit came before the tables of the six decoders and the controls of the combined method,
-so those have no independent check. No human expert has examined this work.
+so those have no independent check. No outside expert has examined this work.
 
 Phase 3 tested the combined method of section 5 on untouched data from 15 other people. It did not work there. See `documentation/phase3/findings.md`.

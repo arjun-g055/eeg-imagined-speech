@@ -1,6 +1,6 @@
 # Audit of the EEG data pipeline and experimental design
 
-Agent F, 2026-12-30. Gate before any model is run on inner speech. No classifier was trained or scored on `inner`; only
+2026-12-30. Gate before any model is run on inner speech. No classifier was trained or scored on `inner`; only
 `pronounced` recordings and simulated noise were used.
 
 **Verdict: the data, splits, statistics and networks are correct. Do not start the inner runs until B1 is settled.** B1 is a

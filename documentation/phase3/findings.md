@@ -107,6 +107,6 @@ good score by chance. The replay application did not change, because no better s
 
 ## 8. Audit
 
-A separate AI agent did an audit with its own scripts: `verification/phase3/audit.md`. It loaded the movement data from other files and
+A separate audit used its own scripts: `verification/phase3/audit.md`. It loaded the movement data from other files and
 got the same labels and the same score. It destroyed all day 2 data, and no choice or parameter changed. Thus no day 2 data went into
-the training. It also added the CSP and eye channel tests above. No human expert has examined this work.
+the training. It also added the CSP and eye channel tests above. No outside expert has examined this work.

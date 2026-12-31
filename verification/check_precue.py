@@ -1,4 +1,4 @@
-"""Agent F: try to explain the pre-cue score for new people (27.1 %) by a real leak. Run: python -m verification.check_precue"""
+"""try to explain the pre-cue score for new people (27.1 %) by a real leak. Run: python -m verification.check_precue"""
 import numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
 from sklearn.linear_model import LogisticRegression, RidgeClassifier
 from sklearn.pipeline import make_pipeline

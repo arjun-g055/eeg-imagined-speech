@@ -116,8 +116,8 @@ difference comes from `agu_trad` (section 5). The tuned `mae_spec` did not show 
   window in 34-36 % of the cases (chance 1.6 %). `con_cross` found it in only 6-7 %. The word scores did not follow.
 - **Random networks are as good as phase 4 baselines.** The first random network gave +2.5 (`chan`). Two more gave a mean of +1.6. A score of +2 to +3
   is thus not evidence for pretraining.
-- **`agu_trad` gives most of the `chan` scores.** It gives +4 to +8 for almost all encoders, also for the random ones. A control of another
-  agent uses only the time of the trial (3b15ccfd25, 3c6536f737) and gives +10 to +13 in this set. Slow drift can thus explain these scores.
+- **`agu_trad` gives most of the `chan` scores.** It gives +4 to +8 for almost all encoders, also for the random ones. A control in another
+  area uses only the time of the trial (3b15ccfd25, 3c6536f737) and gives +10 to +13 in this set. Slow drift can thus explain these scores.
   We did not test this for our encoders.
 - **Overfitting.** On the inner split, the training loss fell for 30 epochs (from 1.60 to 1.39 with `mae_spec`), but the validation loss was lowest near epochs 5
   to 10 (1.53) and then increased to 1.59. The validation accuracy stayed within 3 points of chance for both encoders.
@@ -136,9 +136,9 @@ difference comes from `agu_trad` (section 5). The tuned `mae_spec` did not show 
 
 ## 7. Recommendation
 
-We do not recommend an encoder as a finalist. If the lead wants one entry of this family to show the null result on held-back people, use
+We do not recommend an encoder as a finalist. For one entry of this family to show the null result on held-back people, use
 `ssl_frozen` with `{"encoder": "mae_spec_15", "pool": "mean"}`, and always with `{"encoder": "random", "pool": "mean"}` beside it. We chose it with the
-development scores, so its +2.2 is too high. **`half()` in `ssl.py` finds a person in `DEV` only. For held-back people it stops with an error.** The lead must
+development scores, so its +2.2 is too high. **`half()` in `ssl.py` finds a person in `DEV` only. For held-back people it stops with an error.** We must
 first add a rule there. Both encoders are clean for held-back people, because neither saw them.
 
 ## 8. Files

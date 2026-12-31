@@ -1,4 +1,4 @@
-"""Agent F: board against netlist, and electrode-to-battery copper distance. Run with KiCad's python.
+"""board against netlist, and electrode-to-battery copper distance. Run with KiCad's python.
 usage: check_board.py board.kicad_pcb netlist.xml"""
 import sys, itertools, collections, xml.etree.ElementTree as ET, pcbnew
 b = pcbnew.LoadBoard(sys.argv[1]); x = ET.parse(sys.argv[2]).getroot()

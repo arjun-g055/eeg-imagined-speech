@@ -1,4 +1,4 @@
-"""Agent F: recompute results/ from results/predictions/*.csv only, with own statistics. No import from src/."""
+"""recompute results/ from results/predictions/*.csv only, with own statistics. No import from src/."""
 import itertools, re, sys
 from pathlib import Path
 import numpy as np, pandas as pd

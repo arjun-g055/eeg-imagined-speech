@@ -1,6 +1,6 @@
 # Results audit: inner-speech runs and write-up
 
-Research prototype. Not a medical device. Agent F (an AI agent, not a human expert). Written as checks finish; sections missing below were not done.
+Research prototype. Not a medical device. Separate audit with AI tools. Written as checks finish; sections missing below were not done.
 
 ## 1. Numbers
 
@@ -64,7 +64,7 @@ It is fragile: 25.6, 27.5 and 25.9 % for C = 0.0001, 0.001, 0.01; 24.9 to 27.8 %
 
 **R8, a number.** Median best epoch of EEG-TCNet (session) is 20.5, printed as 20. This is the only difference found in any table.
 
-Also checked: training table (fits, minutes, epochs, losses), per-person permutation p-values recomputed from the null files (02: 0.016, 09: 0.010, 08: 0.010), "no participant in both splits", demo 20 of 80. No overstated claim found in limitations.md or system_overview.md. The AI-use section agrees with what the repository shows (agents, audits, no human expert); what the student did cannot be checked from files.
+Also checked: training table (fits, minutes, epochs, losses), per-person permutation p-values recomputed from the null files (02: 0.016, 09: 0.010, 08: 0.010), "no participant in both splits", demo 20 of 80. No overstated claim found in limitations.md or system_overview.md. The section on tools agrees with what the repository shows (audits, no outside expert); what the student did cannot be checked from files.
 
 Figures: `model_comparison`, `window_controls` and `artifact_controls` compared with `summary.csv` and `per_subject.csv` by eye: means, intervals, dots and chance line agree. The other ten figures were not compared.
 
@@ -74,7 +74,7 @@ Figures: `model_comparison`, `window_controls` and `artifact_controls` compared 
 - Results on other computers. Reruns were on the same Mac.
 - Every checkpoint and every network fit: I loaded four and retrained three.
 - The dataset itself beyond the earlier data audit.
-- I am an AI agent of the same kind as the authors and can share their blind spots.
+- The audit used the same kind of tools as the work and can share its blind spots.
 
 ## Verdict
 

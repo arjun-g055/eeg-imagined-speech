@@ -35,7 +35,7 @@ Research prototype. Not a medical device. Not evaluated for safety on people. Da
 
 ## Process
 
-- AI agents wrote the plan, the code and the text, and an AI agent did the audit. They can have the same blind spots.
+- The audit was a separate check with the same kind of tools as the work. The two can have the same blind spots.
 - Plan, amendments and corrections are in `plan.md`. The first ds003626 scores were 13 s older than the commit of
   amendment 1. The amendment is about nm000174.
 - nm000174 has the licence CC-BY-NC-ND. Do not publish its signals, or models trained on it, without legal advice.

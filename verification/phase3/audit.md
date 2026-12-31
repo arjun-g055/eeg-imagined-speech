@@ -2,7 +2,7 @@
 
 Research prototype. Not a medical device. Not evaluated for safety on people. Date: 2026-12-31.
 
-A separate AI agent did this audit. It did not write the phase 3 code. The scripts and logs are in this directory.
+This is a separate audit with AI tools. The scripts and logs are in this directory.
 
 ## 1. Verdicts
 

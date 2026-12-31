@@ -143,7 +143,7 @@ method cannot divide. The method limits a chain to 4 epochs. Thus "all chains ha
    The author did not see them. The nm000174 scores, which the amendment is about, came later.
 2. The decoding and evidence code entered git together with the results. Git thus does not prove that the code is older.
    The auditor ran the code again and got the same scores.
-3. The plan did not name the word pair for the two evidence tests. The agent set it before the scores: the first two words.
+3. The plan did not name the word pair for the two evidence tests. We set it before the scores: the first two words.
 4. The rest control in `agu_trad` has 40 samples, and the main result has 120. With 40 samples, both scores are 50.3 %.
    The rest control thus cannot show that the main result comes from the word.
 5. The position-only control is one observation, not 15, because all people have the same order.

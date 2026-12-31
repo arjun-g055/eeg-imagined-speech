@@ -33,7 +33,7 @@ We read [1], [2] and [4] through an extraction tool, and only the abstract and p
 - The decoders have no random step (except stability selection and shuffled labels), so more seeds do not change the result.
 - p values (`neuro null`): we exchange the labels of whole cue groups inside each test fold of the saved predictions, 2000 times.
   People with the same word order get the same permutation. `p_search` compares with the best of all six-set configurations of this area
-  in each permutation, so it includes our search. It does not include the search of the other two agents.
+  in each permutation, so it includes our search. It does not include the search in the other two areas.
 - These p values are about these people. They do not show that the effect generalises to other people.
 
 ## 3. Shortcuts: decoders without EEG
@@ -53,7 +53,7 @@ Mean kappa x100. Chance is 0.
 - `coretto`, `bcic`, `araya_covert`: trial time alone is **below** 0. The split puts consecutive trials of a word in the test fold, so the training
   trials near a test trial have other words. Slow drift can thus make an EEG score too low in these sets.
 - The neighbour labels are a property of the word order. EEG can use them only if a trial contains activity of the trial before it.
-- `ds_inner`: people 5 and 9 had the same word order in all sessions (kappa +43 without EEG). The lead changed the harness.
+- `ds_inner`: people 5 and 9 had the same word order in all sessions (kappa +43 without EEG). We changed the harness.
 - The electrodes of `araya_covert` are a dense patch on the **left** side of the head. This set gives no information on the right side.
 
 ## 4. All configurations

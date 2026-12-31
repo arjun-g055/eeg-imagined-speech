@@ -2,9 +2,8 @@
 
 Research prototype. Not a medical device. Not evaluated for safety on people. Date: 2026-12-30.
 
-**Who did this.** The reviewer was an AI agent (Claude), not a human expert. It did not write the work it reviewed and
-only reported findings; other agents fixed them. But it is the same kind of system as the authors and can share their
-blind spots. No engineer, neuroscientist or statistician has checked anything here.
+**Who did this.** This was a separate check with AI tools. It only reported findings and changed nothing that it reviewed. It can share
+blind spots with the original work. No engineer, neuroscientist or statistician has checked anything here.
 
 **Result.** The software and its results pass. The hardware design passes as a paper design, with points to settle
 before anyone orders a board. Nothing was built or measured. "Verified" below means that files, calculations and

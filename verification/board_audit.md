@@ -1,7 +1,7 @@
 # Board audit: eeg_afe8, final hardware verification
 
 **Research prototype. Not a medical device. Not evaluated for safety on people.**
-Agent F. Paper check only. Written as checks finish; sections missing below were not done.
+Paper check only. Written as checks finish; sections missing below were not done.
 
 ## Checked and correct (1, 2)
 

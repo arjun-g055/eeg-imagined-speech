@@ -1,4 +1,4 @@
-"""Agent F: layout facts. KiCad's python. usage: check_layout.py board.kicad_pcb"""
+"""layout facts. KiCad's python. usage: check_layout.py board.kicad_pcb"""
 import sys, collections, pcbnew
 b = pcbnew.LoadBoard(sys.argv[1]); M = 1e6
 F = {f.GetReference(): f for f in b.GetFootprints()}

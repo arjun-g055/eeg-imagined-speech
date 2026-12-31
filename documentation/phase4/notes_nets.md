@@ -123,7 +123,7 @@ other people started after that correction, so no result of this file is leaked.
 
 ## Recommendation
 
-We do not recommend a network as a finalist on merit. If the lead wants one network from a different family, use `multiscale`, with averaged seeds:
+We do not recommend a network as a finalist on merit. For one network from a different family, use `multiscale`, with averaged seeds:
 
 `experiment("net_multiscale", "nets", fit_predict, {"kernels": [17, 33, 65, 97], "tag": "multiscale"}, seeds=(0, 1, 2))`
 

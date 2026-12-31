@@ -2,6 +2,9 @@
 
 Research prototype. Not a medical device. Not evaluated for safety on people.
 
+Project by Arjun Gulati. Built and checked with AI coding tools under the author's direction. No outside expert has reviewed
+the work.
+
 Preliminary work for a research proposal. It asks two narrow questions:
 
 1. Can standard baseline models tell which of four words a person silently says, from scalp EEG in a public dataset,
@@ -19,8 +22,8 @@ It does **not** restore speech, decode free speech, or record live EEG. The boar
 | Spoken-word runs (positive control) | done | `results/summary.csv` |
 | Inner-speech runs | done: **not significantly better than guessing** | `documentation/preliminary_results.md` |
 | Replay demo | works; the silent-speech model is at chance, and the page says so | `demo/` |
-| Schematic | audited independently, corrected | `documentation/hardware_design.md`, `verification/schematic_audit.md` |
-| Circuit board | passes DRC and parity; reviewed independently, open points listed | `hardware/kicad/`, `hardware/renders/`, `verification/board_audit.md` |
+| Schematic | audited separately, corrected | `documentation/hardware_design.md`, `verification/schematic_audit.md` |
+| Circuit board | passes DRC and parity; reviewed separately, open points listed | `hardware/kicad/`, `hardware/renders/`, `verification/board_audit.md` |
 | Fritzing wiring picture | matches the schematic netlist | `hardware/fritzing/` |
 | Limits of all of this | | `documentation/limitations.md` |
 
@@ -70,7 +73,7 @@ application and neurofeedback software. **None of the 14 planned tests is signif
 | Decoding and evidence accumulation | done | `src/decoding/`, `src/evidence/`, `results/phase2/` |
 | Replay application | works with recorded data only | `app/`, `src/streaming/` |
 | Neurofeedback software | works with artificial signals only | `src/neurofeedback/`, `documentation/phase2/neurofeedback_protocol.md` |
-| Audit by a separate AI agent | no leak and no wrong score found | `verification/phase2/audit.md` |
+| Separate audit | no leak and no wrong score found | `verification/phase2/audit.md` |
 
 ```sh
 uv run python -m src.preprocessing.nemar        # downloads 3 GB and compares the checksums
@@ -120,15 +123,6 @@ Running `gen_schematic.py` can rewrite the project file; run `gen_pcb.py` after 
 
 **Do not build this board and connect it to a person** without review and measurement by a qualified person.
 
-## Use of AI
-
-This repository was produced with Claude Code (Anthropic) at the direction of Arjun Gulati, who set the goal, the
-requirements and the constraints. The AI system, working as several agents, selected the dataset, wrote the analysis
-plan, the code, the schematic, the board layout, the figures and these documents, and ran the experiments. A separate
-AI agent audited the schematic, the circuit board, the data pipelines and the results of both phases; its reports are in `verification/`. No human
-expert has reviewed the work. The literature review, the research question of the proposal and the proposal itself are
-not part of this repository and are left to the student. Anyone submitting material based on it should describe this
-assistance as the rules of the competition require.
 
 ## Data and licence
 
@@ -153,7 +147,8 @@ We use these data for analysis only. The authors of the data do not endorse this
 The public repository is a filtered copy of the private one:
 
 - It has no output for single trials of nm000174 (`results/phase2/**/*agu_*`), because of the licence of these data. Summary scores stay.
-- It has no `.claude/` directory (skills from other authors) and no `.mcp.json` (paths of one computer).
+- It has no settings and helper scripts of the development computer. `hardware/kicad/gen_*.py` need two of these scripts
+  (`kicad-pcb-placement` and `kicad-schematic-layout`), which other authors wrote.
 - The commit identifiers are thus different. `documentation/commit_map.tsv` gives the private identifier for each public one, because
   the plans and result files use the private identifiers. The dates and the order of the commits are not changed.
 

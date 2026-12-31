@@ -1,4 +1,4 @@
-"""Agent F: every score in the tables of preliminary_results.md against my recomputation (/tmp/f/res.csv from check_results.py)."""
+"""every score in the tables of preliminary_results.md against my recomputation (/tmp/f/res.csv from check_results.py)."""
 import re, sys, pandas as pd, numpy as np
 sys.path.insert(0, 'verification'); from check_results import subj, f1, bacc
 R = pd.read_csv('/tmp/f/res.csv', index_col=0); T = open('documentation/preliminary_results.md').read(); n = bad = 0
