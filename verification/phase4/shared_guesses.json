@@ -1,0 +1,128 @@
+{
+ "emg all equal guesses above expected": {
+  "real": 3.6641523481700116,
+  "null": 2.2159996279489436,
+  "sd": 0.9480065509435869,
+  "z": 1.5275767016374167,
+  "p": 0.12195121951219512
+ },
+ "emg all EEG accuracy where control is right minus wrong": {
+  "real": 7.5455658850456295,
+  "null": 3.4111567495466013,
+  "sd": 2.1138339133950197,
+  "z": 1.9558817319089992,
+  "p": 0.024390243902439025
+ },
+ "emg ds_inner equal guesses above expected": {
+  "real": 3.40726440329218,
+  "null": 1.7008506558641976,
+  "sd": 1.806769822129827,
+  "z": 0.94445552860544,
+  "p": 0.17073170731707318
+ },
+ "emg ds_inner EEG accuracy where control is right minus wrong": {
+  "real": 8.226291710711536,
+  "null": 2.525410980008631,
+  "sd": 3.6012729612132945,
+  "z": 1.5830182249729376,
+  "p": 0.04878048780487805
+ },
+ "emg araya equal guesses above expected": {
+  "real": 3.8782256355682025,
+  "null": 2.6452904380195656,
+  "sd": 1.2972511343198252,
+  "z": 0.9504213678680571,
+  "p": 0.24390243902439024
+ },
+ "emg araya EEG accuracy where control is right minus wrong": {
+  "real": 6.978294363657376,
+  "null": 4.149278224161577,
+  "sd": 2.7086756052297045,
+  "z": 1.044427813368921,
+  "p": 0.14634146341463414
+ },
+ "eog all equal guesses above expected": {
+  "real": 4.060682632106485,
+  "null": 7.6218955427443715,
+  "sd": 1.2870147651509094,
+  "z": -2.7670334537462087,
+  "p": 1.0
+ },
+ "eog all EEG accuracy where control is right minus wrong": {
+  "real": 1.9432864896806477,
+  "null": 10.616490383137833,
+  "sd": 2.835892387057639,
+  "z": -3.0583684814838863,
+  "p": 1.0
+ },
+ "eog ds_inner equal guesses above expected": {
+  "real": 0.28657458847736683,
+  "null": 3.794628180727023,
+  "sd": 1.486837593411138,
+  "z": -2.3594060358679774,
+  "p": 1.0
+ },
+ "eog ds_inner EEG accuracy where control is right minus wrong": {
+  "real": -0.4533701703193234,
+  "null": 5.800760928688206,
+  "sd": 3.3502178576652986,
+  "z": -1.8667834047562242,
+  "p": 1.0
+ },
+ "eog araya equal guesses above expected": {
+  "real": 7.205772668464085,
+  "null": 10.811285011092162,
+  "sd": 1.810204595965557,
+  "z": -1.9917706267367579,
+  "p": 0.975609756097561
+ },
+ "eog araya EEG accuracy where control is right minus wrong": {
+  "real": 3.940500373013957,
+  "null": 14.629598261845853,
+  "sd": 4.288734383213111,
+  "z": -2.4923664964356327,
+  "p": 1.0
+ },
+ "pre all equal guesses above expected": {
+  "real": 1.789770138430498,
+  "null": 5.668828656038599,
+  "sd": 1.0859943180338973,
+  "z": -3.5718957762420107,
+  "p": 1.0
+ },
+ "pre all EEG accuracy where control is right minus wrong": {
+  "real": 2.3064760957204897,
+  "null": 11.064310819549139,
+  "sd": 2.809426684151522,
+  "z": -3.117303175495969,
+  "p": 1.0
+ },
+ "pre ds_inner equal guesses above expected": {
+  "real": -0.625566872427984,
+  "null": 2.293370233196159,
+  "sd": 1.5551848950688063,
+  "z": -1.8769068005222622,
+  "p": 0.975609756097561
+ },
+ "pre ds_inner EEG accuracy where control is right minus wrong": {
+  "real": -1.1141088875371385,
+  "null": 3.592233169861332,
+  "sd": 3.2164878150781973,
+  "z": -1.463192876197497,
+  "p": 0.9512195121951219
+ },
+ "pre araya equal guesses above expected": {
+  "real": 3.802550980812567,
+  "null": 8.481710675073966,
+  "sd": 1.7445673964060329,
+  "z": -2.6821318017870173,
+  "p": 0.975609756097561
+ },
+ "pre araya EEG accuracy where control is right minus wrong": {
+  "real": 5.1569635817685135,
+  "null": 17.291042194288977,
+  "sd": 3.8495513698329313,
+  "z": -3.1520760334851894,
+  "p": 1.0
+ }
+}

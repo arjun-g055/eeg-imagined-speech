@@ -14,8 +14,8 @@ from src.phase4.finalists import FINAL
 from src.phase4.harness import LOG, OUT, leaderboard
 
 FIG = ROOT / "figures/phase4"
-SETS = {"ds_inner": "4 Spanish words\n(arrow cue)", "bcic": "5 English phrases", "agu_trad": "4 words, repeated*", "agu_game": "4 words, game",
-        "coretto": "6 Spanish words", "araya_covert": "5 colour words", "areeg": "5 Arabic words"}  # fmt: skip
+SETS = {"ds_inner": "4 Spanish words\n(arrow cue)", "bcic": "5 English\nphrases", "agu_trad": "4 words,\nrepeated*", "agu_game": "4 words,\ngame",
+        "coretto": "6 Spanish\nwords", "araya_covert": "5 colour\nwords", "areeg": "5 Arabic\nwords"}  # fmt: skip
 
 
 def save(fig, name):

@@ -23,3 +23,6 @@ __pycache__/
 /checkpoints/phase2/
 /results/phase2/decoding/parts/
 /results/phase4/predictions/
+/results/phase4/curves/nets_*.csv
+!/results/phase4/curves/nets_multiscale.csv
+/results/phase4/embedding_ssl.csv

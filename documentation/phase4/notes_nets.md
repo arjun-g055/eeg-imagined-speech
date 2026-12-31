@@ -1,5 +1,8 @@
 # Phase 4 notes: neural networks
 
+> **Note after the audit.** These notes are from before the held-back and sealed steps. The audit found statements here that go too far. See
+> `verification/phase4/audit.md`, section 6, and use `findings.md` for conclusions.
+
 Research prototype. Not a medical device. Date: 2026-12-31. Code: `src/phase4/nets.py`. All runs used the CPU.
 
 ## Answer

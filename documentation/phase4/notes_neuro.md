@@ -1,5 +1,8 @@
 # Phase 4 notes: signal features (neuro)
 
+> **Note after the audit.** These notes are from before the held-back and sealed steps. The audit found statements here that go too far. See
+> `verification/phase4/audit.md`, section 6, and use `findings.md` for conclusions.
+
 Research prototype. Not a medical device. All scores are exploratory (development people only).
 
 ## 1. Hypotheses

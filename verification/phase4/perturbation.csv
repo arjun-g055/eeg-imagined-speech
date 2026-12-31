@@ -1,0 +1,9 @@
+method,condition,subject,parameters,noise_param,noise_kept,noise_changed,label_param,label_pred
+reference,areeg,0,905,0.0,0.0,0.9999789122302076,0.0,0.0
+reference,ds_inner,2,165124,0.0,0.0,1.0,0.0,0.0
+riemann16,areeg,0,27125,0.0,0.0,0.030246799174561217,0.0,0.0
+riemann16,ds_inner,2,12900,0.0,0.0,0.2668080647580867,0.0,0.0
+riemann16,araya_covert,4,12425,0.0,0.0,0.8060912367284936,0.0,0.0
+reference,araya_covert,4,206405,0.0,0.0,1.0,0.0,0.0
+multiscale_net,ds_inner,2,6182,0.0,0.0,0.7465162351727486,0.0,0.0
+multiscale_net,coretto,2,2344,0.0,0.0,0.6726673692464828,0.0,0.0

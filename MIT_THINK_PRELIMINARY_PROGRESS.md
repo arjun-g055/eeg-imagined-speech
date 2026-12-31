@@ -9,7 +9,7 @@ expert has examined the work. Read the competition rules about AI assistance bef
 
 | Part | Status |
 |---|---|
-| Data pipeline for five public EEG data sets, 64 people | Works. All files agree with their checksums |
+| Data pipeline for seven public EEG data sets, 85 people | Works. All files agree with their checksums |
 | Personal selection of words, frequency band and electrodes | Works. Tested on recorded data |
 | Stability score for the selection | Works. Tested on recorded data |
 | Evidence accumulation, calibration, adaptive stop, "not sure" state | Works. Tested on recorded data and in simulation |
@@ -18,12 +18,27 @@ expert has examined the work. Read the competition rules about AI assistance bef
 | Connection for live signals (Lab Streaming Layer) | Shows a test stream. Not tested with an amplifier |
 | 8-channel EEG board | Design only, from phase 1. Not built |
 
-The repository has 213 automatic tests, and all pass. A separate AI agent did an audit and found no data leak and no
+The repository has 219 automatic tests, and all pass. A separate AI agent did an audit and found no data leak and no
 wrong score.
 
 ## 2. Preliminary findings
 
-### Newest results (phase 3)
+### Newest results (phase 4): a wide search and a sealed test
+
+![Spoken, whispered and imagined words in the same people](figures/phase4/controls.png)
+
+- **No method decoded imagined words reliably.** We tried classical decoders, neural networks, self-supervised training
+  and neuroscience features. The log has 160 experiments, with controls and failed runs. We then tested one method one time on sealed data from 18 people.
+  It scored 20.4 % for five Arabic words and 22.7 % for five colour words (chance 20 %, corrected p = 0.29 for each).
+- **The same method finds spoken words.** In the same 6 people, accuracy was 62 % for spoken, 44 % for whispered and 23 % for imagined words.
+  Lip muscles can explain the first two scores.
+- **A usual decoder works where a signal is known.** Our full filter-bank CSP scored 68.1 % on imagined movement on a new day (chance 25 %), the
+  same as the published value. On imagined words it was at chance.
+- **Our new methods do not beat this usual decoder.** They scored 60.5 and 63.0 % on the same movement data.
+- **We found more traps in public data.** In one set, two people had the same word order. In another set, all people had one syllable order.
+- We also made an error with the time window of three people. We corrected it and kept the wrong runs in the log.
+
+### Phase 3 results
 
 ![The approach on two data sets](figures/phase3/approach.png)
 
@@ -72,6 +87,7 @@ We did not search the literature for earlier reports of findings 3 and 5. Do thi
 | Adaptive evidence accumulation | Not shown. 1.4 points better than a fixed count for movement, corrected p = 0.061. It helps in a simulation |
 | Personal decoder with adaptive accumulation, imagined movement | 12.6 points better than a simple decoder on a different day; 5.3 of these come from an easier pair. Not better than CSP |
 | Personal decoder with adaptive accumulation, imagined words | No. 2.9 points worse than the simple decoder on untouched data |
+| Networks, self-supervised training, neuroscience features (phase 4), imagined words | No. The best one scored +3.8 on development people, +1.8 on held-back people and +2.0 on sealed data (0 = chance, 100 = perfect). The old reference scored +2.9 and +1.7 |
 | Neurofeedback | Not tested. It needs people |
 
 The study was too small to find small effects. "Not shown" does not mean "does not work".
@@ -111,9 +127,10 @@ The study was too small to find small effects. "Not shown" does not mean "does n
 
 ## 8. Read next
 
-- Newest results: `documentation/phase3/findings.md`. Plan: `documentation/phase3/plan.md`
+- Newest results: `documentation/phase4/findings.md`. Section 8 has safe sentences for the proposal. Plan: `documentation/phase4/plan.md`
+- Phase 3 results: `documentation/phase3/findings.md`. Plan: `documentation/phase3/plan.md`
 - Phase 2 results: `documentation/phase2/findings.md`
 - Limits: `documentation/phase2/limitations.md`
 - Plan and amendments: `documentation/phase2/plan.md`
-- Audits: `verification/phase2/audit.md`, `verification/phase3/audit.md`
+- Audits: `verification/phase2/audit.md`, `verification/phase3/audit.md`, `verification/phase4/audit.md`
 - Application: `uv run python -m app`, then open <http://127.0.0.1:8765>

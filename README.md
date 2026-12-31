@@ -27,6 +27,20 @@ It does **not** restore speech, decode free speech, or record live EEG. The boar
 Start with `documentation/technical_report.md`, then `documentation/system_overview.md`. `documentation/figures/end_to_end.png` shows what runs and what is only
 proposed.
 
+## Phase 4: wide search and sealed test
+
+Phase 4 (2026-12-31) tried classical, deep, self-supervised and neuroscience-based decoders of imagined words, and logged each attempt.
+One final method had one test on sealed data. **It did not decode imagined words significantly above chance.**
+
+| Test of the final method | Accuracy | Chance |
+|---|---|---|
+| Imagined words, sealed: 12 people, 5 Arabic words | 20.4 % | 20 % |
+| Imagined words, sealed: 6 people, 5 colour words | 22.7 % | 20 % |
+| The same 6 people, whispered and spoken (muscles can help) | 44.1 and 61.7 % | 20 % |
+
+Report: `documentation/phase4/findings.md`. Plan with its amendments: `documentation/phase4/plan.md`. Log: `results/phase4/experiments.csv`.
+Code: `src/phase4/`.
+
 ## Phase 3: tests of the fixed method
 
 Phase 3 (2026-12-31) froze the method of phase 2 and tested it on data that nobody had used in this project.
