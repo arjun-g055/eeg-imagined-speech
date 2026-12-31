@@ -86,3 +86,29 @@ A good result shows that the method can find a difference between imagined words
 which activity gives the difference. It is not a test across days, and it is not a test of a real-time system.
 
 # Part 2. Amendments
+
+## Amendment 1. Control on EEG with a known signal (2026-12-31, after the test on `coretto`)
+
+The approach failed on `coretto` (H1 and H2, 48.5 % against 51.4 % for the standard decoder). That result stays. We do not
+change the method and we do not run it on `coretto` again.
+
+The failure has two possible causes: the method does not work, or the data do not have a signal that these decoders can
+use. A new test separates them. It uses EEG in which the signal is well known.
+
+- **Data**: `mi`, NEMAR nm000139 (BNCI 2014-001): 9 people, 22 electrodes, two different days, four imagined movements (left
+  hand, right hand, feet, tongue), 72 trials for each movement on each day. **These data are not speech.** We looked only at
+  the first lines of one event file before this amendment.
+- **Method**: the same frozen approach. All fitting and selection use day 1. The score comes only from day 2.
+- Window: 0.5 to 4.0 s after the cue, 128 Hz, the 22 EEG electrodes, all trials. The eye channels are not used.
+
+One-sided Wilcoxon tests on 9 people, Holm correction for the two tests, at 0.05:
+
+| Test | Claim |
+|---|---|
+| M1 | The approach is above the standard decoder (mean of all 6 movement pairs). |
+| M2 | The adaptive stop is above a fixed count at the same mean time, with the same personal decoder. |
+
+M1 includes the gain from the selection of an easy pair. That is part of the method, but it is not a better decoder. We
+thus also give the standard decoder on the same selected pair, without a claim. We also give 100 shuffled runs.
+
+A good result shows that the method can help **if the EEG has a signal**. It does not show that the method decodes speech.

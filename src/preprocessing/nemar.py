@@ -1,6 +1,6 @@
 """Download a NEMAR dataset version and verify it against the published manifest.
 
-    uv run python -m src.preprocessing.nemar            # nm000113 and nm000174 (3 GB)
+    uv run python -m src.preprocessing.nemar            # all four datasets (7 GB)
 
 Each manifest entry has a SHA-256 or a git blob hash. A file that does not match is deleted and the run fails.
 """
@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSIONS = {"nm000113": "v1.0.0", "nm000174": "v1.1.0"}
+VERSIONS = {"nm000113": "v1.0.0", "nm000174": "v1.1.0", "nm000258": "v1.0.4", "nm000139": "v1.0.3"}
 
 
 def checksum(path, algorithm):

@@ -32,7 +32,7 @@ SHUFFLES, PEOPLE = 100, range(1, 16)
 
 def load(subject, clean=True):
     """Silent word trials, 0.5 to 4.0 s at 128 Hz. Columns after the signal: 1 = imagined, word code, 1 = no artifact."""
-    M = loadmat(RAW / f"sub-{subject:02d}_eeg.mat")["EEG"]
+    M = loadmat(RAW / f"S{subject:02d}/sub-{subject:02d}_eeg.mat")["EEG"]
     kind, code, artifact = M[:, -3:].astype(int).T
     rows = np.flatnonzero((kind == 1) & np.isin(code, list(WORDS)) & ((artifact == 1) | (not clean)))
     X = resample_poly(M[rows, :-3].reshape(len(rows), 6, 4096), 1, 8, axis=-1)[..., 64:]
