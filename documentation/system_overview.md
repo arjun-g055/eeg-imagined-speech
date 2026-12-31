@@ -9,8 +9,8 @@ The project has two parts that are not connected to each other:
 2. **A paper design for an 8-channel EEG board.** It has a schematic, a circuit board layout and calculations. It has
    not been built, measured or connected to anyone.
 
-No result in this repository comes from the board. The decoding results will be in `preliminary_results.md`; none are
-given here.
+No result in this repository comes from the board. The decoding results are in `preliminary_results.md`: no model
+classified silently said words significantly better than guessing.
 
 ![End-to-end diagram](figures/end_to_end.png)
 
@@ -20,8 +20,8 @@ given here.
 |---|---|---|---|
 | Dataset checks and preprocessing | yes: 10 participants, 30 sessions | | |
 | Decoding of words said aloud (positive control) | yes: three models, two kinds of split | | |
-| Decoding of silently said words, with its controls | planned in `methodology.md`; no run in `experiments/` yet | | |
-| Replay demo | yes: words said aloud, participant 1 | | |
+| Decoding of silently said words, with its controls | yes: three models, two kinds of split, all planned controls | | |
+| Replay demo | yes: words said aloud and silently, participant 1 | | |
 | Schematic, circuit board, parts list | | yes | |
 | Electrode cable and cap | | | yes |
 | Board firmware | | register settings only | code |

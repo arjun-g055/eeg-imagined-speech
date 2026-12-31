@@ -1,9 +1,1063 @@
 {
- "primary_tests": {},
- "primary_test_note": "INCOMPLETE: Holm correction needs all six primary runs",
+ "primary_tests": {
+  "bandpower_lr__within__inner__action__eeg": {
+   "mean": 0.2665873015873016,
+   "ci_low": 0.24450396825396825,
+   "ci_high": 0.29083333333333333,
+   "n_subjects": 10,
+   "n_above_chance": 5,
+   "p": 0.1943359375,
+   "mean_without_any_one_participant": [
+    0.2587081128747795,
+    0.27120811287477953
+   ],
+   "p_holm": 0.5830078125
+  },
+  "bandpower_lr__loso__inner__action__eeg": {
+   "mean": 0.25081481481481477,
+   "ci_low": 0.23444444444444446,
+   "ci_high": 0.26852777777777775,
+   "n_subjects": 10,
+   "n_above_chance": 4,
+   "p": 0.55859375,
+   "mean_without_any_one_participant": [
+    0.24423868312757196,
+    0.2550720164609053
+   ],
+   "p_holm": 0.7578125
+  },
+  "eegnet__within__inner__action__eeg": {
+   "mean": 0.26516534391534385,
+   "ci_low": 0.249755291005291,
+   "ci_high": 0.28136904761904763,
+   "n_subjects": 10,
+   "n_above_chance": 6,
+   "p": 0.048828125,
+   "mean_without_any_one_participant": [
+    0.26036890064667834,
+    0.26934156378600815
+   ],
+   "p_holm": 0.244140625
+  },
+  "eegnet__loso__inner__action__eeg": {
+   "mean": 0.26475925925925925,
+   "ci_low": 0.25625,
+   "ci_high": 0.27357430555555556,
+   "n_subjects": 10,
+   "n_above_chance": 8,
+   "p": 0.009765625,
+   "mean_without_any_one_participant": [
+    0.26232510288065847,
+    0.2670164609053498
+   ],
+   "p_holm": 0.05859375
+  },
+  "eegtcnet__within__inner__action__eeg": {
+   "mean": 0.2517261904761905,
+   "ci_low": 0.24500000000000002,
+   "ci_high": 0.2588888888888889,
+   "n_subjects": 10,
+   "n_above_chance": 4,
+   "p": 0.37890625,
+   "mean_without_any_one_participant": [
+    0.2496031746031746,
+    0.25324074074074077
+   ],
+   "p_holm": 0.7578125
+  },
+  "eegtcnet__loso__inner__action__eeg": {
+   "mean": 0.25722839506172834,
+   "ci_low": 0.2484567901234568,
+   "ci_high": 0.26641666666666663,
+   "n_subjects": 10,
+   "n_above_chance": 7,
+   "p": 0.083984375,
+   "mean_without_any_one_participant": [
+    0.2537105624142661,
+    0.25972908093278463
+   ],
+   "p_holm": 0.3359375
+  }
+ },
+ "primary_test_note": "one-sided Wilcoxon signed-rank against 0.25 over participants, Holm over the six tests",
  "wording_limit": "Each word was always cued by the same arrow direction, so no score here can separate inner speech from remembering, imagining or attending to a direction. The strongest possible statement is that the cued word/direction was classified above chance while the participant was asked to say the word silently.",
- "controls_minus_primary": [],
+ "controls_minus_primary": [
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__precue__eeg",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.020634920634920634,
+   "ci95": [
+    -0.059446428571428574,
+    0.013611607142857132
+   ],
+   "p_two_sided_uncorrected": 0.556640625
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__cue__eeg",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.0004960317460317443,
+   "ci95": [
+    -0.029107142857142852,
+    0.025416666666666653
+   ],
+   "p_two_sided_uncorrected": 0.865234375
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__late_action__eeg",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.0036111111111110984,
+   "ci95": [
+    -0.024583333333333304,
+    0.018750000000000027
+   ],
+   "p_two_sided_uncorrected": 0.734375
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__end_action__eeg",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.009384920634920631,
+   "ci95": [
+    -0.03625595238095238,
+    0.021311011904761888
+   ],
+   "p_two_sided_uncorrected": 0.515625
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__action__eog",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.014583333333333328,
+   "ci95": [
+    -0.02958333333333333,
+    0.0012500000000000011
+   ],
+   "p_two_sided_uncorrected": 0.203125
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "signed_eog_lr__within__inner__cue__eog",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": 0.01571428571428572,
+   "ci95": [
+    -0.014702380952380908,
+    0.05404761904761903
+   ],
+   "p_two_sided_uncorrected": 0.91796875
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "signed_eog_lr__within__inner__action__eog",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.005615079365079373,
+   "ci95": [
+    -0.029583333333333316,
+    0.01869047619047616
+   ],
+   "p_two_sided_uncorrected": 0.734375
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "signed_eog_lr__within__inner__late_action__eog",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.017658730158730145,
+   "ci95": [
+    -0.043194940476190456,
+    0.009246527777777798
+   ],
+   "p_two_sided_uncorrected": 0.224609375
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__action__emg",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.017738095238095237,
+   "ci95": [
+    -0.0425,
+    0.007916666666666666
+   ],
+   "p_two_sided_uncorrected": 0.185546875
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__action__eeg__shuffled",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.015588624338624343,
+   "ci95": [
+    -0.04805638227513229,
+    0.014365906084656066
+   ],
+   "p_two_sided_uncorrected": 0.447265625
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__action__eeg-noflag",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.017207269460558935,
+   "ci95": [
+    -0.029161509360522524,
+    -0.006726901874928188
+   ],
+   "p_two_sided_uncorrected": 0.03125
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "within",
+   "run": "bandpower_lr__within__visualized__action__eeg-from-inner",
+   "minus": "bandpower_lr__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.013611111111111112,
+   "ci95": [
+    -0.03847222222222223,
+    0.010145833333333245
+   ],
+   "p_two_sided_uncorrected": 0.6015625
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__precue__eeg",
+   "minus": "bandpower_lr__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.02011111111111109,
+   "ci95": [
+    -0.0018888888888889178,
+    0.03874999999999997
+   ],
+   "p_two_sided_uncorrected": 0.0625
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__cue__eeg",
+   "minus": "bandpower_lr__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.00150925925925926,
+   "ci95": [
+    -0.027889351851851835,
+    0.03266666666666666
+   ],
+   "p_two_sided_uncorrected": 1.0
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__late_action__eeg",
+   "minus": "bandpower_lr__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.006712962962962957,
+   "ci95": [
+    -0.00943541666666667,
+    0.02418611111111109
+   ],
+   "p_two_sided_uncorrected": 0.5703125
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__end_action__eeg",
+   "minus": "bandpower_lr__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.004296296296296293,
+   "ci95": [
+    -0.014547222222222218,
+    0.023046296296296297
+   ],
+   "p_two_sided_uncorrected": 0.625
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__action__eog",
+   "minus": "bandpower_lr__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.002342592592592599,
+   "ci95": [
+    -0.032186805555555566,
+    0.022574074074074076
+   ],
+   "p_two_sided_uncorrected": 0.75390625
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "loso",
+   "run": "signed_eog_lr__loso__inner__cue__eog",
+   "minus": "bandpower_lr__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.02609259259259259,
+   "ci95": [
+    0.0007500000000000061,
+    0.05236296296296294
+   ],
+   "p_two_sided_uncorrected": 0.10546875
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "loso",
+   "run": "signed_eog_lr__loso__inner__action__eog",
+   "minus": "bandpower_lr__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.011314814814814809,
+   "ci95": [
+    -0.008287037037037046,
+    0.03431481481481481
+   ],
+   "p_two_sided_uncorrected": 0.5703125
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "loso",
+   "run": "signed_eog_lr__loso__inner__late_action__eog",
+   "minus": "bandpower_lr__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.007499999999999993,
+   "ci95": [
+    -0.011694444444444452,
+    0.02727986111111108
+   ],
+   "p_two_sided_uncorrected": 0.59765625
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__action__emg",
+   "minus": "bandpower_lr__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.01150000000000001,
+   "ci95": [
+    -0.038528472222222235,
+    0.009305555555555543
+   ],
+   "p_two_sided_uncorrected": 0.640625
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__action__eeg__shuffled",
+   "minus": "bandpower_lr__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.0034166666666666816,
+   "ci95": [
+    -0.022166666666666675,
+    0.014362499999999985
+   ],
+   "p_two_sided_uncorrected": 0.845703125
+  },
+  {
+   "model": "bandpower_lr",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__action__eeg-noflag",
+   "minus": "bandpower_lr__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.002818454256131675,
+   "ci95": [
+    -0.012158983093376874,
+    0.007241570217262556
+   ],
+   "p_two_sided_uncorrected": 0.84375
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__precue__eeg",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.019212962962962956,
+   "ci95": [
+    -0.04583333333333332,
+    0.006899305555555535
+   ],
+   "p_two_sided_uncorrected": 0.275390625
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__cue__eeg",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": 0.0009259259259259328,
+   "ci95": [
+    -0.014861111111111113,
+    0.017315972222222226
+   ],
+   "p_two_sided_uncorrected": 0.9453125
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "eegnet__within__inner__late_action__eeg",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.01175925925925925,
+   "ci95": [
+    -0.02888888888888888,
+    0.004351851851851862
+   ],
+   "p_two_sided_uncorrected": 0.287109375
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "eegnet__within__inner__end_action__eeg",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.018287037037037025,
+   "ci95": [
+    -0.032592592592592576,
+    -0.0030555555555555475
+   ],
+   "p_two_sided_uncorrected": 0.064453125
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__action__eog",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.013161375661375652,
+   "ci95": [
+    -0.03107919973544973,
+    0.0040286044973544995
+   ],
+   "p_two_sided_uncorrected": 0.193359375
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "signed_eog_lr__within__inner__cue__eog",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": 0.0171362433862434,
+   "ci95": [
+    -0.01134358465608465,
+    0.05371164021164019
+   ],
+   "p_two_sided_uncorrected": 0.865234375
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "signed_eog_lr__within__inner__action__eog",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.004193121693121696,
+   "ci95": [
+    -0.027131944444444462,
+    0.017976190476190472
+   ],
+   "p_two_sided_uncorrected": 1.0
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "signed_eog_lr__within__inner__late_action__eog",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.01623677248677247,
+   "ci95": [
+    -0.040278273809523805,
+    0.007328373015873036
+   ],
+   "p_two_sided_uncorrected": 0.275390625
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__action__emg",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.01631613756613756,
+   "ci95": [
+    -0.040694444444444436,
+    0.006739417989418009
+   ],
+   "p_two_sided_uncorrected": 0.275390625
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "eegnet__within__inner__action__eeg__shuffled",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.01710978835978836,
+   "ci95": [
+    -0.036137566137566135,
+    0.00048346560846560633
+   ],
+   "p_two_sided_uncorrected": 0.275390625
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__action__eeg-noflag",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.015785311788601257,
+   "ci95": [
+    -0.029004247093062867,
+    0.0002982478048267391
+   ],
+   "p_two_sided_uncorrected": 0.064453125
+  },
+  {
+   "model": "eegnet",
+   "split": "within",
+   "run": "eegnet__within__visualized__action__eeg-from-inner",
+   "minus": "eegnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.00807539682539683,
+   "ci95": [
+    -0.026706349206349213,
+    0.007619047619047606
+   ],
+   "p_two_sided_uncorrected": 0.58984375
+  },
+  {
+   "model": "eegnet",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__precue__eeg",
+   "minus": "eegnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.006166666666666656,
+   "ci95": [
+    -0.006028472222222223,
+    0.018315046296296295
+   ],
+   "p_two_sided_uncorrected": 0.375
+  },
+  {
+   "model": "eegnet",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__cue__eeg",
+   "minus": "eegnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.012435185185185174,
+   "ci95": [
+    -0.03737083333333332,
+    0.014268518518518524
+   ],
+   "p_two_sided_uncorrected": 0.375
+  },
+  {
+   "model": "eegnet",
+   "split": "loso",
+   "run": "eegnet__loso__inner__late_action__eeg",
+   "minus": "eegnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.02417283950617284,
+   "ci95": [
+    -0.03799097222222223,
+    -0.011332793209876542
+   ],
+   "p_two_sided_uncorrected": 0.009765625
+  },
+  {
+   "model": "eegnet",
+   "split": "loso",
+   "run": "eegnet__loso__inner__end_action__eeg",
+   "minus": "eegnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.015570987654320984,
+   "ci95": [
+    -0.03178402777777777,
+    -0.000709876543209867
+   ],
+   "p_two_sided_uncorrected": 0.111328125
+  },
+  {
+   "model": "eegnet",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__action__eog",
+   "minus": "eegnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.016287037037037034,
+   "ci95": [
+    -0.03825092592592592,
+    0.005074537037037037
+   ],
+   "p_two_sided_uncorrected": 0.2890625
+  },
+  {
+   "model": "eegnet",
+   "split": "loso",
+   "run": "signed_eog_lr__loso__inner__cue__eog",
+   "minus": "eegnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.012148148148148154,
+   "ci95": [
+    -0.014592592592592588,
+    0.03803009259259256
+   ],
+   "p_two_sided_uncorrected": 0.419921875
+  },
+  {
+   "model": "eegnet",
+   "split": "loso",
+   "run": "signed_eog_lr__loso__inner__action__eog",
+   "minus": "eegnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.0026296296296296263,
+   "ci95": [
+    -0.025500000000000012,
+    0.020666666666666673
+   ],
+   "p_two_sided_uncorrected": 0.845703125
+  },
+  {
+   "model": "eegnet",
+   "split": "loso",
+   "run": "signed_eog_lr__loso__inner__late_action__eog",
+   "minus": "eegnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.006444444444444442,
+   "ci95": [
+    -0.025361805555555565,
+    0.013454398148148142
+   ],
+   "p_two_sided_uncorrected": 0.4921875
+  },
+  {
+   "model": "eegnet",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__action__emg",
+   "minus": "eegnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.025444444444444447,
+   "ci95": [
+    -0.04586180555555556,
+    -0.005693518518518532
+   ],
+   "p_two_sided_uncorrected": 0.048828125
+  },
+  {
+   "model": "eegnet",
+   "split": "loso",
+   "run": "eegnet__loso__inner__action__eeg__shuffled",
+   "minus": "eegnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.010953703703703715,
+   "ci95": [
+    -0.02105555555555555,
+    -0.0008333333333333469
+   ],
+   "p_two_sided_uncorrected": 0.080078125
+  },
+  {
+   "model": "eegnet",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__action__eeg-noflag",
+   "minus": "eegnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.01676289870057611,
+   "ci95": [
+    -0.028774895512816118,
+    -0.004390299211104177
+   ],
+   "p_two_sided_uncorrected": 0.048828125
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__precue__eeg",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.005773809523809528,
+   "ci95": [
+    -0.02138888888888889,
+    0.010259424603174578
+   ],
+   "p_two_sided_uncorrected": 0.515625
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__cue__eeg",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": 0.014365079365079362,
+   "ci95": [
+    0.004702380952380949,
+    0.024861111111111108
+   ],
+   "p_two_sided_uncorrected": 0.02734375
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "eegtcnet__within__inner__late_action__eeg",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": 0.0007539682539682401,
+   "ci95": [
+    -0.008611111111111108,
+    0.009206349206349187
+   ],
+   "p_two_sided_uncorrected": 0.4765625
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "eegtcnet__within__inner__end_action__eeg",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.0002314814814814936,
+   "ci95": [
+    -0.007083333333333333,
+    0.007916666666666641
+   ],
+   "p_two_sided_uncorrected": 0.75
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__action__eog",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": 0.0002777777777777768,
+   "ci95": [
+    -0.022361111111111106,
+    0.02305902777777772
+   ],
+   "p_two_sided_uncorrected": 1.0
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "signed_eog_lr__within__inner__cue__eog",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": 0.03057539682539683,
+   "ci95": [
+    0.004463789682539684,
+    0.060972222222222205
+   ],
+   "p_two_sided_uncorrected": 0.111328125
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "signed_eog_lr__within__inner__action__eog",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": 0.009246031746031733,
+   "ci95": [
+    -0.007341269841269854,
+    0.02674603174603173
+   ],
+   "p_two_sided_uncorrected": 0.490234375
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "signed_eog_lr__within__inner__late_action__eog",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.0027976190476190405,
+   "ci95": [
+    -0.024722718253968254,
+    0.01875000000000001
+   ],
+   "p_two_sided_uncorrected": 0.900390625
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__action__emg",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.0028769841269841306,
+   "ci95": [
+    -0.024166666666666663,
+    0.015636408730158702
+   ],
+   "p_two_sided_uncorrected": 0.8671875
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "eegtcnet__within__inner__action__eeg__shuffled",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.00012566137566138725,
+   "ci95": [
+    -0.00865740740740743,
+    0.008929067460317446
+   ],
+   "p_two_sided_uncorrected": 0.94921875
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "bandpower_lr__within__inner__action__eeg-noflag",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": -0.00234615834944783,
+   "ci95": [
+    -0.020170575769259985,
+    0.018126685692475143
+   ],
+   "p_two_sided_uncorrected": 0.625
+  },
+  {
+   "model": "eegtcnet",
+   "split": "within",
+   "run": "eegtcnet__within__visualized__action__eeg-from-inner",
+   "minus": "eegtcnet__within__inner__action__eeg",
+   "n": 10,
+   "difference": 0.0045634920634920525,
+   "ci95": [
+    -0.003750496031746062,
+    0.014226686507936483
+   ],
+   "p_two_sided_uncorrected": 0.33203125
+  },
+  {
+   "model": "eegtcnet",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__precue__eeg",
+   "minus": "eegtcnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.01369753086419751,
+   "ci95": [
+    -0.0017500000000000239,
+    0.029120370370370352
+   ],
+   "p_two_sided_uncorrected": 0.193359375
+  },
+  {
+   "model": "eegtcnet",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__cue__eeg",
+   "minus": "eegtcnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.0049043209876543205,
+   "ci95": [
+    -0.024043518518518523,
+    0.016416975308641973
+   ],
+   "p_two_sided_uncorrected": 0.4921875
+  },
+  {
+   "model": "eegtcnet",
+   "split": "loso",
+   "run": "eegtcnet__loso__inner__late_action__eeg",
+   "minus": "eegtcnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.005336419753086419,
+   "ci95": [
+    -0.015333410493827174,
+    0.004243827160493841
+   ],
+   "p_two_sided_uncorrected": 0.6328125
+  },
+  {
+   "model": "eegtcnet",
+   "split": "loso",
+   "run": "eegtcnet__loso__inner__end_action__eeg",
+   "minus": "eegtcnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.007783950617283958,
+   "ci95": [
+    -0.018509259259259288,
+    0.0032685185185185343
+   ],
+   "p_two_sided_uncorrected": 0.287109375
+  },
+  {
+   "model": "eegtcnet",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__action__eog",
+   "minus": "eegtcnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.00875617283950618,
+   "ci95": [
+    -0.02904050925925926,
+    0.011771759259259251
+   ],
+   "p_two_sided_uncorrected": 0.4921875
+  },
+  {
+   "model": "eegtcnet",
+   "split": "loso",
+   "run": "signed_eog_lr__loso__inner__cue__eog",
+   "minus": "eegtcnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.01967901234567901,
+   "ci95": [
+    -0.005682407407407407,
+    0.045998688271604915
+   ],
+   "p_two_sided_uncorrected": 0.322265625
+  },
+  {
+   "model": "eegtcnet",
+   "split": "loso",
+   "run": "signed_eog_lr__loso__inner__action__eog",
+   "minus": "eegtcnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.004901234567901228,
+   "ci95": [
+    -0.02176543209876544,
+    0.030133101851851845
+   ],
+   "p_two_sided_uncorrected": 0.755859375
+  },
+  {
+   "model": "eegtcnet",
+   "split": "loso",
+   "run": "signed_eog_lr__loso__inner__late_action__eog",
+   "minus": "eegtcnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": 0.0010864197530864122,
+   "ci95": [
+    -0.02383101851851853,
+    0.025416975308641964
+   ],
+   "p_two_sided_uncorrected": 0.845703125
+  },
+  {
+   "model": "eegtcnet",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__action__emg",
+   "minus": "eegtcnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.017913580246913592,
+   "ci95": [
+    -0.03633464506172842,
+    0.0013919753086419741
+   ],
+   "p_two_sided_uncorrected": 0.05078125
+  },
+  {
+   "model": "eegtcnet",
+   "split": "loso",
+   "run": "eegtcnet__loso__inner__action__eeg__shuffled",
+   "minus": "eegtcnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.0038209876543209924,
+   "ci95": [
+    -0.0186948302469136,
+    0.010441358024691368
+   ],
+   "p_two_sided_uncorrected": 0.78515625
+  },
+  {
+   "model": "eegtcnet",
+   "split": "loso",
+   "run": "bandpower_lr__loso__inner__action__eeg-noflag",
+   "minus": "eegtcnet__loso__inner__action__eeg",
+   "n": 10,
+   "difference": -0.009232034503045255,
+   "ci95": [
+    -0.026936184613269194,
+    0.009006833285696863
+   ],
+   "p_two_sided_uncorrected": 0.375
+  }
+ ],
  "training": {
+  "eegnet__loso__inner__action__eeg-noother": {
+   "fits": 12,
+   "best_epoch_median": 2.0,
+   "last_epoch_median": 12.0,
+   "train_loss_at_best": 1.3655003790147138,
+   "val_loss_at_best": 1.3850214382012684,
+   "val_bacc_at_best": 0.2577950558213716,
+   "train_loss_at_last": 1.1824316237375045,
+   "val_loss_at_last": 1.4694253305594127,
+   "val_bacc_at_last": 0.25936337054758113
+  },
+  "eegnet__loso__inner__action__eeg-notwin": {
+   "fits": 12,
+   "best_epoch_median": 2.0,
+   "last_epoch_median": 12.0,
+   "train_loss_at_best": 1.3723054699852864,
+   "val_loss_at_best": 1.3856150607268016,
+   "val_bacc_at_best": 0.2633157230196704,
+   "train_loss_at_last": 1.1881563045655095,
+   "val_loss_at_last": 1.4678462545077007,
+   "val_bacc_at_last": 0.2572468102073365
+  },
+  "eegnet__loso__inner__action__eeg": {
+   "fits": 30,
+   "best_epoch_median": 5.0,
+   "last_epoch_median": 15.0,
+   "train_loss_at_best": 1.356689102422943,
+   "val_loss_at_best": 1.3845110456148784,
+   "val_bacc_at_best": 0.2690211323763956,
+   "train_loss_at_last": 1.204721080834193,
+   "val_loss_at_last": 1.4837781310081481,
+   "val_bacc_at_last": 0.2642337852206274
+  },
+  "eegnet__loso__inner__action__eeg__shuffled": {
+   "fits": 30,
+   "best_epoch_median": 2.5,
+   "last_epoch_median": 12.5,
+   "train_loss_at_best": 1.3828792560053933,
+   "val_loss_at_best": 1.3857956210772195,
+   "val_bacc_at_best": 0.25518977367661577,
+   "train_loss_at_last": 1.2501059550267424,
+   "val_loss_at_last": 1.4665432175000508,
+   "val_bacc_at_last": 0.25237141148325365
+  },
+  "eegnet__loso__inner__end_action__eeg": {
+   "fits": 30,
+   "best_epoch_median": 3.0,
+   "last_epoch_median": 13.0,
+   "train_loss_at_best": 1.3820658040252989,
+   "val_loss_at_best": 1.3861072659492493,
+   "val_bacc_at_best": 0.253413647755753,
+   "train_loss_at_last": 1.2850757653125,
+   "val_loss_at_last": 1.4418594638506572,
+   "val_bacc_at_last": 0.24937462026277815
+  },
+  "eegnet__loso__inner__late_action__eeg": {
+   "fits": 30,
+   "best_epoch_median": 3.5,
+   "last_epoch_median": 13.5,
+   "train_loss_at_best": 1.3789347850165217,
+   "val_loss_at_best": 1.385646108786265,
+   "val_bacc_at_best": 0.2558054701146807,
+   "train_loss_at_last": 1.2539128580678587,
+   "val_loss_at_last": 1.4600603342056275,
+   "val_bacc_at_last": 0.25042881825776564
+  },
+  "eegnet__loso__inner__precue__eeg": {
+   "fits": 30,
+   "best_epoch_median": 4.5,
+   "last_epoch_median": 14.5,
+   "train_loss_at_best": 1.3754996306833582,
+   "val_loss_at_best": 1.3846683224042258,
+   "val_bacc_at_best": 0.26340633781423256,
+   "train_loss_at_last": 1.305721018772151,
+   "val_loss_at_last": 1.4235768914222717,
+   "val_bacc_at_last": 0.26115962254120145
+  },
   "eegnet__loso__pronounced__action__eeg": {
    "fits": 30,
    "best_epoch_median": 9.0,
@@ -14,6 +1068,50 @@
    "train_loss_at_last": 0.8812264470302776,
    "val_loss_at_last": 1.5373961408933003,
    "val_bacc_at_last": 0.2949129452418926
+  },
+  "eegnet__within__inner__action__eeg": {
+   "fits": 90,
+   "best_epoch_median": 4.0,
+   "last_epoch_median": 34.0,
+   "train_loss_at_best": 1.0811748635680587,
+   "val_loss_at_best": 1.3753141350216336,
+   "val_bacc_at_best": 0.2678968253968254,
+   "train_loss_at_last": 0.14517384371136932,
+   "val_loss_at_last": 1.9855527785089282,
+   "val_bacc_at_last": 0.2567063492063492
+  },
+  "eegnet__within__inner__action__eeg__shuffled": {
+   "fits": 90,
+   "best_epoch_median": 3.0,
+   "last_epoch_median": 33.0,
+   "train_loss_at_best": 1.1750477758964883,
+   "val_loss_at_best": 1.3766884048779806,
+   "val_bacc_at_best": 0.26685339352006016,
+   "train_loss_at_last": 0.16962923080342296,
+   "val_loss_at_last": 1.9536244498358832,
+   "val_bacc_at_last": 0.250107276982277
+  },
+  "eegnet__within__inner__end_action__eeg": {
+   "fits": 90,
+   "best_epoch_median": 8.5,
+   "last_epoch_median": 38.5,
+   "train_loss_at_best": 1.0991904438277822,
+   "val_loss_at_best": 1.3731415761841668,
+   "val_bacc_at_best": 0.26515873015873015,
+   "train_loss_at_last": 0.2695627796426722,
+   "val_loss_at_last": 1.986910883585612,
+   "val_bacc_at_last": 0.24845238095238092
+  },
+  "eegnet__within__inner__late_action__eeg": {
+   "fits": 90,
+   "best_epoch_median": 6.0,
+   "last_epoch_median": 36.0,
+   "train_loss_at_best": 1.0695033602606612,
+   "val_loss_at_best": 1.3756921198632983,
+   "val_bacc_at_best": 0.26936507936507936,
+   "train_loss_at_last": 0.17627527706797227,
+   "val_loss_at_last": 1.9920473615328471,
+   "val_bacc_at_last": 0.250515873015873
   },
   "eegnet__within__pronounced__action__eeg": {
    "fits": 90,
@@ -26,6 +1124,72 @@
    "val_loss_at_last": 1.2667744259039562,
    "val_bacc_at_last": 0.43837301587301597
   },
+  "eegtcnet__loso__inner__action__eeg-noother": {
+   "fits": 12,
+   "best_epoch_median": 20.0,
+   "last_epoch_median": 30.0,
+   "train_loss_at_best": 1.4051871355509207,
+   "val_loss_at_best": 1.3882881303628285,
+   "val_bacc_at_best": 0.25688463583200427,
+   "train_loss_at_last": 1.3838256731872507,
+   "val_loss_at_last": 1.3918416102727253,
+   "val_bacc_at_last": 0.2597787081339713
+  },
+  "eegtcnet__loso__inner__action__eeg-notwin": {
+   "fits": 12,
+   "best_epoch_median": 12.5,
+   "last_epoch_median": 22.5,
+   "train_loss_at_best": 1.4181007118957865,
+   "val_loss_at_best": 1.3892809450626373,
+   "val_bacc_at_best": 0.2558197102604997,
+   "train_loss_at_last": 1.38709247250625,
+   "val_loss_at_last": 1.3934201995531719,
+   "val_bacc_at_last": 0.25662712652844233
+  },
+  "eegtcnet__loso__inner__action__eeg": {
+   "fits": 30,
+   "best_epoch_median": 17.0,
+   "last_epoch_median": 27.0,
+   "train_loss_at_best": 1.409880892382463,
+   "val_loss_at_best": 1.387952999273936,
+   "val_bacc_at_best": 0.2621525879091669,
+   "train_loss_at_last": 1.3860214034763687,
+   "val_loss_at_last": 1.3922202150026957,
+   "val_bacc_at_last": 0.255008449153186
+  },
+  "eegtcnet__loso__inner__action__eeg__shuffled": {
+   "fits": 30,
+   "best_epoch_median": 17.5,
+   "last_epoch_median": 27.5,
+   "train_loss_at_best": 1.4107610577091103,
+   "val_loss_at_best": 1.3892506996790568,
+   "val_bacc_at_best": 0.2559113218652692,
+   "train_loss_at_last": 1.390619574383267,
+   "val_loss_at_last": 1.3919574936230978,
+   "val_bacc_at_last": 0.2501954697349434
+  },
+  "eegtcnet__loso__inner__end_action__eeg": {
+   "fits": 30,
+   "best_epoch_median": 22.0,
+   "last_epoch_median": 32.0,
+   "train_loss_at_best": 1.3957591372320146,
+   "val_loss_at_best": 1.386602814992269,
+   "val_bacc_at_best": 0.25599296536796534,
+   "train_loss_at_last": 1.3853708509666443,
+   "val_loss_at_last": 1.3917504787445067,
+   "val_bacc_at_last": 0.2525053163211058
+  },
+  "eegtcnet__loso__inner__late_action__eeg": {
+   "fits": 30,
+   "best_epoch_median": 16.5,
+   "last_epoch_median": 26.5,
+   "train_loss_at_best": 1.4079524366616876,
+   "val_loss_at_best": 1.388283097743988,
+   "val_bacc_at_best": 0.26176606288448395,
+   "train_loss_at_last": 1.3877499955590527,
+   "val_loss_at_last": 1.3920109589894614,
+   "val_bacc_at_last": 0.24882632718159037
+  },
   "eegtcnet__loso__pronounced__action__eeg": {
    "fits": 30,
    "best_epoch_median": 22.0,
@@ -36,6 +1200,50 @@
    "train_loss_at_last": 1.2828453716323467,
    "val_loss_at_last": 1.3908093889554343,
    "val_bacc_at_last": 0.3072095959595959
+  },
+  "eegtcnet__within__inner__action__eeg": {
+   "fits": 90,
+   "best_epoch_median": 20.5,
+   "last_epoch_median": 50.5,
+   "train_loss_at_best": 1.3668958017718151,
+   "val_loss_at_best": 1.376466577582889,
+   "val_bacc_at_best": 0.28349206349206346,
+   "train_loss_at_last": 1.205837741231722,
+   "val_loss_at_last": 1.4571180250909594,
+   "val_bacc_at_last": 0.24253968253968256
+  },
+  "eegtcnet__within__inner__action__eeg__shuffled": {
+   "fits": 90,
+   "best_epoch_median": 5.5,
+   "last_epoch_median": 35.5,
+   "train_loss_at_best": 1.4031802225780095,
+   "val_loss_at_best": 1.3818835616111755,
+   "val_bacc_at_best": 0.2793342845426179,
+   "train_loss_at_last": 1.2560208716451386,
+   "val_loss_at_last": 1.4448473771413168,
+   "val_bacc_at_last": 0.23521585667419
+  },
+  "eegtcnet__within__inner__end_action__eeg": {
+   "fits": 90,
+   "best_epoch_median": 29.5,
+   "last_epoch_median": 59.5,
+   "train_loss_at_best": 1.3357182680530313,
+   "val_loss_at_best": 1.3651572386423747,
+   "val_bacc_at_best": 0.2976190476190476,
+   "train_loss_at_last": 1.1762633736457353,
+   "val_loss_at_last": 1.4722427500618829,
+   "val_bacc_at_last": 0.25003968253968256
+  },
+  "eegtcnet__within__inner__late_action__eeg": {
+   "fits": 90,
+   "best_epoch_median": 28.5,
+   "last_epoch_median": 58.5,
+   "train_loss_at_best": 1.3508738443272594,
+   "val_loss_at_best": 1.370810866355896,
+   "val_bacc_at_best": 0.28928571428571426,
+   "train_loss_at_last": 1.1712661830015143,
+   "val_loss_at_last": 1.4655390527513292,
+   "val_bacc_at_last": 0.2643253968253968
   },
   "eegtcnet__within__pronounced__action__eeg": {
    "fits": 90,

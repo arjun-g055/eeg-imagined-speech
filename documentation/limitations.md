@@ -30,7 +30,7 @@ Research prototype. Not a medical device. Not evaluated for safety on people.
   not show an effect in these data, not that inner speech cannot be decoded.
 - **Few training trials** within one person, and validation sets as small as 20 trials.
 - **Electrode positions** are a template, not measured on each head.
-- **The plan was amended** twelve times before the inner-speech runs. All changes are dated in `methodology.md`.
+- **The plan was amended** twelve times before the inner-speech runs and once after (exploratory checks). All changes are dated in `methodology.md`.
 - **The replay demo is not a live system.** It plays a recording, knows when each trial starts, and its causal filter
   delays slow components by up to about 0.15 s. No claim about live use follows from it.
 

@@ -39,7 +39,7 @@ def parse(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", choices=MODELS, required=True)
     p.add_argument("--split", choices=("within", "loso"), required=True)
-    p.add_argument("--condition", choices=("inner", "pronounced"), required=True)
+    p.add_argument("--condition", choices=("inner", "pronounced", "visualized"), required=True)
     p.add_argument("--window", choices=("precue", "cue", "action", "late_action", "end_action"), default="action")
     p.add_argument("--picks", choices=("eeg", "eog", "emg"), default="eeg")
     p.add_argument("--montage", type=int, choices=(128, 64, 32, 16, 8), default=128)

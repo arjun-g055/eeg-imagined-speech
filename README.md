@@ -17,8 +17,8 @@ It does **not** restore speech, decode free speech, or record live EEG. The boar
 | Dataset (OpenNeuro ds003626, 10 people, 5,640 trials) | downloaded, checked, audited | `documentation/dataset.md` |
 | Analysis plan and its dated amendments | fixed before the inner-speech runs | `documentation/methodology.md` |
 | Spoken-word runs (positive control) | done | `results/summary.csv` |
-| Inner-speech runs | running; no result is reported here yet | `documentation/preliminary_results.md` (to be written) |
-| Replay demo | works with spoken words | `demo/` |
+| Inner-speech runs | done: **not significantly better than guessing** | `documentation/preliminary_results.md` |
+| Replay demo | works; the silent-speech model is at chance, and the page says so | `demo/` |
 | Schematic | audited independently, corrected | `documentation/hardware_design.md`, `verification/schematic_audit.md` |
 | Circuit board | passes DRC and parity; reviewed independently, open points listed | `hardware/kicad/`, `hardware/renders/`, `verification/board_audit.md` |
 | Fritzing wiring picture | matches the schematic netlist | `hardware/fritzing/` |

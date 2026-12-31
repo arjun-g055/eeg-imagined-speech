@@ -1,0 +1,26 @@
+{
+ "model": "eegtcnet",
+ "condition": "inner",
+ "subject": 1,
+ "held_out_session": 1,
+ "seed": 0,
+ "n_channels": 128,
+ "n_times": 320,
+ "epochs": 31,
+ "n_train": 100,
+ "n_val": 20,
+ "temperature": 19.99999517064413,
+ "log_loss_val": [
+  1.3967441320419312,
+  1.3863592147827148
+ ],
+ "log_loss_held_out": [
+  1.3968604803085327,
+  1.3863677978515625
+ ],
+ "log_loss_note": "[before, after] temperature scaling; guessing gives 1.386",
+ "held_out_correct": 20,
+ "held_out_trials": 80,
+ "p_above_chance": 0.5428362539407245,
+ "date": "2026-12-30"
+}

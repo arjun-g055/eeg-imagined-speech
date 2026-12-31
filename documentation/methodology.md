@@ -168,3 +168,8 @@ Each entry says when it was made and whether inner-speech decoding results exist
     `within` and 200 (the planned minimum) for `loso`. In the size-matched comparison of amendment 11, participant 04's
     twin is a validation participant while the comparison removes a training participant, so for the networks that fold
     is matched in number of participants but not in role.
+13. **2026-12-30, AFTER the inner-speech results were seen. Exploratory.** The `precue` control for `loso` was above
+    chance (27.1 %, uncorrected p = 0.01), which Part 1 defines as a problem. Checks added because of it: the same
+    window without the twin participant and without another one, on `visualized` and `pronounced` trials, and with
+    EEGNet; and prediction of the word from word order alone, without EEG. `visualized` was allowed as a condition in
+    `src/training/run.py` for this. None of these runs was planned, and they are labelled so in the results.

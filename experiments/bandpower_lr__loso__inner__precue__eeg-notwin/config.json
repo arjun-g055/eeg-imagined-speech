@@ -1,0 +1,80 @@
+{
+ "run_id": "bandpower_lr__loso__inner__precue__eeg-notwin",
+ "model": "bandpower_lr",
+ "split": "loso",
+ "condition": "inner",
+ "window": "precue",
+ "picks": "eeg",
+ "montage": 128,
+ "exclude_flagged": false,
+ "without": "twin",
+ "transfer_run_id": null,
+ "shuffled": false,
+ "filter_config": "causal",
+ "seeds": [
+  0
+ ],
+ "n_trials": 2236,
+ "n_channels": 128,
+ "n_times": 192,
+ "sfreq": 128.0,
+ "settings": {
+  "C_grid": [
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ]
+ },
+ "device": "cpu",
+ "threads_per_fit": 1,
+ "packages": {
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "torch": "2.16.0",
+  "braindecode": "2.1.0",
+  "pandas": "3.1.2",
+  "mne": "1.13.2",
+  "python": "3.13.18"
+ },
+ "dataset_checksum_file_sha256": "cede987b3adaf6a53298473c89263f6020ac81a102bfc39928b4ec8be47d95e2",
+ "data_sha256": "55ebb5c443afad896c7283e5578dde229d42e022f0503b088340c4be7d1312b5",
+ "sessions": [
+  {
+   "started": "2026-12-30T23:31:02",
+   "git_commit": "79d8f28d401321e2dbf72d3dc4936443c99f9e04",
+   "src_uncommitted_changes": false,
+   "training_code_sha256": "86e0b820942e63ce926a3bac0d74c282612f19b8d9bbadd70f8a06e29ef29244",
+   "jobs": 4,
+   "wall_seconds": 12.8
+  }
+ ],
+ "fits": [
+  {
+   "fold": "sub-06",
+   "seed": 0,
+   "C": 0.001,
+   "seconds": 9.737
+  },
+  {
+   "fold": "sub-09",
+   "seed": 0,
+   "C": 0.001,
+   "seconds": 10.584
+  },
+  {
+   "fold": "sub-04",
+   "seed": 0,
+   "C": 0.001,
+   "seconds": 11.026
+  },
+  {
+   "fold": "sub-05",
+   "seed": 0,
+   "C": 0.001,
+   "seconds": 11.119
+  }
+ ]
+}

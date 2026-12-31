@@ -1,1 +1,76 @@
-
+model,split,control,run_id,mean,ci_low,ci_high,n_above_chance,p_uncorrected
+bandpower_lr,within,primary,bandpower_lr__within__inner__action__eeg,0.266587,0.244504,0.290833,5,0.194336
+bandpower_lr,within,before cue,bandpower_lr__within__inner__precue__eeg,0.245952,0.228452,0.2625,5,0.71875
+bandpower_lr,within,cue on screen,bandpower_lr__within__inner__cue__eeg,0.266091,0.25482,0.277778,7,0.015625
+bandpower_lr,within,late_action 1.5-3.5 s,bandpower_lr__within__inner__late_action__eeg,0.262976,0.241369,0.283333,6,0.125
+bandpower_lr,within,end_action 2.5-3.5 s,bandpower_lr__within__inner__end_action__eeg,0.257202,0.235952,0.28,5,0.374023
+bandpower_lr,within,EOG band power,bandpower_lr__within__inner__action__eog,0.252004,0.2275,0.27631,5,0.459961
+bandpower_lr,within,"signed EOG, cue",signed_eog_lr__within__inner__cue__eog,0.282302,0.255972,0.314802,8,0.0244141
+bandpower_lr,within,"signed EOG, action",signed_eog_lr__within__inner__action__eog,0.260972,0.242917,0.279167,6,0.155273
+bandpower_lr,within,"signed EOG, late_action",signed_eog_lr__within__inner__late_action__eog,0.248929,0.227024,0.269583,5,0.470703
+bandpower_lr,within,mouth EMG,bandpower_lr__within__inner__action__emg,0.248849,0.231587,0.264306,5,0.5
+bandpower_lr,within,shuffled labels,bandpower_lr__within__inner__action__eeg__shuffled,0.250999,0.240694,0.261601,5,0.511719
+bandpower_lr,within,without EMG-flagged trials,bandpower_lr__within__inner__action__eeg-noflag,0.24938,0.230811,0.269255,4,0.586914
+bandpower_lr,within,applied to visualized trials,bandpower_lr__within__visualized__action__eeg-from-inner,0.252976,0.228393,0.269702,7,0.0869141
+bandpower_lr,loso,primary,bandpower_lr__loso__inner__action__eeg,0.250815,0.234444,0.268528,4,0.558594
+bandpower_lr,loso,before cue,bandpower_lr__loso__inner__precue__eeg,0.270926,0.258287,0.284398,7,0.0078125
+bandpower_lr,loso,cue on screen,bandpower_lr__loso__inner__cue__eeg,0.252324,0.23,0.275565,4,0.466797
+bandpower_lr,loso,late_action 1.5-3.5 s,bandpower_lr__loso__inner__late_action__eeg,0.257528,0.24786,0.267528,6,0.130859
+bandpower_lr,loso,end_action 2.5-3.5 s,bandpower_lr__loso__inner__end_action__eeg,0.255111,0.24725,0.263194,6,0.168945
+bandpower_lr,loso,EOG band power,bandpower_lr__loso__inner__action__eog,0.248472,0.231722,0.264667,4,0.554688
+bandpower_lr,loso,"signed EOG, cue",signed_eog_lr__loso__inner__cue__eog,0.276907,0.254055,0.301519,5,0.0507812
+bandpower_lr,loso,"signed EOG, action",signed_eog_lr__loso__inner__action__eog,0.26213,0.240934,0.284241,6,0.238281
+bandpower_lr,loso,"signed EOG, late_action",signed_eog_lr__loso__inner__late_action__eog,0.258315,0.238981,0.277148,6,0.195312
+bandpower_lr,loso,mouth EMG,bandpower_lr__loso__inner__action__emg,0.239315,0.223907,0.253333,2,0.929688
+bandpower_lr,loso,shuffled labels,bandpower_lr__loso__inner__action__eeg__shuffled,0.247398,0.24,0.254121,5,0.6875
+bandpower_lr,loso,without EMG-flagged trials,bandpower_lr__loso__inner__action__eeg-noflag,0.247996,0.236095,0.261465,4,0.652344
+eegnet,within,primary,eegnet__within__inner__action__eeg,0.265165,0.249755,0.281369,6,0.0488281
+eegnet,within,before cue,bandpower_lr__within__inner__precue__eeg,0.245952,0.228452,0.2625,5,0.71875
+eegnet,within,cue on screen,bandpower_lr__within__inner__cue__eeg,0.266091,0.25482,0.277778,7,0.015625
+eegnet,within,late_action 1.5-3.5 s,eegnet__within__inner__late_action__eeg,0.253406,0.24125,0.265212,6,0.246094
+eegnet,within,end_action 2.5-3.5 s,eegnet__within__inner__end_action__eeg,0.246878,0.233274,0.260629,4,0.72168
+eegnet,within,EOG band power,bandpower_lr__within__inner__action__eog,0.252004,0.2275,0.27631,5,0.459961
+eegnet,within,"signed EOG, cue",signed_eog_lr__within__inner__cue__eog,0.282302,0.255972,0.314802,8,0.0244141
+eegnet,within,"signed EOG, action",signed_eog_lr__within__inner__action__eog,0.260972,0.242917,0.279167,6,0.155273
+eegnet,within,"signed EOG, late_action",signed_eog_lr__within__inner__late_action__eog,0.248929,0.227024,0.269583,5,0.470703
+eegnet,within,mouth EMG,bandpower_lr__within__inner__action__emg,0.248849,0.231587,0.264306,5,0.5
+eegnet,within,shuffled labels,eegnet__within__inner__action__eeg__shuffled,0.248056,0.237222,0.258333,5,0.607422
+eegnet,within,without EMG-flagged trials,bandpower_lr__within__inner__action__eeg-noflag,0.24938,0.230811,0.269255,4,0.586914
+eegnet,within,applied to visualized trials,eegnet__within__visualized__action__eeg-from-inner,0.25709,0.247705,0.267368,7,0.0820312
+eegnet,loso,primary,eegnet__loso__inner__action__eeg,0.264759,0.25625,0.273574,8,0.00976562
+eegnet,loso,before cue,bandpower_lr__loso__inner__precue__eeg,0.270926,0.258287,0.284398,7,0.0078125
+eegnet,loso,cue on screen,bandpower_lr__loso__inner__cue__eeg,0.252324,0.23,0.275565,4,0.466797
+eegnet,loso,late_action 1.5-3.5 s,eegnet__loso__inner__late_action__eeg,0.240586,0.232201,0.249444,2,0.949219
+eegnet,loso,end_action 2.5-3.5 s,eegnet__loso__inner__end_action__eeg,0.249188,0.23516,0.265,5,0.643555
+eegnet,loso,EOG band power,bandpower_lr__loso__inner__action__eog,0.248472,0.231722,0.264667,4,0.554688
+eegnet,loso,"signed EOG, cue",signed_eog_lr__loso__inner__cue__eog,0.276907,0.254055,0.301519,5,0.0507812
+eegnet,loso,"signed EOG, action",signed_eog_lr__loso__inner__action__eog,0.26213,0.240934,0.284241,6,0.238281
+eegnet,loso,"signed EOG, late_action",signed_eog_lr__loso__inner__late_action__eog,0.258315,0.238981,0.277148,6,0.195312
+eegnet,loso,mouth EMG,bandpower_lr__loso__inner__action__emg,0.239315,0.223907,0.253333,2,0.929688
+eegnet,loso,shuffled labels,eegnet__loso__inner__action__eeg__shuffled,0.253806,0.242278,0.264889,5,0.254883
+eegnet,loso,without EMG-flagged trials,bandpower_lr__loso__inner__action__eeg-noflag,0.247996,0.236095,0.261465,4,0.652344
+eegtcnet,within,primary,eegtcnet__within__inner__action__eeg,0.251726,0.245,0.258889,4,0.378906
+eegtcnet,within,before cue,bandpower_lr__within__inner__precue__eeg,0.245952,0.228452,0.2625,5,0.71875
+eegtcnet,within,cue on screen,bandpower_lr__within__inner__cue__eeg,0.266091,0.25482,0.277778,7,0.015625
+eegtcnet,within,late_action 1.5-3.5 s,eegtcnet__within__inner__late_action__eeg,0.25248,0.244425,0.260694,6,0.338867
+eegtcnet,within,end_action 2.5-3.5 s,eegtcnet__within__inner__end_action__eeg,0.251495,0.244213,0.258486,6,0.338867
+eegtcnet,within,EOG band power,bandpower_lr__within__inner__action__eog,0.252004,0.2275,0.27631,5,0.459961
+eegtcnet,within,"signed EOG, cue",signed_eog_lr__within__inner__cue__eog,0.282302,0.255972,0.314802,8,0.0244141
+eegtcnet,within,"signed EOG, action",signed_eog_lr__within__inner__action__eog,0.260972,0.242917,0.279167,6,0.155273
+eegtcnet,within,"signed EOG, late_action",signed_eog_lr__within__inner__late_action__eog,0.248929,0.227024,0.269583,5,0.470703
+eegtcnet,within,mouth EMG,bandpower_lr__within__inner__action__emg,0.248849,0.231587,0.264306,5,0.5
+eegtcnet,within,shuffled labels,eegtcnet__within__inner__action__eeg__shuffled,0.251601,0.242824,0.260258,6,0.375
+eegtcnet,within,without EMG-flagged trials,bandpower_lr__within__inner__action__eeg-noflag,0.24938,0.230811,0.269255,4,0.586914
+eegtcnet,within,applied to visualized trials,eegtcnet__within__visualized__action__eeg-from-inner,0.25629,0.249306,0.263869,7,0.0976562
+eegtcnet,loso,primary,eegtcnet__loso__inner__action__eeg,0.257228,0.248457,0.266417,7,0.0839844
+eegtcnet,loso,before cue,bandpower_lr__loso__inner__precue__eeg,0.270926,0.258287,0.284398,7,0.0078125
+eegtcnet,loso,cue on screen,bandpower_lr__loso__inner__cue__eeg,0.252324,0.23,0.275565,4,0.466797
+eegtcnet,loso,late_action 1.5-3.5 s,eegtcnet__loso__inner__late_action__eeg,0.251892,0.247416,0.255725,6,0.148438
+eegtcnet,loso,end_action 2.5-3.5 s,eegtcnet__loso__inner__end_action__eeg,0.249444,0.243889,0.254926,4,0.507812
+eegtcnet,loso,EOG band power,bandpower_lr__loso__inner__action__eog,0.248472,0.231722,0.264667,4,0.554688
+eegtcnet,loso,"signed EOG, cue",signed_eog_lr__loso__inner__cue__eog,0.276907,0.254055,0.301519,5,0.0507812
+eegtcnet,loso,"signed EOG, action",signed_eog_lr__loso__inner__action__eog,0.26213,0.240934,0.284241,6,0.238281
+eegtcnet,loso,"signed EOG, late_action",signed_eog_lr__loso__inner__late_action__eog,0.258315,0.238981,0.277148,6,0.195312
+eegtcnet,loso,mouth EMG,bandpower_lr__loso__inner__action__emg,0.239315,0.223907,0.253333,2,0.929688
+eegtcnet,loso,shuffled labels,eegtcnet__loso__inner__action__eeg__shuffled,0.253407,0.244694,0.261574,6,0.27832
+eegtcnet,loso,without EMG-flagged trials,bandpower_lr__loso__inner__action__eeg-noflag,0.247996,0.236095,0.261465,4,0.652344
