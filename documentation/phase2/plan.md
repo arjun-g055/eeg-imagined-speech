@@ -136,3 +136,14 @@ person 1 existed, from a split that did not keep the cues whole. It is not valid
 The value "99.6 % or more" for hidden links was wrong. The DC method found 3,077 of 3,087 hidden links (99.7 %) in total.
 For person 4 it found 96 %. All 3,026 high-confidence links were correct. Person 11 has one group of 8 epochs that the
 method cannot divide. The method limits a chain to 4 epochs. Thus "all chains have 4 epochs" is not independent proof.
+
+## Correction to Amendment 1 and notes from the audit (2026-12-31)
+
+1. The title of Amendment 1 says "before any phase 2 score". The first `ds_inner` scores were 13 s older than its commit.
+   The author did not see them. The nm000174 scores, which the amendment is about, came later.
+2. The decoding and evidence code entered git together with the results. Git thus does not prove that the code is older.
+   The auditor ran the code again and got the same scores.
+3. The plan did not name the word pair for the two evidence tests. The agent set it before the scores: the first two words.
+4. The rest control in `agu_trad` has 40 samples, and the main result has 120. With 40 samples, both scores are 50.3 %.
+   The rest control thus cannot show that the main result comes from the word.
+5. The position-only control is one observation, not 15, because all people have the same order.
