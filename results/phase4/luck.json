@@ -8,9 +8,9 @@
     "ds_inner"
   ],
   "sd_of_one": 0.7298230499813491,
-  "configurations": 98,
+  "configurations": 102,
   "best_seen": 3.85,
-  "best_by_luck_median": 1.8269345238095227,
+  "best_by_luck_median": 1.8298790233686055,
   "best_by_luck_95": 2.3579668209876536,
   "p_best_by_luck": 0.0001999600079984003,
   "note": "independent random configurations; real configurations are correlated, so luck is a little smaller"

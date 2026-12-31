@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from src.phase4 import baselines, neuro
+from src.phase4 import baselines, nets, neuro
 
 RIEMANN16 = {"features": [["riemann", {"k": 16}]], "live": True}
 
@@ -13,7 +13,16 @@ def clipped(task):
     """Limit each electrode to 5 robust standard deviations of its training samples (no labels), then decode."""
     limit = 5 * 1.4826 * np.median(np.abs(task.X), axis=(0, 2), keepdims=True)
     task = replace(task, X=task.X.clip(-limit, limit), X_test=task.X_test.clip(-limit, limit))
-    return neuro.decode(task) if "features" in task.params else baselines.decoder(task)
+    fit = neuro.decode if "features" in task.params else nets.fit_predict if "kernels" in task.params else baselines.decoder
+    return fit(task)
+
+
+FINALISTS = {
+    "riemann16": dict(fit_predict=clipped, params=RIEMANN16, workers=4),
+    "multiscale_net": dict(fit_predict=clipped, params={"kernels": [17, 33, 65, 97], "tag": "final"}, seeds=(0, 1, 2), workers=4),
+    "reference": dict(fit_predict=clipped, params={"decoder": "riemann"}, workers=4),
+}
+FINAL = None  # set after the held-back step, by the rule in the plan
 
 
 def early(task):

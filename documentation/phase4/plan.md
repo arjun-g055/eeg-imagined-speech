@@ -121,3 +121,21 @@ other. For the best methods we report the difference from these controls.
 People 8 and 9 of `araya` have the same correct timing. The imagined-speech data of people 4 to 9 have no missing values and no flat channels.
 No two people share a word order there (at most 28 % equal words). All 80 runs of `ds006465` have one syllable order, so the decision not to
 decode that set is confirmed.
+
+## Amendment 3 (2026-12-31): finalists, frozen before the held-back step
+
+| Name | Parameters | Development kappa | Why |
+|---|---|---|---|
+| `riemann16` | Tangent space of 16 spatial components in six bands, logistic regression, penalty from inner folds | +3.8 | Best of all configurations |
+| `multiscale_net` | Network with four kernel lengths, mean of seeds 0 to 2 | +1.8 | Best network with three seeds. It is not better than the reference |
+| `reference` | Riemann of phase 2 | +2.0 | Reference |
+
+- No self-supervised method is a finalist, because pretrained weights were not better than random weights.
+- All three limit each electrode to 5 robust standard deviations of its training samples. The reason is the large artifacts in `areeg` (note 1). On development
+  people this step changed `riemann16` from +3.85 to +3.80.
+- **Rule for the final method:** the finalist, not the reference, with the highest mean kappa on the held-back people. We leave out `agu_trad`, because
+  the time of a trial alone gives +10 to +13 there. We report `agu_trad`, but it is not evidence.
+- Controls after the final test (`controls()` in `finalists.py`): 20 runs with shuffled training labels, the time before the speech, eyes only, lip muscles only, the
+  first 1, 2, 3 and 4 s of each trial, and spoken and whispered words of the same people.
+- We found on development people that the mean over the repetitions of one cue does not improve `riemann16` (`bcic` 21.3 % for one repetition, 20.4 % for four,
+  chance 20 %). A true weak word signal must improve with more repetitions. This is a warning before the final test.
