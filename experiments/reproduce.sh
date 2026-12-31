@@ -24,7 +24,8 @@ primary)  # run once
 controls)
   each_split --model bandpower_lr --condition inner --shuffled
   for model in eegnet eegtcnet; do each_split --model $model --condition inner --shuffled; done
-  for split in within loso; do $polite -m src.training.permute --split $split --condition inner; done
+  $polite -m src.training.permute --split within --condition inner --n 1000
+  $polite -m src.training.permute --split loso --condition inner --n 200  # refits 10 large folds each time
   # Methodology Part 2, amendment 9: windows after the cue, for every model.
   for window in late_action end_action; do
     for model in bandpower_lr eegnet eegtcnet; do each_split --model $model --condition inner --window $window; done

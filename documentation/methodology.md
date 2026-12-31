@@ -164,3 +164,7 @@ Each entry says when it was made and whether inner-speech decoding results exist
 11. **2026-12-30, before any inner-speech decoding result. Completes amendment 5.** Removing the twin also removes
     training data. For comparison, the same four folds are repeated with one non-twin training participant removed
     instead (the first training participant, in numerical order, who is not the twin).
+12. **2026-12-30, before any inner-speech decoding result.** The label-permutation test uses 1000 permutations for
+    `within` and 200 (the planned minimum) for `loso`. In the size-matched comparison of amendment 11, participant 04's
+    twin is a validation participant while the comparison removes a training participant, so for the networks that fold
+    is matched in number of participants but not in role.

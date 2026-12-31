@@ -1,0 +1,52 @@
+{
+ "primary_tests": {},
+ "primary_test_note": "INCOMPLETE: Holm correction needs all six primary runs",
+ "wording_limit": "Each word was always cued by the same arrow direction, so no score here can separate inner speech from remembering, imagining or attending to a direction. The strongest possible statement is that the cued word/direction was classified above chance while the participant was asked to say the word silently.",
+ "controls_minus_primary": [],
+ "training": {
+  "eegnet__loso__pronounced__action__eeg": {
+   "fits": 30,
+   "best_epoch_median": 9.0,
+   "last_epoch_median": 19.0,
+   "train_loss_at_best": 1.1284911074995834,
+   "val_loss_at_best": 1.3616018136342367,
+   "val_bacc_at_best": 0.31764819245082404,
+   "train_loss_at_last": 0.8812264470302776,
+   "val_loss_at_last": 1.5373961408933003,
+   "val_bacc_at_last": 0.2949129452418926
+  },
+  "eegnet__within__pronounced__action__eeg": {
+   "fits": 90,
+   "best_epoch_median": 48.0,
+   "last_epoch_median": 78.0,
+   "train_loss_at_best": 0.1688723372005754,
+   "val_loss_at_best": 1.172894894414478,
+   "val_bacc_at_best": 0.4686904761904762,
+   "train_loss_at_last": 0.0311881534403397,
+   "val_loss_at_last": 1.2667744259039562,
+   "val_bacc_at_last": 0.43837301587301597
+  },
+  "eegtcnet__loso__pronounced__action__eeg": {
+   "fits": 30,
+   "best_epoch_median": 22.0,
+   "last_epoch_median": 32.0,
+   "train_loss_at_best": 1.3473053000634077,
+   "val_loss_at_best": 1.3460856517155966,
+   "val_bacc_at_best": 0.3189227804359384,
+   "train_loss_at_last": 1.2828453716323467,
+   "val_loss_at_last": 1.3908093889554343,
+   "val_bacc_at_last": 0.3072095959595959
+  },
+  "eegtcnet__within__pronounced__action__eeg": {
+   "fits": 90,
+   "best_epoch_median": 103.5,
+   "last_epoch_median": 133.5,
+   "train_loss_at_best": 0.9179171625773112,
+   "val_loss_at_best": 1.1491159677505494,
+   "val_bacc_at_best": 0.475595238095238,
+   "train_loss_at_last": 0.7669401809904312,
+   "val_loss_at_last": 1.2331382383902867,
+   "val_bacc_at_last": 0.4318650793650794
+  }
+ }
+}
