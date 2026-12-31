@@ -1,0 +1,36 @@
+                                                     0                    1                        2                      3                      4                      5                       6                       7                       8
+subject                                              1                    2                        3                      4                      5                      6                       7                       8                       9
+words                                right_hand|tongue          feet|tongue        right_hand|tongue        right_hand|feet        right_hand|feet        right_hand|feet         right_hand|feet        left_hand|tongue        left_hand|tongue
+m2                                           -0.006944             0.034722                  0.02826               0.000048               0.021701               0.041667                0.020737               -0.010127               -0.006944
+approach                                      0.965278             0.694444                 0.979167               0.763889               0.666667               0.645833                0.930556                0.798611                0.972222
+standard_full                                 0.820602             0.561343                 0.809028               0.659722               0.530093               0.637731                 0.71412                0.729167                0.822917
+same_pair_full                                  0.9375             0.618056                 0.895833               0.715278               0.513889               0.645833                0.777778                0.715278                0.944444
+standard_eog_removed                          0.840278             0.594907                 0.804398               0.670139               0.521991               0.633102                0.737269                0.766204                0.825231
+same_pair_eog_removed                           0.9375             0.597222                 0.909722               0.722222               0.527778               0.618056                0.784722                0.770833                0.930556
+approach_eog_removed                          0.972222             0.708333                 0.944444               0.784722               0.513889               0.701389                  0.9375                0.826389                0.972222
+own_pair_standard_eog_removed                   0.9375             0.604167                 0.909722               0.722222               0.534722               0.618056                0.784722                0.770833                0.930556
+pair_eog_removed               right_hand|tongue broad  left_hand|feet beta  right_hand|tongue broad  right_hand|feet alpha   left_hand|feet gamma   right_hand|feet beta    right_hand|feet beta  left_hand|tongue broad  left_hand|tongue broad
+standard_late                                 0.752315             0.545139                 0.747685                0.62037               0.505787               0.594907                 0.69213                0.703704                0.747685
+same_pair_late                                0.840278             0.583333                 0.763889               0.638889                    0.5                  0.625                0.763889                0.722222                0.923611
+approach_late                                 0.958333             0.694444                 0.881944               0.520833                  0.625               0.645833                0.701389                0.736111                0.951389
+own_pair_standard_late                        0.840278             0.583333                 0.763889               0.548611                    0.5                  0.625                0.722222                0.722222                0.923611
+pair_late                      right_hand|tongue alpha     feet|tongue beta  right_hand|tongue alpha      feet|tongue broad  right_hand|feet gamma  right_hand|feet alpha  left_hand|tongue alpha  left_hand|tongue broad  left_hand|tongue broad
+m2                                1.37
+approach                         82.41
+standard_full                    69.83
+same_pair_full                   75.15
+standard_eog_removed             71.04
+same_pair_eog_removed            75.54
+approach_eog_removed             81.79
+own_pair_standard_eog_removed    75.69
+standard_late                    65.66
+same_pair_late                   70.68
+approach_late                    74.61
+own_pair_standard_late           69.21
+M2 p, full precision: 0.060546875 [-0.006944444444444531, 0.03472222222222221, 0.028260030864197705, 4.822530864201369e-05, 0.02170138888888884, 0.04166666666666663, 0.020736882716049454, -0.01012731481481477, -0.006944444444444531]
+approach > standard_full: +12.58, p 0.0020, better 9/9
+approach > same_pair_full: +7.25, p 0.0039, better 8/9
+approach_eog_removed > standard_eog_removed: +10.75, p 0.0039, better 8/9
+approach_eog_removed > own_pair_standard_eog_removed: +6.10, p 0.0039, better 8/9
+approach_late > standard_late: +8.95, p 0.0137, better 8/9
+approach_late > own_pair_standard_late: +5.40, p 0.0352, better 7/9

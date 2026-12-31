@@ -27,6 +27,21 @@ It does **not** restore speech, decode free speech, or record live EEG. The boar
 Start with `documentation/technical_report.md`, then `documentation/system_overview.md`. `documentation/figures/end_to_end.png` shows what runs and what is only
 proposed.
 
+## Phase 3: tests of the fixed method
+
+Phase 3 (2026-12-31) froze the method of phase 2 and tested it on data that nobody had used in this project.
+
+| Test | Approach | Simple band power decoder | Chance |
+|---|---|---|---|
+| Imagined movement, new day, 9 people (**not speech**) | **82.4 %** | 69.8 % | 50 % |
+| Imagined words, 15 people, untouched data | 48.5 % | 51.4 % | 50 % |
+
+The method is better than a simple decoder when the EEG has a known signal, but not better than a CSP decoder (80.3 %). It does not
+decode words from the public data. Report:
+`documentation/phase3/findings.md`. Plan with one correction: `documentation/phase3/plan.md`. Repeat the tests with
+`uv run python -m src.preprocessing.nemar nm000258 nm000139`, then `src.evaluation.phase3_test run` and
+`src.evaluation.phase3_control`. These two stop if a result file exists.
+
 ## Phase 2: personal decoding and evidence accumulation
 
 Phase 2 (2026-12-31) adds two public data sets, personal selection of words and electrodes, evidence accumulation, a replay

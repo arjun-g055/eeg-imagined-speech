@@ -144,10 +144,10 @@ all words (chance 25 %, but 20 % in `bcic`). All decoders use all electrodes.
 | Band power, LDA | 50.9 / 27.0 | 52.5 / 22.1 | 52.0 / 27.8 | 47.7 / 23.1 |
 | Filter-bank CSP | 53.6 / 27.0 | 50.7 / 21.8 | 51.6 / 26.6 | 49.3 / 26.4 |
 | Riemann | 51.7 / 28.9 | 51.4 / 21.6 | 51.6 / 27.5 | 52.1 / 25.7 |
-| EEGNet, 3 seeds | still running | still running | 51.4 / 26.3 | still running |
-| EEG-TCNet, 3 seeds | still running | still running | 51.1 / 24.8 | still running |
+| EEGNet, 3 seeds | 51.3 / 26.0 | 51.4 / 22.3 | 51.4 / 26.3 | 51.1 / 26.9 |
+| EEG-TCNet, 3 seeds | 50.3 / 25.4 | 50.4 / 21.0 | 51.1 / 24.8 | 49.5 / 25.5 |
 
-No decoder is clearly better than the others in all sets. More complex decoders did not help so far.
+No decoder is clearly better than the others in all sets. The two networks were not better than the simple decoders.
 
 ## 7. Controls
 
@@ -175,4 +175,7 @@ there: their chance levels are different. Relative to chance, the two phases agr
 ## 9. What was checked
 
 A separate AI agent did an audit with its own code. It found no leak and no wrong score. Its report is
-`verification/phase2/audit.md`. No human expert has examined this work.
+`verification/phase2/audit.md`. The audit came before the tables of the six decoders and the controls of the combined method,
+so those have no independent check. No human expert has examined this work.
+
+Phase 3 tested the combined method of section 5 on untouched data from 15 other people. It did not work there. See `documentation/phase3/findings.md`.

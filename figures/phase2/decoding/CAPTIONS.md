@@ -18,6 +18,8 @@ Limits for all figures: each data set has a cue that carries the word, so no sco
 
 **confusion.png** All words, band-power LDA (five bands, all electrodes), held-out trials of all participants. Each row adds to 100 %.
 
+**decoders.png** Six decoders on the same folds. Grey: participants. Blue: mean with 95 % bootstrap interval over participants. Dashed line: chance. Networks: mean of three seeds. Chance is 50 % in the top row; it is 25 % or 20 % in the bottom row.
+
 **ablation.png** Ablation of the stability score: one term (SD, calibration cost, electrode count) removed at a time; `mean only` is arm `peak`. Held-out data. Grey: participants. Blue: mean with 95 % bootstrap interval over participants. Dashed line: chance.
 
 **controls.png** Controls, arm `stability`; the full selection is repeated for each. Top: Grey: participants. Blue: mean with 95 % bootstrap interval over participants. Dashed line: chance. Bottom: paired difference for each person, mean with 95 % bootstrap interval; the line is no difference. nm000113 has no signal before the speech. The trial-position control has one word order for all people of nm000174, so all points are equal.

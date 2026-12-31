@@ -1,0 +1,69 @@
+                                           0          1          2         3         4          5         6          7         8
+subject                                    1          2          3         4         5          6         7          8         9
+trials_day1                              288        288        288       288       288        288       288        288       288
+trials_day2                              288        288        288       288       288        288       288        288       288
+labels_equal                            True       True       True      True      True       True      True       True      True
+max_signal_difference_uV            0.000008   0.000008   0.000008  0.000008  0.000008   0.000008  0.000008   0.000009  0.000008
+signal_sd_uV                        9.677362  10.199963  10.282003  8.234216  9.020963  12.061739  8.278567  11.919341  13.74086
+standard                            0.820602   0.547454   0.802083  0.666667  0.528935   0.622685  0.702546   0.709491  0.820602
+standard_same_pair                  0.916667   0.576389   0.881944  0.708333  0.513889      0.625  0.763889   0.694444  0.944444
+selected_band_electrodes_same_pair  0.965278   0.715278   0.930556  0.743056  0.604167   0.645833  0.833333   0.756944  0.944444
+csp_all_pairs                         0.9375   0.774306   0.908565   0.78588  0.575231   0.655093  0.844907   0.862269  0.886574
+csp_same_pair                       0.986111   0.854167   0.986111  0.916667  0.569444   0.638889  0.958333   0.895833  0.972222
+eog_broad                           0.597222   0.486111     0.5625  0.534722  0.576389   0.472222  0.493056   0.590278  0.701389
+eog_all_bands                       0.743056   0.534722   0.631944  0.541667  0.680556   0.520833       0.5   0.638889  0.743056
+eog_slow_course                     0.590278   0.597222   0.618056  0.569444  0.881944   0.736111  0.895833     0.8125  0.694444
+eog_slow_course_all_pairs           0.637731   0.574074   0.549769  0.603009  0.863426   0.693287  0.891204   0.810185  0.746528
+pre_arrow_same_pair                 0.465278   0.486111   0.506944  0.486111  0.506944   0.493056  0.409722   0.506944  0.430556
+approach                            0.965278   0.694444   0.979167  0.763889  0.666667   0.645833  0.930556   0.798611  0.972222
+fixed_matched                       0.972222   0.659722   0.950907  0.763841  0.644965   0.604167  0.909819   0.808738  0.979167
+same_choices_as_repo                    True       True       True      True      True       True      True       True      True
+approach_late                       0.958333   0.694444   0.881944  0.520833     0.625   0.645833  0.701389   0.736111  0.951389
+approach_eog_removed                0.972222   0.708333   0.944444  0.784722  0.513889   0.701389    0.9375   0.826389  0.972222
+approach_pre_arrow                  0.430556   0.472222   0.548611  0.513889  0.486111   0.444444  0.472222   0.506944  0.472222
+day2_destroyed_all_identical            True       True       True      True      True       True      True       True      True
+day2_destroyed_score                     0.5        0.5        0.5       0.5  0.493056        0.5  0.534722        0.5       0.5
+day1_changed_identical                 False      False      False     False     False      False     False      False     False
+arrays_compared                           15         15         15        15        15         15        15         15        15
+
+means
+ trials_day1                           28800.00
+trials_day2                           28800.00
+max_signal_difference_uV                  0.00
+signal_sd_uV                           1037.94
+standard                                 69.12
+standard_same_pair                       73.61
+selected_band_electrodes_same_pair       79.32
+csp_all_pairs                            80.34
+csp_same_pair                            86.42
+eog_broad                                55.71
+eog_all_bands                            61.50
+eog_slow_course                          71.06
+eog_slow_course_all_pairs                70.77
+pre_arrow_same_pair                      47.69
+approach                                 82.41
+fixed_matched                            81.04
+approach_late                            74.61
+approach_eog_removed                     81.79
+approach_pre_arrow                       48.30
+day2_destroyed_score                     50.31
+arrays_compared                        1500.00
+max |approach - repo|, |standard - repo|, |same pair - repo|: 0.0 0.01968 0.04861
+approach > standard: +13.28 points, one-sided p 0.0020, better 9/9
+approach > standard_same_pair: +8.80 points, one-sided p 0.0020, better 9/9
+approach > selected_band_electrodes_same_pair: +3.09 points, one-sided p 0.0234, better 6/9
+selected_band_electrodes_same_pair > standard_same_pair: +5.71 points, one-sided p 0.0039, better 8/9
+approach > csp_same_pair: -4.01 points, one-sided p 0.9492, better 2/9
+csp_same_pair > approach: +4.01 points, one-sided p 0.0781, better 7/9
+approach > eog_slow_course: +11.34 points, one-sided p 0.0820, better 6/9
+approach > eog_all_bands: +20.91 points, one-sided p 0.0039, better 8/9
+standard_same_pair > standard: +4.49 points, one-sided p 0.0195, better 7/9
+eog_broad > 0.5: p 0.0273
+eog_all_bands > 0.5: p 0.0039
+eog_slow_course > 0.5: p 0.0020
+pre_arrow_same_pair > 0.5: p 0.9727
+approach_pre_arrow > 0.5: p 0.9219
+mean response at POz: largest |uV| in 1.5-2.0 s: 0.49 | 2.0-3.0 s: 11.22 | first sample > 2 x noise after 2 s: 2.172 s
+mean response at POz by 0.25 s, mean |uV|: [2.63, 2.97, 2.97, 1.68, 0.6, 0.14, 0.11, 0.13, 0.72, 6.76, 4.97, 4.57, 1.64, 0.4, 1.38, 0.26, 0.25, 0.21, 0.35, 0.37, 0.4, 0.36, 0.51, 0.55]
+8-13 Hz C3-C4, left minus right hand, by start second: {'0.0': 0.029, '0.5': 0.051, '1.0': 0.065, '1.5': 0.034, '2.0': 0.059, '2.5': 0.305, '3.0': 0.115, '3.5': 0.113, '4.0': 0.084, '4.5': 0.103, '5.0': 0.039, '5.5': 0.13}
+uv run python -m verification.phase3.movement  101.55s user 48.24s system 349% cpu 42.814 total

@@ -126,3 +126,6 @@ all arrows starts at 2.0 s.
 
 The only change is the window. The invalid result stays in `results/phase3/movement_test_invalid_window.json`. Because we saw
 a score before the correction, a reader must know about this repeat.
+
+Note after the audit (2026-12-31): the mean response at POz is flat until 2.0 s and the first response comes at approximately 2.2 s.
+The arrow comes at 2.0 s. The window does not change.

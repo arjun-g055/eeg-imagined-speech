@@ -1,0 +1,18 @@
+bcic: channels 64 samples 398 sd 12.09
+
+cbramod: file 211 tensors, model 211; equal 211; different []; only in file []; only in model []
+  largest difference / largest value: alone-batch 0.0e+00, other trials replaced 0.0e+00, saved file 3.5e-06; training mode False
+
+labram: file 221 tensors, model 221; equal 219; different []; only in file ['norm.bias', 'norm.weight']; only in model ['fc_norm.weight', 'fc_norm.bias']
+  model fc_norm: weight all 1: True bias all 0: True
+  largest difference / largest value: alone-batch 0.0e+00, other trials replaced 0.0e+00, saved file 7.2e-06; training mode False
+
+reve: file 140 tensors, model 143; equal 139; different []; only in file ['cls_query_token']; only in model ['final_layer.1.weight', 'final_layer.1.bias', 'final_layer.2.weight', 'final_layer.2.bias']
+  largest difference / largest value: alone-batch 0.0e+00, other trials replaced 0.0e+00, saved file 6.4e-07; training mode False
+
+           test_with_cue_mate_in_training  test  cbramod  labram    reve
+split                                                                  
+clean                             0.0000  80.0   0.2176  0.2221  0.2241
+official                          1.0000  50.0   0.2467  0.2427  0.3280
+random                            0.9953  80.0   0.2422  0.2592  0.3252
+LaBraM with the pretraining norm: 0 of 2000 predictions change (5 people)

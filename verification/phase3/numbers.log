@@ -1,0 +1,61 @@
+speech own p [0.951202392578125, 0.987213134765625] own Holm [1, 1] | file [{'p': 0.9502642798250469, 'p_holm': 1.0}, {'p': 0.987213134765625, 'p_holm': 1.0}]
+movement own p [0.001953125, 0.064453125] own Holm [0.00390625, 0.064453125] | file [{'p': 0.001953125, 'p_holm': 0.00390625}, {'p': 0.060546875, 'p_holm': 0.060546875}]
+speech approach: mean 48.49, 95 % interval 46.6 to 50.6, above zero/chance reference: 15/15
+speech standard: mean 51.37, 95 % interval 50.0 to 52.7, above zero/chance reference: 15/15
+speech first_second: mean 47.78, 95 % interval 45.5 to 49.8, above zero/chance reference: 15/15
+speech fixed_same_time: mean 49.52, 95 % interval 47.4 to 51.5, above zero/chance reference: 15/15
+speech approach - standard: mean -2.88, 95 % interval -5.0 to -0.6, above zero/chance reference: 4/15
+speech standard - 50: mean 1.37, 95 % interval -0.0 to 2.7, above zero/chance reference: 11/15
+speech standard > 50: two-sided-free exact p 0.060272216796875 (not planned)
+movement approach: mean 82.41, 95 % interval 73.8 to 91.0, above zero/chance reference: 9/9
+movement standard: mean 69.82, 95 % interval 62.9 to 76.4, above zero/chance reference: 9/9
+movement standard_same_pair: mean 75.08, 95 % interval 65.7 to 84.3, above zero/chance reference: 9/9
+movement adaptive_matched: mean 82.41, 95 % interval 73.8 to 91.0, above zero/chance reference: 9/9
+movement fixed_matched: mean 81.04, 95 % interval 71.7 to 90.2, above zero/chance reference: 9/9
+movement M1: mean 12.59, 95 % interval 8.7 to 16.1, above zero/chance reference: 9/9
+movement M2: mean 1.37, 95 % interval 0.2 to 2.6, above zero/chance reference: 6/9
+movement approach - same pair: mean 7.33, 95 % interval 4.2 to 10.8, above zero/chance reference: 8/9
+movement same pair - standard: mean 5.26, 95 % interval 2.0 to 8.5, above zero/chance reference: 7/9
+movement fixed - same pair: mean 5.96, 95 % interval 2.5 to 9.3, above zero/chance reference: 8/9
+approach > same pair, exact p (not planned) 0.00390625 | per person [2.8, 6.9, 8.3, 5.6, 16.0, 0.0, 15.3, 8.3, 2.8]
+fixed > same pair, exact p (not planned) 0.01171875
+speech shuffled: mean 0.4968 at or above real 80
+first run, wrong window: approach, standard [54.9, 57.7] Holm [0.794921875, 0.07421875]
+split                 clean  official  random
+model      condition                         
+band_power agu_game   23.11       NaN     NaN
+           agu_trad   27.78       NaN     NaN
+           bcic       22.10     31.60   29.50
+           ds_inner   27.05       NaN     NaN
+cbramod    agu_game   27.17       NaN     NaN
+           agu_trad   26.17       NaN     NaN
+           bcic       21.76     24.67   24.22
+           ds_inner   25.40       NaN     NaN
+labram     agu_game   25.83       NaN     NaN
+           agu_trad   26.28       NaN     NaN
+           bcic       22.21     24.27   25.92
+           ds_inner   27.29       NaN     NaN
+reve       agu_game   28.06       NaN     NaN
+           agu_trad   27.28       NaN     NaN
+           bcic       22.41     32.80   32.52
+           ds_inner   26.24       NaN     NaN
+gain over band power, clean:
+ model      band_power  cbramod  labram  reve
+condition                                   
+agu_game          0.0     4.06    2.72  4.94
+agu_trad          0.0    -1.61   -1.50 -0.50
+bcic              0.0    -0.34    0.10  0.31
+ds_inner          0.0    -1.64    0.24 -0.81 
+mean {'band_power': 0.0, 'cbramod': 0.11, 'labram': 0.39, 'reve': 0.99} sets better {'band_power': 0, 'cbramod': 1, 'labram': 3, 'reve': 2}
+cbramod agu_game score - chance: exact p (not planned) 0.0436
+cbramod agu_trad score - chance: exact p (not planned) 0.2462
+cbramod bcic score - chance: exact p (not planned) 0.043
+cbramod ds_inner score - chance: exact p (not planned) 0.5742
+labram agu_game score - chance: exact p (not planned) 0.1182
+labram agu_trad score - chance: exact p (not planned) 0.2491
+labram bcic score - chance: exact p (not planned) 0.0001
+labram ds_inner score - chance: exact p (not planned) 0.0156
+reve agu_game score - chance: exact p (not planned) 0.0025
+reve agu_trad score - chance: exact p (not planned) 0.0695
+reve bcic score - chance: exact p (not planned) 0.0183
+reve ds_inner score - chance: exact p (not planned) 0.1836

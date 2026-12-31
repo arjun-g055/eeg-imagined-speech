@@ -9,7 +9,7 @@ expert has examined the work. Read the competition rules about AI assistance bef
 
 | Part | Status |
 |---|---|
-| Data pipeline for three public EEG data sets, 40 people | Works. All files agree with their checksums |
+| Data pipeline for five public EEG data sets, 64 people | Works. All files agree with their checksums |
 | Personal selection of words, frequency band and electrodes | Works. Tested on recorded data |
 | Stability score for the selection | Works. Tested on recorded data |
 | Evidence accumulation, calibration, adaptive stop, "not sure" state | Works. Tested on recorded data and in simulation |
@@ -18,17 +18,42 @@ expert has examined the work. Read the competition rules about AI assistance bef
 | Connection for live signals (Lab Streaming Layer) | Shows a test stream. Not tested with an amplifier |
 | 8-channel EEG board | Design only, from phase 1. Not built |
 
-The repository has 211 automatic tests, and all pass. A separate AI agent did an audit and found no data leak and no
+The repository has 213 automatic tests, and all pass. A separate AI agent did an audit and found no data leak and no
 wrong score.
 
 ## 2. Preliminary findings
 
+### Newest results (phase 3)
+
+![The approach on two data sets](figures/phase3/approach.png)
+
+- **Personal, adaptive decoding gives better results than a simple decoder when the EEG has a known signal.** We used imagined movement: 9 people, training on one
+  day, test on another day. Our method scored **82.4 %**. A simple band power decoder scored **69.8 %** (chance 50 %). Our
+  method was better in **all 9 people** (corrected p = 0.004). On the same movement pair, the simple decoder scored 75.1 %.
+  These data are not speech.
+- **A stronger usual decoder is as good as our method.** CSP scored 80.3 % without personal selection. On the pairs that our method
+  selected, CSP scored 86.4 %. Personal selection thus also helps a stronger decoder. This check was not planned, so it needs a new
+  test.
+- **The method did not decode imagined words.** We fixed the method first and then tested it one time on 15 people whose data we had
+  not used. It scored 48.5 %, and the simple decoder scored 51.4 %. The better scores of phase 2 (item 2 below) did not
+  repeat.
+- **What this can mean:** the results agree with the idea that these public speech data have no signal that our decoders can use. They do
+  not prove it, because the data sets also differ in electrodes, trials and task. The public speech data have few trials, and most join
+  each word with one cue. Better recordings can answer the question.
+- **Three large pretrained EEG models were also near chance** on correct splits. The leak in item 3 increased the scores of all three.
+  The largest change was from 22.4 % to 32.8 %. Our simple decoder changed from 22.1 % to 31.6 %.
+- The first run of the movement test had a wrong time window. We corrected it after we saw a score. The findings report
+  gives both results.
+
+### Phase 2 results
+
 1. **No proof of silent-speech decoding.** With two words, the personal method scored 52 to 54 % on new data. Chance is
    50 %. None of the 14 planned tests is significant after correction.
-2. **There is a weak sign that a larger study can test.** The personal decoder with adaptive evidence accumulation scored
+2. **A weak sign did not repeat.** The personal decoder with adaptive evidence accumulation scored
    55.2 %, 54.7 %, 59.3 % and 51.4 % on the four test sets. In the first three, it was better than all 20 runs with
    shuffled words. This analysis was not planned. With equal data, the method was not clearly better than the signal
    before the word. The cue, and in two sets also eye or muscle activity, can explain the scores.
+   In phase 3 the same method failed on data from 15 other people.
 3. **A known competition data set leaks.** Repetitions of one cue are in the training set and in the test set. With our
    simple decoder, five-word accuracy was 31.6 % with the official split and 22.1 % with a correct split. Chance is 20 %.
 4. **Validation scores can mislead.** The search over many configurations gave validation scores near 70 %. New data gave
@@ -42,18 +67,20 @@ We did not search the literature for earlier reports of findings 3 and 5. Do thi
 
 | Idea | Answer |
 |---|---|
-| Personal words, band and electrodes | Not shown. Better than fixed settings in one of four sets, and not significant |
+| Personal words, band and electrodes, for words | Not shown. Better than fixed settings in one of four sets, and not significant |
 | Stability score against the highest validation score | Not shown. 2 to 3 points better in three of four sets, and not significant |
-| Adaptive evidence accumulation | Not shown in the planned tests, where the decoder was at chance. It helps in a simulation |
-| Personal decoder with adaptive accumulation | Promising, but exploratory: 1 to 4 points better than a fixed count at the same time |
+| Adaptive evidence accumulation | Not shown. 1.4 points better than a fixed count for movement, corrected p = 0.061. It helps in a simulation |
+| Personal decoder with adaptive accumulation, imagined movement | 12.6 points better than a simple decoder on a different day; 5.3 of these come from an easier pair. Not better than CSP |
+| Personal decoder with adaptive accumulation, imagined words | No. 2.9 points worse than the simple decoder on untouched data |
 | Neurofeedback | Not tested. It needs people |
 
 The study was too small to find small effects. "Not shown" does not mean "does not work".
 
 ## 4. What is not verified
 
+- That the movement score comes only from the brain. Eye channels alone scored 71.1 %. The method kept 81.8 % without the eye part.
 - That any score comes from silent speech, and not from the cue, eye movement or muscle activity.
-- That the method works on a different day.
+- That the method works for words on a different day. It does for imagined movement.
 - That it works for people with a speech disability.
 - That the board works. Nobody has built or measured it.
 - That users can learn better signals with neurofeedback.
@@ -84,8 +111,9 @@ The study was too small to find small effects. "Not shown" does not mean "does n
 
 ## 8. Read next
 
-- Results: `documentation/phase2/findings.md`
+- Newest results: `documentation/phase3/findings.md`. Plan: `documentation/phase3/plan.md`
+- Phase 2 results: `documentation/phase2/findings.md`
 - Limits: `documentation/phase2/limitations.md`
 - Plan and amendments: `documentation/phase2/plan.md`
-- Audit: `verification/phase2/audit.md`
+- Audits: `verification/phase2/audit.md`, `verification/phase3/audit.md`
 - Application: `uv run python -m app`, then open <http://127.0.0.1:8765>
