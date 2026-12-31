@@ -63,3 +63,10 @@ def test_araya_window_holds_the_spoken_word():
     X, meta, _ = data.load("araya_overt", 1, "emg")
     F = np.log(np.abs(X[..., : 5 * 160]).reshape(len(X), -1, 5, 160).mean(2).reshape(len(X), -1, 8).mean(-1) + 1e-3)
     assert cross_val_score(LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto"), F, meta.label, cv=KFold(5)).mean() > 0.8
+
+
+def test_labels_of_a_person_with_the_same_word_order_are_not_given(monkeypatch):
+    monkeypatch.setattr(harness, "load", lambda c, s: (None, data.frame(c, s, 1, 1, ["green"], data.COLOURS, [0]), {}))
+    task = harness.Task("ds_inner", 5, 0, 0, None, None, None, None, {}, 4, {})
+    assert [s for s, *_ in task.others()] == [1, 3, 7]
+    assert [s for s, *_ in task.others(labelled=False)] == [1, 3, 7, 9]

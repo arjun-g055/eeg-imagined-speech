@@ -100,3 +100,18 @@ Chance is 20 %. The EEG score in spoken trials can come from muscles. It is a co
 - `araya`, people 4 to 7: the five bursts of lip-muscle activity start at the marker, so the window is correct. We used spoken trials without their
   labels. We will repeat this check for people 8 and 9 when their files are complete.
 - `src/phase4/final.py` refuses to run the held-back step, the sealed step or the controls two times.
+
+## Amendment 2 (2026-12-31): people with the same word order in `ds_inner`
+
+**Finding.** An agent wrote a control that reads no EEG. It gives each trial the word that other people had at the same position. In `ds_inner`
+this control gets a kappa of +43 for people 5 and 9. We then compared the labels of all ten people. People 5 and 9 had the same word in 240 of 240 trials.
+People 4 and 6 had the same word in 70 % of the trials with the same number.
+
+**Action.** `task.others()` no longer gives the labels of the paired person. `task.inner()` no longer gives an empty validation fold (person 3).
+
+**Effect on earlier phases.** Phase 1 trained on nine people and tested on the tenth, so it included these pairs. A model must learn the position from
+the EEG to use this leak. The phase 1 result was at chance, and a leak can only make it higher. That conclusion does not change.
+
+**Time alone.** Controls that read only the time of a trial are not at zero: +7 to +13 in `agu_trad`, and negative in `araya_covert`,
+`coretto` and `bcic`. With neighbouring training labels, the control gets +14 in `agu_game` and +7 in `araya_covert`. In the `agu` sets, all people had one order, so their results are not independent of each
+other. For the best methods we report the difference from these controls.

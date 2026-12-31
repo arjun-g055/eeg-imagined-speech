@@ -33,6 +33,7 @@ LOG = OUT / "experiments.csv"
 FIELDS = ["time", "experiment", "family", "name", "params", "people", "condition", "subject", "seed", "n_test", "chance",
           "score", "kappa", "log_loss", "seconds", "commit", "error"]  # fmt: skip
 SAME_ORDER = ("agu_trad", "agu_game")  # all people had one word order: labels of other people give the answer by position
+TWINS = {("ds_inner", 5): 9, ("ds_inner", 9): 5, ("ds_inner", 4): 6, ("ds_inner", 6): 4}  # these pairs shared a word order too
 
 
 def folds_of(meta, condition):
@@ -64,7 +65,7 @@ class Task:
         if self.condition in ("ds_inner", "areeg"):
             parts = np.array_split(np.unique(self.meta.session * 100 + self.meta.block), k)
             key = self.meta.session * 100 + self.meta.block
-            out = [(n[~key.isin(p)], n[key.isin(p)]) for p in parts]
+            out = [(n[~key.isin(p)], n[key.isin(p)]) for p in parts if len(p)]
         else:
             out = grouped_folds(self.meta.reset_index(drop=True), n, k)
         for a, b in out:
@@ -76,7 +77,7 @@ class Task:
         if labelled and self.condition in SAME_ORDER:
             raise PermissionError(f"{self.condition}: all people had the same word order, so labels of other people leak")
         for s in DEV[self.condition]:
-            if s != self.subject:
+            if s != self.subject and not (labelled and s == TWINS.get((self.condition, self.subject))):
                 X, meta, info = load(self.condition, s)
                 yield s, X, meta.label.to_numpy() if labelled else None, meta, info
 
