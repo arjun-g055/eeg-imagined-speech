@@ -132,6 +132,29 @@ assistance as the rules of the competition require.
 
 ## Data and licence
 
-Nieto et al. (2022), *Thinking out loud, an open-access EEG-based BCI dataset for inner speech recognition*,
-Scientific Data 9:52, doi:10.1038/s41597-022-01147-2. Dataset: OpenNeuro ds003626 v2.1.2, CC0. The recordings are not
-stored in this repository.
+No recording is stored in this repository. The scripts download the data from the sources.
+
+| Data set | Licence | Source | First author |
+|---|---|---|---|
+| ds003626, Inner Speech | CC0 | doi:10.18112/openneuro.ds003626.v2.1.2, doi:10.1038/s41597-022-01147-2 | Nieto |
+| ds005262, ArEEG | CC0 | doi:10.18112/openneuro.ds005262.v1.0.1, doi:10.1038/s41597-025-05387-w | Metwalli |
+| ds007591, speech decoding with 128 channels | CC0 | doi:10.18112/openneuro.ds007591.v1.0.3 | Sato |
+| ds006465, 3M-CPSEED (examined, not decoded) | CC0 | doi:10.18112/openneuro.ds006465.v2.0.0 | Ma |
+| nm000113, 2020 BCI competition, track 3 | CC-BY-4.0 | doi:10.82901/nemar.nm000113 | Jeong |
+| nm001812, spoken and imagined speech | CC-BY-4.0 | doi:10.82901/nemar.nm001812 | Rekrut |
+| nm000139, BNCI 2014-001 imagined movement | CC-BY-ND-4.0 | doi:10.82901/nemar.nm000139 | Tangermann |
+| nm000174, imagined speech, two paradigms | CC-BY-NC-ND-4.0 | doi:10.82901/nemar.nm000174 | Aguilera-Rodriguez |
+| nm000258, Spanish words, 6 electrodes | see the source | NEMAR nm000258 | Pressel Coretto |
+
+We use these data for analysis only. The authors of the data do not endorse this work.
+
+## Public copy
+
+The public repository is a filtered copy of the private one:
+
+- It has no output for single trials of nm000174 (`results/phase2/**/*agu_*`), because of the licence of these data. Summary scores stay.
+- It has no `.claude/` directory (skills from other authors) and no `.mcp.json` (paths of one computer).
+- The commit identifiers are thus different. `documentation/commit_map.tsv` gives the private identifier for each public one, because
+  the plans and result files use the private identifiers. The dates and the order of the commits are not changed.
+
+No licence is given for the code, the text and the hardware files yet.
