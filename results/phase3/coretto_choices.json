@@ -1,0 +1,1201 @@
+[
+ {
+  "subject": 1,
+  "fold": 1,
+  "words": [
+   "arriba",
+   "izquierda"
+  ],
+  "band": "broad",
+  "channels": [
+   "F3",
+   "P3",
+   "C4",
+   "C3"
+  ]
+ },
+ {
+  "subject": 1,
+  "fold": 2,
+  "words": [
+   "arriba",
+   "izquierda"
+  ],
+  "band": "delta",
+  "channels": [
+   "P4",
+   "F3",
+   "C4",
+   "C3"
+  ]
+ },
+ {
+  "subject": 1,
+  "fold": 3,
+  "words": [
+   "arriba",
+   "izquierda"
+  ],
+  "band": "theta",
+  "channels": [
+   "F3",
+   "C3",
+   "C4",
+   "P4",
+   "P3",
+   "F4"
+  ]
+ },
+ {
+  "subject": 1,
+  "fold": 4,
+  "words": [
+   "arriba",
+   "derecha"
+  ],
+  "band": "beta",
+  "channels": [
+   "P4",
+   "C3",
+   "P3",
+   "F3",
+   "F4",
+   "C4"
+  ]
+ },
+ {
+  "subject": 1,
+  "fold": 5,
+  "words": [
+   "arriba",
+   "atras"
+  ],
+  "band": "delta",
+  "channels": [
+   "F4",
+   "C4",
+   "P4",
+   "P3"
+  ]
+ },
+ {
+  "subject": 2,
+  "fold": 1,
+  "words": [
+   "arriba",
+   "abajo"
+  ],
+  "band": "theta",
+  "channels": [
+   "C3",
+   "P3",
+   "F3",
+   "F4",
+   "C4",
+   "P4"
+  ]
+ },
+ {
+  "subject": 2,
+  "fold": 2,
+  "words": [
+   "adelante",
+   "derecha"
+  ],
+  "band": "gamma",
+  "channels": [
+   "F4",
+   "C4",
+   "F3",
+   "C3"
+  ]
+ },
+ {
+  "subject": 2,
+  "fold": 3,
+  "words": [
+   "atras",
+   "izquierda"
+  ],
+  "band": "alpha",
+  "channels": [
+   "P3",
+   "F3",
+   "F4",
+   "C3",
+   "C4",
+   "P4"
+  ]
+ },
+ {
+  "subject": 2,
+  "fold": 4,
+  "words": [
+   "atras",
+   "derecha"
+  ],
+  "band": "theta",
+  "channels": [
+   "P4",
+   "C4",
+   "P3",
+   "F4",
+   "C3",
+   "F3"
+  ]
+ },
+ {
+  "subject": 2,
+  "fold": 5,
+  "words": [
+   "arriba",
+   "adelante"
+  ],
+  "band": "beta",
+  "channels": [
+   "P3",
+   "C3",
+   "P4",
+   "F4"
+  ]
+ },
+ {
+  "subject": 3,
+  "fold": 1,
+  "words": [
+   "abajo",
+   "atras"
+  ],
+  "band": "broad",
+  "channels": [
+   "P4",
+   "C4",
+   "P3",
+   "F4"
+  ]
+ },
+ {
+  "subject": 3,
+  "fold": 2,
+  "words": [
+   "abajo",
+   "derecha"
+  ],
+  "band": "delta",
+  "channels": [
+   "C3",
+   "F3",
+   "P3",
+   "C4",
+   "F4",
+   "P4"
+  ]
+ },
+ {
+  "subject": 3,
+  "fold": 3,
+  "words": [
+   "abajo",
+   "izquierda"
+  ],
+  "band": "delta",
+  "channels": [
+   "C3",
+   "F3",
+   "C4",
+   "P3",
+   "P4",
+   "F4"
+  ]
+ },
+ {
+  "subject": 3,
+  "fold": 4,
+  "words": [
+   "abajo",
+   "adelante"
+  ],
+  "band": "delta",
+  "channels": [
+   "F3",
+   "C3",
+   "P3",
+   "P4"
+  ]
+ },
+ {
+  "subject": 3,
+  "fold": 5,
+  "words": [
+   "arriba",
+   "izquierda"
+  ],
+  "band": "alpha",
+  "channels": [
+   "P4",
+   "F4",
+   "F3",
+   "C3",
+   "P3",
+   "C4"
+  ]
+ },
+ {
+  "subject": 4,
+  "fold": 1,
+  "words": [
+   "abajo",
+   "atras"
+  ],
+  "band": "broad",
+  "channels": [
+   "C3",
+   "F3",
+   "C4",
+   "F4"
+  ]
+ },
+ {
+  "subject": 4,
+  "fold": 2,
+  "words": [
+   "adelante",
+   "derecha"
+  ],
+  "band": "broad",
+  "channels": [
+   "F3",
+   "F4",
+   "C3",
+   "P4"
+  ]
+ },
+ {
+  "subject": 4,
+  "fold": 3,
+  "words": [
+   "arriba",
+   "abajo"
+  ],
+  "band": "delta",
+  "channels": [
+   "P4",
+   "C4",
+   "C3",
+   "P3",
+   "F4",
+   "F3"
+  ]
+ },
+ {
+  "subject": 4,
+  "fold": 4,
+  "words": [
+   "arriba",
+   "abajo"
+  ],
+  "band": "alpha",
+  "channels": [
+   "C3",
+   "C4",
+   "F4",
+   "F3",
+   "P4",
+   "P3"
+  ]
+ },
+ {
+  "subject": 4,
+  "fold": 5,
+  "words": [
+   "arriba",
+   "abajo"
+  ],
+  "band": "alpha",
+  "channels": [
+   "C3",
+   "C4",
+   "F4",
+   "F3"
+  ]
+ },
+ {
+  "subject": 5,
+  "fold": 1,
+  "words": [
+   "abajo",
+   "adelante"
+  ],
+  "band": "beta",
+  "channels": [
+   "F4",
+   "C3",
+   "P4",
+   "F3"
+  ]
+ },
+ {
+  "subject": 5,
+  "fold": 2,
+  "words": [
+   "abajo",
+   "atras"
+  ],
+  "band": "broad",
+  "channels": [
+   "F3",
+   "C3",
+   "P4",
+   "C4"
+  ]
+ },
+ {
+  "subject": 5,
+  "fold": 3,
+  "words": [
+   "abajo",
+   "atras"
+  ],
+  "band": "broad",
+  "channels": [
+   "F3",
+   "C3",
+   "P4",
+   "C4"
+  ]
+ },
+ {
+  "subject": 5,
+  "fold": 4,
+  "words": [
+   "derecha",
+   "izquierda"
+  ],
+  "band": "delta",
+  "channels": [
+   "P3",
+   "P4",
+   "F4",
+   "C4",
+   "F3",
+   "C3"
+  ]
+ },
+ {
+  "subject": 5,
+  "fold": 5,
+  "words": [
+   "derecha",
+   "izquierda"
+  ],
+  "band": "alpha",
+  "channels": [
+   "C3",
+   "F3",
+   "P4",
+   "C4",
+   "P3",
+   "F4"
+  ]
+ },
+ {
+  "subject": 6,
+  "fold": 1,
+  "words": [
+   "abajo",
+   "adelante"
+  ],
+  "band": "delta",
+  "channels": [
+   "F3",
+   "P4",
+   "C3",
+   "P3",
+   "F4",
+   "C4"
+  ]
+ },
+ {
+  "subject": 6,
+  "fold": 2,
+  "words": [
+   "arriba",
+   "abajo"
+  ],
+  "band": "delta",
+  "channels": [
+   "F3",
+   "C3",
+   "C4",
+   "F4",
+   "P4",
+   "P3"
+  ]
+ },
+ {
+  "subject": 6,
+  "fold": 3,
+  "words": [
+   "adelante",
+   "izquierda"
+  ],
+  "band": "broad",
+  "channels": [
+   "P4",
+   "F3",
+   "F4",
+   "P3"
+  ]
+ },
+ {
+  "subject": 6,
+  "fold": 4,
+  "words": [
+   "arriba",
+   "abajo"
+  ],
+  "band": "delta",
+  "channels": [
+   "F3",
+   "F4",
+   "C3",
+   "C4"
+  ]
+ },
+ {
+  "subject": 6,
+  "fold": 5,
+  "words": [
+   "arriba",
+   "derecha"
+  ],
+  "band": "alpha",
+  "channels": [
+   "F3",
+   "P4",
+   "C3",
+   "C4",
+   "F4",
+   "P3"
+  ]
+ },
+ {
+  "subject": 7,
+  "fold": 1,
+  "words": [
+   "adelante",
+   "derecha"
+  ],
+  "band": "alpha",
+  "channels": [
+   "P4",
+   "F4",
+   "P3",
+   "C4",
+   "C3",
+   "F3"
+  ]
+ },
+ {
+  "subject": 7,
+  "fold": 2,
+  "words": [
+   "arriba",
+   "abajo"
+  ],
+  "band": "alpha",
+  "channels": [
+   "C3",
+   "F3",
+   "C4",
+   "F4"
+  ]
+ },
+ {
+  "subject": 7,
+  "fold": 3,
+  "words": [
+   "abajo",
+   "derecha"
+  ],
+  "band": "theta",
+  "channels": [
+   "C3",
+   "F3",
+   "P3",
+   "C4"
+  ]
+ },
+ {
+  "subject": 7,
+  "fold": 4,
+  "words": [
+   "arriba",
+   "izquierda"
+  ],
+  "band": "broad",
+  "channels": [
+   "C3",
+   "F3",
+   "P3",
+   "P4"
+  ]
+ },
+ {
+  "subject": 7,
+  "fold": 5,
+  "words": [
+   "abajo",
+   "derecha"
+  ],
+  "band": "alpha",
+  "channels": [
+   "P3",
+   "P4",
+   "F3",
+   "F4",
+   "C3",
+   "C4"
+  ]
+ },
+ {
+  "subject": 8,
+  "fold": 1,
+  "words": [
+   "adelante",
+   "derecha"
+  ],
+  "band": "beta",
+  "channels": [
+   "F4",
+   "C4",
+   "P3",
+   "C3"
+  ]
+ },
+ {
+  "subject": 8,
+  "fold": 2,
+  "words": [
+   "adelante",
+   "izquierda"
+  ],
+  "band": "alpha",
+  "channels": [
+   "F4",
+   "F3",
+   "P4",
+   "P3",
+   "C4",
+   "C3"
+  ]
+ },
+ {
+  "subject": 8,
+  "fold": 3,
+  "words": [
+   "arriba",
+   "abajo"
+  ],
+  "band": "broad",
+  "channels": [
+   "F3",
+   "C3",
+   "F4",
+   "P3"
+  ]
+ },
+ {
+  "subject": 8,
+  "fold": 4,
+  "words": [
+   "arriba",
+   "atras"
+  ],
+  "band": "broad",
+  "channels": [
+   "F3",
+   "F4",
+   "P3",
+   "P4",
+   "C3",
+   "C4"
+  ]
+ },
+ {
+  "subject": 8,
+  "fold": 5,
+  "words": [
+   "arriba",
+   "abajo"
+  ],
+  "band": "broad",
+  "channels": [
+   "F3",
+   "C3",
+   "P3",
+   "P4"
+  ]
+ },
+ {
+  "subject": 9,
+  "fold": 1,
+  "words": [
+   "atras",
+   "izquierda"
+  ],
+  "band": "broad",
+  "channels": [
+   "C4",
+   "C3",
+   "F4",
+   "P4",
+   "F3",
+   "P3"
+  ]
+ },
+ {
+  "subject": 9,
+  "fold": 2,
+  "words": [
+   "adelante",
+   "atras"
+  ],
+  "band": "alpha",
+  "channels": [
+   "P3",
+   "P4",
+   "F4",
+   "C4"
+  ]
+ },
+ {
+  "subject": 9,
+  "fold": 3,
+  "words": [
+   "adelante",
+   "atras"
+  ],
+  "band": "theta",
+  "channels": [
+   "P4",
+   "P3",
+   "F4",
+   "C4"
+  ]
+ },
+ {
+  "subject": 9,
+  "fold": 4,
+  "words": [
+   "arriba",
+   "adelante"
+  ],
+  "band": "delta",
+  "channels": [
+   "P3",
+   "P4",
+   "F4",
+   "C4",
+   "C3",
+   "F3"
+  ]
+ },
+ {
+  "subject": 9,
+  "fold": 5,
+  "words": [
+   "arriba",
+   "adelante"
+  ],
+  "band": "delta",
+  "channels": [
+   "P3",
+   "P4",
+   "C3",
+   "F3"
+  ]
+ },
+ {
+  "subject": 10,
+  "fold": 1,
+  "words": [
+   "adelante",
+   "izquierda"
+  ],
+  "band": "gamma",
+  "channels": [
+   "F3",
+   "P3",
+   "P4",
+   "F4",
+   "C4",
+   "C3"
+  ]
+ },
+ {
+  "subject": 10,
+  "fold": 2,
+  "words": [
+   "abajo",
+   "adelante"
+  ],
+  "band": "theta",
+  "channels": [
+   "C4",
+   "P4",
+   "F3",
+   "C3",
+   "F4",
+   "P3"
+  ]
+ },
+ {
+  "subject": 10,
+  "fold": 3,
+  "words": [
+   "adelante",
+   "izquierda"
+  ],
+  "band": "gamma",
+  "channels": [
+   "F3",
+   "P3",
+   "F4",
+   "C3",
+   "P4",
+   "C4"
+  ]
+ },
+ {
+  "subject": 10,
+  "fold": 4,
+  "words": [
+   "adelante",
+   "izquierda"
+  ],
+  "band": "gamma",
+  "channels": [
+   "F3",
+   "P3",
+   "C3",
+   "P4",
+   "F4",
+   "C4"
+  ]
+ },
+ {
+  "subject": 10,
+  "fold": 5,
+  "words": [
+   "adelante",
+   "izquierda"
+  ],
+  "band": "gamma",
+  "channels": [
+   "F3",
+   "C4",
+   "P3",
+   "F4"
+  ]
+ },
+ {
+  "subject": 11,
+  "fold": 1,
+  "words": [
+   "adelante",
+   "izquierda"
+  ],
+  "band": "broad",
+  "channels": [
+   "F4",
+   "P3",
+   "P4",
+   "F3"
+  ]
+ },
+ {
+  "subject": 11,
+  "fold": 2,
+  "words": [
+   "abajo",
+   "izquierda"
+  ],
+  "band": "delta",
+  "channels": [
+   "P3",
+   "C3",
+   "F4",
+   "P4",
+   "F3",
+   "C4"
+  ]
+ },
+ {
+  "subject": 11,
+  "fold": 3,
+  "words": [
+   "abajo",
+   "adelante"
+  ],
+  "band": "theta",
+  "channels": [
+   "F4",
+   "C4",
+   "P4",
+   "F3",
+   "P3",
+   "C3"
+  ]
+ },
+ {
+  "subject": 11,
+  "fold": 4,
+  "words": [
+   "abajo",
+   "adelante"
+  ],
+  "band": "theta",
+  "channels": [
+   "F4",
+   "C4",
+   "P4",
+   "P3",
+   "F3",
+   "C3"
+  ]
+ },
+ {
+  "subject": 11,
+  "fold": 5,
+  "words": [
+   "abajo",
+   "adelante"
+  ],
+  "band": "theta",
+  "channels": [
+   "F4",
+   "C4",
+   "P4",
+   "P3"
+  ]
+ },
+ {
+  "subject": 12,
+  "fold": 1,
+  "words": [
+   "atras",
+   "derecha"
+  ],
+  "band": "theta",
+  "channels": [
+   "C3",
+   "F3",
+   "F4",
+   "C4"
+  ]
+ },
+ {
+  "subject": 12,
+  "fold": 2,
+  "words": [
+   "atras",
+   "derecha"
+  ],
+  "band": "theta",
+  "channels": [
+   "F3",
+   "C4",
+   "F4",
+   "C3",
+   "P3",
+   "P4"
+  ]
+ },
+ {
+  "subject": 12,
+  "fold": 3,
+  "words": [
+   "abajo",
+   "izquierda"
+  ],
+  "band": "theta",
+  "channels": [
+   "P4",
+   "P3",
+   "C3",
+   "C4"
+  ]
+ },
+ {
+  "subject": 12,
+  "fold": 4,
+  "words": [
+   "arriba",
+   "izquierda"
+  ],
+  "band": "theta",
+  "channels": [
+   "P4",
+   "P3",
+   "C4",
+   "F4"
+  ]
+ },
+ {
+  "subject": 12,
+  "fold": 5,
+  "words": [
+   "abajo",
+   "derecha"
+  ],
+  "band": "theta",
+  "channels": [
+   "F3",
+   "C3",
+   "P3",
+   "C4",
+   "F4",
+   "P4"
+  ]
+ },
+ {
+  "subject": 13,
+  "fold": 1,
+  "words": [
+   "adelante",
+   "atras"
+  ],
+  "band": "alpha",
+  "channels": [
+   "C3",
+   "P4",
+   "P3",
+   "C4",
+   "F3",
+   "F4"
+  ]
+ },
+ {
+  "subject": 13,
+  "fold": 2,
+  "words": [
+   "abajo",
+   "izquierda"
+  ],
+  "band": "alpha",
+  "channels": [
+   "F3",
+   "C3",
+   "F4",
+   "C4",
+   "P3",
+   "P4"
+  ]
+ },
+ {
+  "subject": 13,
+  "fold": 3,
+  "words": [
+   "derecha",
+   "izquierda"
+  ],
+  "band": "beta",
+  "channels": [
+   "P4",
+   "P3",
+   "C4",
+   "C3"
+  ]
+ },
+ {
+  "subject": 13,
+  "fold": 4,
+  "words": [
+   "abajo",
+   "atras"
+  ],
+  "band": "alpha",
+  "channels": [
+   "F3",
+   "F4",
+   "P3",
+   "P4",
+   "C3",
+   "C4"
+  ]
+ },
+ {
+  "subject": 13,
+  "fold": 5,
+  "words": [
+   "abajo",
+   "adelante"
+  ],
+  "band": "theta",
+  "channels": [
+   "F3",
+   "C4",
+   "P4",
+   "F4"
+  ]
+ },
+ {
+  "subject": 14,
+  "fold": 1,
+  "words": [
+   "abajo",
+   "derecha"
+  ],
+  "band": "beta",
+  "channels": [
+   "F3",
+   "C3",
+   "F4",
+   "P3"
+  ]
+ },
+ {
+  "subject": 14,
+  "fold": 2,
+  "words": [
+   "abajo",
+   "izquierda"
+  ],
+  "band": "gamma",
+  "channels": [
+   "F4",
+   "C4",
+   "F3",
+   "C3",
+   "P4",
+   "P3"
+  ]
+ },
+ {
+  "subject": 14,
+  "fold": 3,
+  "words": [
+   "abajo",
+   "atras"
+  ],
+  "band": "alpha",
+  "channels": [
+   "P4",
+   "P3",
+   "C4",
+   "C3",
+   "F3",
+   "F4"
+  ]
+ },
+ {
+  "subject": 14,
+  "fold": 4,
+  "words": [
+   "derecha",
+   "izquierda"
+  ],
+  "band": "delta",
+  "channels": [
+   "C4",
+   "F4",
+   "P4",
+   "F3",
+   "C3",
+   "P3"
+  ]
+ },
+ {
+  "subject": 14,
+  "fold": 5,
+  "words": [
+   "atras",
+   "derecha"
+  ],
+  "band": "beta",
+  "channels": [
+   "C3",
+   "F3",
+   "C4",
+   "F4"
+  ]
+ },
+ {
+  "subject": 15,
+  "fold": 1,
+  "words": [
+   "arriba",
+   "derecha"
+  ],
+  "band": "gamma",
+  "channels": [
+   "F4",
+   "F3",
+   "P4",
+   "P3"
+  ]
+ },
+ {
+  "subject": 15,
+  "fold": 2,
+  "words": [
+   "abajo",
+   "izquierda"
+  ],
+  "band": "delta",
+  "channels": [
+   "P3",
+   "C3",
+   "F3",
+   "P4"
+  ]
+ },
+ {
+  "subject": 15,
+  "fold": 3,
+  "words": [
+   "abajo",
+   "derecha"
+  ],
+  "band": "gamma",
+  "channels": [
+   "P4",
+   "C4",
+   "F3",
+   "C3",
+   "P3",
+   "F4"
+  ]
+ },
+ {
+  "subject": 15,
+  "fold": 4,
+  "words": [
+   "arriba",
+   "atras"
+  ],
+  "band": "alpha",
+  "channels": [
+   "P3",
+   "P4",
+   "F3",
+   "C4"
+  ]
+ },
+ {
+  "subject": 15,
+  "fold": 5,
+  "words": [
+   "arriba",
+   "atras"
+  ],
+  "band": "alpha",
+  "channels": [
+   "P3",
+   "P4",
+   "C4",
+   "F4"
+  ]
+ }
+]
