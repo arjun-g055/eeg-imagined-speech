@@ -115,3 +115,9 @@ the EEG to use this leak. The phase 1 result was at chance, and a leak can only 
 **Time alone.** Controls that read only the time of a trial are not at zero: +7 to +13 in `agu_trad`, and negative in `araya_covert`,
 `coretto` and `bcic`. With neighbouring training labels, the control gets +14 in `agu_game` and +7 in `araya_covert`. In the `agu` sets, all people had one order, so their results are not independent of each
 other. For the best methods we report the difference from these controls.
+
+## Note 2 (2026-12-31): remaining structure checks
+
+People 8 and 9 of `araya` have the same correct timing. The imagined-speech data of people 4 to 9 have no missing values and no flat channels.
+No two people share a word order there (at most 28 % equal words). All 80 runs of `ds006465` have one syllable order, so the decision not to
+decode that set is confirmed.
