@@ -149,9 +149,9 @@ def leaderboard(people="dev"):
     """Mean kappa (0 = chance, 100 = perfect) for each logged configuration, best first."""
     t = pd.read_csv(LOG, keep_default_na=False, na_values=[""])
     t = t[(t.people == people) & t.error.isna()]
-    w = t.groupby(["experiment", "family", "name", "params", "condition"]).kappa.mean().unstack() * 100
-    w["sets"] = w.notna().sum(1)
-    w["mean"] = w.drop(columns="sets").mean(1)
+    w = t.groupby(["family", "name", "params", "condition"]).kappa.mean().unstack() * 100
+    w["sets"] = w.notna().sum(axis=1)
+    w["mean"] = w.drop(columns="sets").mean(axis=1)
     return w.sort_values(["sets", "mean"], ascending=False).round(2).reset_index()
 
 

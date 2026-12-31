@@ -1,5 +1,7 @@
 """Known decoders on the development people. ``uv run python -m src.phase4.baselines``"""
 
+import sys
+
 import numpy as np
 
 from src.decoding.core import band_covariances
@@ -18,6 +20,7 @@ def noise(task):
 
 
 if __name__ == "__main__":
-    experiment("noise", "control", noise, seeds=range(5))
+    CONDITIONS = sys.argv[1:] or None
+    experiment("noise", "control", noise, conditions=CONDITIONS, seeds=range(5))
     for d in ("lda", "logreg", "riemann", "fbcsp"):
-        experiment(d, "classical", decoder, {"decoder": d}, workers=5)
+        experiment(d, "classical", decoder, {"decoder": d}, conditions=CONDITIONS, workers=5)

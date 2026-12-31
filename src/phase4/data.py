@@ -51,7 +51,7 @@ def windows(d, sfreq, onsets, start, seconds):
     """(events, channels, samples) at 128 Hz by linear interpolation, so no sample after the window is used."""
     at = np.asarray(onsets)[:, None] + start + np.arange(int(seconds * SFREQ)) / SFREQ
     grid = np.arange(d.shape[1]) / sfreq
-    if at.min() < 0 or at.max() > grid[-1] + 1 / sfreq:
+    if at.min() < 0 or at.max() > grid[-1] + 0.5:  # one spoken trial ends 0.16 s after its file: the last value repeats
         raise ValueError(f"window outside the recording: {at.min():.2f} to {at.max():.2f} s of {grid[-1]:.2f} s")
     return np.stack([np.interp(at, grid, c) for c in d], 1).astype(np.float32)
 
@@ -88,6 +88,7 @@ def _araya(condition, subject, part):
             d = np.abs(signal.sosfilt(sos, d, axis=1))
         d = causal(d, raw.info["sfreq"], 50)
         start, seconds = (-1.5, 1.25) if part == "pre" else (0, 6.25)
+        ev = ev[ev.onset + 6.25 <= d.shape[1] / raw.info["sfreq"] + 0.5].reset_index(drop=True)  # a few last trials are cut off
         X.append(windows(d, raw.info["sfreq"], ev.onset, start, seconds))
         session = int(re.search(r"ses-(\d+)", path.name)[1])
         metas.append(frame(condition, subject, session, run, ev.trial_type.tolist(), COLOURS, order + np.arange(len(ev)))
