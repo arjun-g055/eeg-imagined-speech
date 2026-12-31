@@ -1,0 +1,17 @@
+{
+  "sets": [
+    "agu_game",
+    "agu_trad",
+    "araya_covert",
+    "bcic",
+    "coretto",
+    "ds_inner"
+  ],
+  "sd_of_one": 0.7298230499813491,
+  "configurations": 4,
+  "best_seen": 2.17,
+  "best_by_luck_median": 0.7328634810405625,
+  "best_by_luck_95": 1.717717978395061,
+  "p_best_by_luck": 0.0061987602479504095,
+  "note": "independent random configurations; real configurations are correlated, so luck is a little smaller"
+}

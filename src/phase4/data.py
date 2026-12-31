@@ -107,10 +107,12 @@ def _areeg(subject, part):
         raw = mne.io.read_raw_brainvision(RAW / f"ds005262/sub-{subject}/ses-{s}/eeg/sub-{subject}_ses-{s}_task-innerspeech_eeg.vhdr", preload=True, verbose="error")
         marks = [(o, d.split("/")[-1]) for o, d in zip(raw.annotations.onset, raw.annotations.description)]
         marks = [(o, w) for o, w in marks if w in ARROWS]
-        d = causal(raw.get_data() * 1e6, raw.info["sfreq"], 50)
+        d = causal(raw.get_data(), raw.info["sfreq"], 50)  # the files hold microvolts with the unit "V"
         end = d.shape[1] / raw.info["sfreq"]
         start, seconds = (-1.0, 1.0) if part == "pre" else (0, 4.8)
         marks = [(o, w) for o, w in marks if o + start + seconds <= end]
+        if not marks:  # one session of person 2 has no words
+            continue
         X.append(windows(d, raw.info["sfreq"], [o for o, _ in marks], start, seconds))
         metas.append(frame("areeg", subject, s, s, [w for _, w in marks], ARROWS, order + np.arange(len(marks))))
         order += len(marks)

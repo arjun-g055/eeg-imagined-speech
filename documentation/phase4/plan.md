@@ -92,3 +92,11 @@ the log with the mark `INVALID WINDOW`. The wrong window gave a mean kappa of +3
 | Imagined | 23.0 % | 22.6 % | 18.2 % | 21.3 % |
 
 Chance is 20 %. The EEG score in spoken trials can come from muscles. It is a control of the pipeline, not a result.
+
+## Note 1 (2026-12-31): checks of the sealed files without scores
+
+- `areeg`: we corrected the unit (the files hold microvolts with the unit "V") and skipped one session without words. We looked at shapes, trial
+  counts and amplitudes only. Many trials have large artifacts (more than 500 µV), and people 8, 9 and 11 are the worst.
+- `araya`, people 4 to 7: the five bursts of lip-muscle activity start at the marker, so the window is correct. We used spoken trials without their
+  labels. We will repeat this check for people 8 and 9 when their files are complete.
+- `src/phase4/final.py` refuses to run the held-back step, the sealed step or the controls two times.
