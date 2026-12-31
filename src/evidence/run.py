@@ -41,6 +41,7 @@ TIMING = {
     # repetitions are in the protocol time. Imagery counts only the recorded repetitions (5 to 7 after the cue).
     "agu_trad": lambda n: (1.4 * n, 7.6 + 1.4 * n),
     "agu_game": lambda n: (0.75 + 0.25 * n, 4.0 + 0.75 + 0.25 * n),  # 5.4 s median cycle in the events files
+    "coretto": lambda n: (0.75 + 0.25 * n, 8.5 + 0.75 + 0.25 * n),  # phase 3: ready 2 s, word 2 s, first 0.5 s, rest 4 s
 }
 
 

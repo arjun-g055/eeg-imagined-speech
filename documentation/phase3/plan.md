@@ -1,0 +1,88 @@
+# Phase 3 plan
+
+Research prototype. Not a medical device. Date: 2026-12-31.
+
+We wrote this plan before we calculated a score on the new data. Part 1 does not change. Put each later change in Part 2
+with its date and its reason. The results of phase 1 and phase 2 stay as they are.
+
+# Part 1. Fixed plan
+
+## 1. Question
+
+Does the complete method from phase 2 give better results than a standard decoder for people it has not seen?
+
+The complete method is: personal selection of words, band and electrodes, then calibration, then an adaptive stop.
+In phase 2 it scored 55.2, 54.7, 59.3 and 51.4 % (chance 50 %). We selected that combination after we saw scores, so
+those numbers are not a confirmation.
+
+## 2. What we tested before
+
+- Six decoders: band power with logistic regression or LDA, filter-bank CSP, Riemann, EEGNet, EEG-TCNet.
+- Personal selection with two rules. Three stop rules. Transfer between two paradigms.
+- Not tested: pretrained EEG models.
+
+## 3. New data
+
+`coretto` is NEMAR dataset nm000258 (Pressel Coretto, Gareis and Rufiner, 2017): 15 people, silent speech, 6 electrodes (F3,
+F4, C3, C4, P3, P4), 1024 Hz. We use the six Spanish command words. Four of them are the words of ds003626.
+
+Before this plan we looked only at the labels, the number of trials, the number of missing values, the signal size and
+the checksums. We did not decode anything. The words are mixed in time: the word changes between 88 and 94 % of
+consecutive word trials. Slow drift is thus not a simple explanation of a good score.
+
+Limits of these data:
+
+- There are only 6 electrodes. Electrode selection has almost no effect here.
+- There is no signal from before the word, and no eye or muscle channel.
+- The public release was filtered from 2 to 45 Hz.
+- We assume that the row order is the time order. The release does not say so.
+
+## 4. Fixed method
+
+- Trials: silent word trials that the authors marked as free of artifacts. Window: 0.5 to 4.0 s of the trial. Sampling rate
+  after resampling: 128 Hz.
+- Splits: 5 outer folds and 4 inner folds from `src/decoding/core.py`. Each trial is one cue group.
+- **Approach**: `one_draw` in `src/evidence/controls.py`, arm `adaptive`, without a change. All selection uses training data.
+- **Standard decoder**: band power from 4 to 40 Hz on all electrodes, shrinkage LDA, the full window, no selection. The
+  score is the mean of all 15 word pairs.
+- The score is balanced accuracy for each fold, then the mean for each person. The person is the statistical unit.
+
+## 5. Tests
+
+One-sided Wilcoxon signed-rank tests on 15 people, with Holm correction for the two tests, at 0.05.
+
+| Test | Claim |
+|---|---|
+| H1 | The approach is above 50 %. |
+| H2 | The approach is above the standard decoder. |
+
+We say "confirmed" only if the corrected p-value is below 0.05. We run the test one time and report the result in all cases.
+With 15 people and a spread of 6 to 9 points, a true mean gain of approximately 4 to 7 points is necessary for 80 % power.
+
+Descriptive results, without a claim: 100 runs with shuffled training words, each with the full selection; all trials with
+the artifact trials included; the personal decoder without the adaptive stop; the fixed count at the same mean time.
+
+## 6. Pretrained models (exploratory, old data only)
+
+- Models: CBraMod, LaBraM and REVE, with frozen weights. The published lists of training data do not include our data sets.
+- Not used: EEGPT (fixed set of 58 electrodes at 256 Hz), BIOT (16 bipolar signals), LUNA (its licence does not permit
+  derivatives).
+- Method: the mean of the output tokens over time for each electrode, then the same LDA and the same outer folds as in phase
+  2, with all words.
+- Rule: a model goes into the new test as a third claim only if its mean gain against band power LDA is 2 points or more,
+  and it is better in 3 or more of the 4 old sets. If not, it does not touch the new data.
+- We also score the models on the three splits of `bcic` from phase 2 (official, random, whole cues) to see if the
+  data leak changes their results.
+
+## 7. Limit on work
+
+One frozen screen, one new test. No search for architectures or settings. Self-supervised training, domain-adversarial
+training, graph networks and meta-learning are not in this phase, because the old data are too small to select between
+them without a false result.
+
+## 8. Limits on claims
+
+A good result shows that the method can find a difference between imagined words in these people. It does not show
+which activity gives the difference. It is not a test across days, and it is not a test of a real-time system.
+
+# Part 2. Amendments
