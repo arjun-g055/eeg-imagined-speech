@@ -1,0 +1,36 @@
+{
+ "rule": "mean gain >= 2 points and better in >= 3 of 4 sets",
+ "device": "mps",
+ "torch": "2.16.0",
+ "weights": {
+  "cbramod": [
+   "braindecode/cbramod-pretrained",
+   "f97752d786"
+  ],
+  "labram": [
+   "braindecode/labram-pretrained",
+   "c644177b77"
+  ],
+  "reve": [
+   "brain-bzh/reve-base",
+   "33841986f6"
+  ]
+ },
+ "models": {
+  "cbramod": {
+   "mean_gain": 0.0011456349206349203,
+   "sets_better": 1,
+   "goes_to_new_test": false
+  },
+  "labram": {
+   "mean_gain": 0.003924007936507938,
+   "sets_better": 3,
+   "goes_to_new_test": false
+  },
+  "reve": {
+   "mean_gain": 0.009867261904761898,
+   "sets_better": 2,
+   "goes_to_new_test": false
+  }
+ }
+}
