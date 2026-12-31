@@ -7,11 +7,16 @@
 Each draw repeats all steps on the moved words: stability selection, decoder, calibration, discount and threshold.
 Shuffled: words move between the cue groups of the training rows, the same draws as src.decoding.personalize (first 20).
 Shifted: the whole word sequence moves by k cues, the same 20 k for all people (plan, amendment 1).
+In 2 of the 600 shuffled ds_inner folds one inner fold has no trial of one word, so the selection there is arbitrary.
 Fixed before the first draw: the statistic is the group mean, one-sided (null at or above the real value).
 """
 
+import hashlib
+import json
+import subprocess
 import sys
 import time
+from importlib.metadata import version
 from multiprocessing import Pool
 
 import numpy as np
@@ -21,7 +26,7 @@ from src.decoding.core import BANDS, CONDITIONS, inner_folds, log_power, outer_f
 from src.decoding.personalize import (
     SEED, data, fit_grid, inner_scores, pairs_of, positions, select, shift_values, shift_words, shuffle_words, take,
 )  # fmt: skip
-from src.evidence.run import OUT, TIMING, decide, fold_predictions, make_sequences, subject_table
+from src.evidence.run import OUT, ROOT, TIMING, decide, fold_predictions, make_sequences, subject_table
 
 DRAWS, PROCESSES = 20, 4
 SHIFTED = ("agu_trad", "agu_game")
@@ -34,7 +39,8 @@ def one_draw(L, C, row, seqs, meta, info, condition, folds, shuffle):
     """All steps for one participant. ``folds``: outer folds of ``meta``. ``shuffle``: seed list or None."""
     from src.decoding.models import make_decoder
 
-    fixed, names, tables, configs = positions(info, info["fixed8"]), list(info["ch_names"]), [], []
+    fixed = positions(info, info["fixed8"]) if info["fixed8"] else None  # scored only, never part of the selection
+    names, tables, configs = list(info["ch_names"]), [], []
     for f, (train, test) in enumerate(folds):
         m = meta if shuffle is None else shuffle_words(meta, np.random.default_rng([*shuffle, f]), train)
         label = m.label.to_numpy()
@@ -90,6 +96,17 @@ def projected():
     print(f"projected: {total / PROCESSES / 60:.0f} min with {PROCESSES} processes")
 
 
+def write_config(name="personalised_controls"):
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    (OUT / f"config__{name}.json").write_text(json.dumps({
+        "git_commit": commit, "seed": f"shuffle_words: default_rng([{SEED}, subject, draw, fold]); select: [{SEED}, fold]",
+        "draws": DRAWS, "shifted": SHIFTED, "device": "cpu", "statistic": "group mean, one-sided, fixed before the first draw",
+        "files_sha256": {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in (
+            "src/decoding/personalize.py", "src/decoding/models.py", "src/decoding/core.py", "src/evidence/run.py",
+            "src/evidence/accumulate.py", "src/preprocessing/unified.py")},
+        "packages": {p: version(p) for p in ("numpy", "scipy", "scikit-learn", "pandas")}}, indent=1))  # fmt: skip
+
+
 def run():
     rows, start = [], time.time()
     with Pool(PROCESSES) as pool:
@@ -97,6 +114,7 @@ def run():
             rows += r
     t = pd.DataFrame(rows).sort_values(["condition", "kind", "draw", "subject"])
     t.to_csv(OUT / "personalised_control_draws.csv", index=False, float_format="%.6f")
+    write_config()
     print(f"{len(t)} rows in {(time.time() - start) / 60:.1f} min")
 
 

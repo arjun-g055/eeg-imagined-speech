@@ -1,0 +1,1052 @@
+[
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002965956373713,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 1,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9999950811293118,
+  "threshold": 0.5019222474553271,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 1,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002748777299002,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 1,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.21906214885254086,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.40304937242297467,
+  "threshold": 0.5247722889017149,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 2,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.12540392919932636,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.34766912232146346,
+  "threshold": 0.52326233456968,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 2,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5004307823725141,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 2,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002150667044115,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 3,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5003647018864646,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 3,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002437797625188,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 3,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.40148344591256696,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5042661244218546,
+  "threshold": 0.5458893976661234,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 4,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.07259682533927257,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5015874684610255,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 4,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.2974119618648437,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.8849757278570183,
+  "threshold": 0.5556033216440159,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 4,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5004547050340961,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 5,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002603026052649,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 5,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.08941437197309662,
+  "bias": [
+   0.0,
+   0.008568196006597384
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "platt",
+  "discount": 0.28770893738840736,
+  "threshold": 0.5066434763068437,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 5,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002300572978661,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 6,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5003582508152997,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 6,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.045894566591526714,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.957448155060054,
+  "threshold": 0.5077814620581396,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 6,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.1712043296685881,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.7562727873184587,
+  "threshold": 0.5257080558494894,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 7,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.02614063329267476,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9999950811293118,
+  "threshold": 0.5054213131351778,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 7,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002251046286889,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 7,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5004851600614839,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 8,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9999950811293118,
+  "threshold": 0.5020569615944578,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 8,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002385257681438,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 8,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002249761621463,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 9,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.011611422054991922,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002356105682995,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 9,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002159686666185,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 9,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5002110366521603,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 10,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.14286207444106885,
+  "threshold": 0.5003258626363074,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 10,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.6077863391044777,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.3690530269779746,
+  "threshold": 0.5607299574943132,
+  "maximum": 7,
+  "condition": "ds_inner",
+  "subject": 10,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "broad",
+  "channels": [
+   "D7",
+   "D10",
+   "D23",
+   "D26",
+   "C21",
+   "A1",
+   "B29",
+   "B16"
+  ],
+  "decoder": "lda"
+ }
+]

@@ -1,0 +1,45 @@
+{
+ "command": [
+  "/Users/arjun/Documents/mitthink/src/evidence/run.py",
+  "personalised",
+  "--only",
+  "bcic"
+ ],
+ "git_commit": "9851ee50f64c648f6f1f2df8c58c3f5f3d114be7",
+ "code_sha256": "024dd4586f1e6fe961c8938248094454f27df2ab29f6aed60c85184edc998c4c",
+ "uncommitted": [
+  "M src/evidence/figures.py",
+  "?? src/neurofeedback/",
+  "?? src/preprocessing/unified_checks.py",
+  "?? src/preprocessing/unified_figures.py",
+  "?? src/streaming/"
+ ],
+ "shuffles": 0,
+ "device": "cpu",
+ "seed": "numpy default_rng([subject, repeat]) for shuffles; no other randomness in the fit",
+ "cue_groups_left_out_per_subject": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  0,
+  0,
+  0,
+  0
+ ],
+ "window_samples": 128,
+ "step_samples": 32,
+ "packages": {
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "pandas": "3.1.2"
+ }
+}

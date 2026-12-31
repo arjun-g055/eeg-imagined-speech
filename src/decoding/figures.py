@@ -22,6 +22,9 @@ BLUE, ORANGE, GREY = "#257de0", "#f47230", "#a3a3a3"  # palette slots 1 and 2, c
 TITLE = {"ds_inner": "ds003626, silent speech", "bcic": "nm000113, imagined speech", "agu_trad": "nm000174, traditional",
          "agu_game": "nm000174, game"}  # fmt: skip
 ARM = {"fixed": "fixed", "conventional": "conven-\ntional", "peak": "peak", "stability": "stability", "cross_subject": "cross-\nsubject"}
+LIMITS = ("Limits for all figures: each data set has a cue that carries the word, so no score shows silent speech by itself. In nm000113 the time "
+          "order of the cues is unknown, so slow drift is not excluded (plan, amendment 2). In nm000174 all people had one word order "
+          "(plan, amendment 1).\n\n")
 Y = "Balanced accuracy (%)"
 KEY = "Grey: participants. Blue: mean with 95 % bootstrap interval over participants. Dashed line: chance."
 
@@ -37,7 +40,7 @@ def joined(kind):
     return pd.concat(map(pd.read_csv, paths))
 
 
-def panels(present, width=7.2, height=2.6, **kw):
+def panels(present, width=8.4, height=2.6, **kw):
     names = [c for c in CONDITIONS if c in set(present)]
     fig, axes = plt.subplots(1, len(names), figsize=(width, height), sharey=True, squeeze=False, **kw)
     for ax, c in zip(axes[0], names):
@@ -118,7 +121,7 @@ def scalp(values, names, xyz, ax, cmap, low, high):
     ok = np.isfinite(xyz).all(1)
     info = mne.create_info([n for n, k in zip(names, ok) if k], 128, "eeg")
     info.set_montage(mne.channels.make_dig_montage({n: p for n, p, k in zip(names, xyz, ok) if k}, coord_frame="head"))
-    return mne.viz.plot_topomap(np.asarray(values)[ok], info, axes=ax, show=False, cmap=cmap, vlim=(low, high), contours=0, sensors="k.")[0]
+    return mne.viz.plot_topomap(np.asarray(values)[ok], info, axes=ax, show=False, cmap=cmap, vlim=(low, high), contours=0, sensors="k,", extrapolate="head")[0]
 
 
 def electrodes():
@@ -245,19 +248,19 @@ def decoders():
 def ablation():
     t = table("per_subject.csv")
     fig, axes = panels(t.condition)
-    label = {"stability": "full\nscore", "no_sd": "no SD\nterm", "no_cost": "no cost\nterm", "no_electrodes": "no elec-\ntrode term", "peak": "mean\nonly"}
+    label = {"stability": "full\nscore", "no_sd": "no\nSD", "no_cost": "no\ncost", "no_electrodes": "no\nelec.", "peak": "mean\nonly"}
     for c, ax in axes:
         strip(ax, [column(t[t.condition == c], "arm", a) for a in label], label.values())
-    return fig, f"Ablation of the stability score: one term removed at a time; `mean only` is arm `peak`. Held-out data. {KEY}"
+    return fig, f"Ablation of the stability score: one term (SD, calibration cost, electrode count) removed at a time; `mean only` is arm `peak`. Held-out data. {KEY}"
 
 
-CONTROL = {"control": "before\nword", "position": "trial\nposition", "eog": "eye\nchannels", "emg": "mouth\nmuscle", "frontal": "frontal", "temporal": "temporal"}
+CONTROL = {"control": "before\nword", "position": "trial\nposition", "eog": "eye\nchan.", "emg": "mouth\nEMG", "frontal": "fron-\ntal", "temporal": "tem-\nporal"}
 
 
 def controls():
     t, real, d = table("controls_per_subject.csv"), table("per_subject.csv"), table("control_differences.csv")
     names = [c for c in CONDITIONS if c in set(t.condition)]
-    fig, axes = plt.subplots(2, len(names), figsize=(9, 5), sharey="row", squeeze=False)
+    fig, axes = plt.subplots(2, len(names), figsize=(9.6, 5), sharey="row", squeeze=False)
     for j, c in enumerate(names):
         g = t[(t.condition == c) & (t.arm == "stability")]
         have = [k for k in ("temporal", "frontal", "control", "position", "eog", "emg") if k in set(g.control)]
@@ -285,7 +288,7 @@ def nulls():
             t = pd.read_csv(p).rename(columns={"shift": "shuffle"})
             frames.append(t.groupby(["condition", "arm", "shuffle"]).score.mean().reset_index().assign(kind=kind))
     t = pd.concat(frames)
-    fig, axes = panels(t.condition, 7.6)
+    fig, axes = panels(t.condition)
     for c, ax in axes:
         for x, arm in enumerate(("fixed", "peak", "stability")):
             for kind, dx, color, marker in (("shuffled", -0.17, GREY, "o"), ("shift", 0.17, ORANGE, "D")):
@@ -341,7 +344,7 @@ def main():
         plt.close(fig)
         captions.append(f"**{make.__name__}.png** {caption}\n")
     if len(sys.argv) == 1:
-        (FIGURES / "CAPTIONS.md").write_text("Research prototype. Not a medical device.\n\n" + "\n".join(captions))
+        (FIGURES / "CAPTIONS.md").write_text("Research prototype. Not a medical device.\n\n" + LIMITS + "\n".join(captions))
 
 
 if __name__ == "__main__":

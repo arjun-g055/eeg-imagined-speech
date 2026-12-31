@@ -1,0 +1,48 @@
+{
+ "seed": 0,
+ "shuffles": 100,
+ "git_commit": "3436812bb64a1c079572b35dd5b1cd4dce100d11",
+ "note": "phase 2 files were not committed when this ran",
+ "device": "cpu",
+ "machine": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+ "python": "3.13.18",
+ "numpy": "2.6.0",
+ "scipy": "1.18.1",
+ "scikit-learn": "1.10.0",
+ "pyriemann": "0.12",
+ "pandas": "3.1.2",
+ "sfreq": 128,
+ "bands": {
+  "delta": [
+   1,
+   4
+  ],
+  "theta": [
+   4,
+   8
+  ],
+  "alpha": [
+   8,
+   13
+  ],
+  "beta": [
+   13,
+   30
+  ],
+  "gamma": [
+   30,
+   40
+  ],
+  "broad": [
+   4,
+   40
+  ]
+ },
+ "electrode_choices": [
+  4,
+  8,
+  16,
+  "all",
+  "fixed8"
+ ]
+}

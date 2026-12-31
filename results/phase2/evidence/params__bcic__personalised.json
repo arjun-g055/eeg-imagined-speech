@@ -1,0 +1,3575 @@
+[
+ {
+  "slope": 0.5535091830503343,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.41624905370969717,
+  "threshold": 0.6564740049908911,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 1,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "gamma",
+  "channels": [
+   "FC1",
+   "FC5",
+   "FC3",
+   "FT7",
+   "C3",
+   "T7",
+   "C5",
+   "C1",
+   "FT8",
+   "FC4",
+   "FC2",
+   "AF8",
+   "Fz",
+   "F4",
+   "F6",
+   "F2"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 1.006627498215588,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.44175366146110223,
+  "threshold": 0.6839584798918572,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 1,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "gamma",
+  "channels": [
+   "FC4",
+   "FC6",
+   "FT8",
+   "F6"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.24583475690556897,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.36721017078318696,
+  "threshold": 0.5685071355863102,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 1,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   3
+  ],
+  "band": "gamma",
+  "channels": [
+   "FC5",
+   "FC3",
+   "C3",
+   "FC1"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.4324995799819832,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.34868438028811816,
+  "threshold": 0.6565670210935942,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 1,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   0,
+   3
+  ],
+  "band": "gamma",
+  "channels": [
+   "FC5",
+   "FC3",
+   "C3",
+   "C5",
+   "AF8",
+   "FC6",
+   "T7",
+   "F4"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.7081950827705196,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.6957524067433855,
+  "threshold": 0.6575829532219271,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 1,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   1,
+   4
+  ],
+  "band": "delta",
+  "channels": [
+   "C2",
+   "Cz",
+   "C4",
+   "FC2"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.265920058728936,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9999961145088642,
+  "threshold": 0.5196009878704544,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 2,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   4
+  ],
+  "band": "delta",
+  "channels": [
+   "F7",
+   "O2",
+   "AF7",
+   "AF8"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.33913803724914426,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5899815415260208,
+  "threshold": 0.5758415858190868,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 2,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "gamma",
+  "channels": [
+   "AF4",
+   "FT9",
+   "Fz",
+   "T7",
+   "F8",
+   "PO10",
+   "CP6",
+   "FT7",
+   "C5",
+   "C2",
+   "O2",
+   "T8",
+   "FC3",
+   "Cz",
+   "F3",
+   "C6"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.18679581726406336,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5906462038315613,
+  "threshold": 0.5562265569157057,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 2,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   3
+  ],
+  "band": "beta",
+  "channels": [
+   "FT10",
+   "AF8",
+   "Fp2",
+   "TP10",
+   "FT9",
+   "T7",
+   "TP9",
+   "F4",
+   "F6",
+   "F8",
+   "CP2",
+   "P2",
+   "PO10",
+   "TP8",
+   "Pz",
+   "AF4",
+   "FT7",
+   "CPz",
+   "T8",
+   "Fp1",
+   "TP7",
+   "FT8",
+   "F2",
+   "PO9",
+   "C4",
+   "C1",
+   "CP4",
+   "Fz",
+   "C3",
+   "P4",
+   "CP6",
+   "F3",
+   "FC3",
+   "F5",
+   "F1",
+   "CP3",
+   "Cz",
+   "P8",
+   "C6",
+   "Oz",
+   "P6",
+   "O2",
+   "AF3",
+   "FC6",
+   "POz",
+   "AF7",
+   "PO4",
+   "C2",
+   "P1",
+   "FC1",
+   "P5",
+   "PO8",
+   "CP5",
+   "PO7",
+   "F7",
+   "FC2",
+   "P7",
+   "CP1",
+   "FC5",
+   "P3",
+   "PO3",
+   "O1",
+   "C5",
+   "FC4"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.49453030904485856,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.810974777381214,
+  "threshold": 0.5893265479737861,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 2,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   0,
+   3
+  ],
+  "band": "gamma",
+  "channels": [
+   "FT7",
+   "FC6",
+   "T8",
+   "F5",
+   "F3",
+   "AF4",
+   "F8",
+   "FT10"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.41579484752527324,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5898461518208139,
+  "threshold": 0.6283294008643769,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 2,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "gamma",
+  "channels": [
+   "AF4",
+   "FT9",
+   "Fp1",
+   "Fp2",
+   "T7",
+   "FT7",
+   "AF8",
+   "AF7",
+   "Fz",
+   "C5",
+   "CP6",
+   "FT10",
+   "TP7",
+   "F8",
+   "FC6",
+   "C6"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.38460350760592554,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.46050644113199046,
+  "threshold": 0.5877063008805733,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 3,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   1,
+   4
+  ],
+  "band": "gamma",
+  "channels": [
+   "FC6",
+   "O2",
+   "PO8",
+   "Oz",
+   "O1",
+   "PO7",
+   "PO10",
+   "PO9",
+   "F4",
+   "C4",
+   "TP10",
+   "FC2",
+   "FC4",
+   "POz",
+   "C6",
+   "PO3"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.7366473181643304,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9999961145088642,
+  "threshold": 0.6648298226919848,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 3,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   1,
+   4
+  ],
+  "band": "theta",
+  "channels": [
+   "Oz",
+   "O2",
+   "PO10",
+   "PO4"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.3564404498818458,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.37774912809131195,
+  "threshold": 0.5585969903198946,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 3,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   3
+  ],
+  "band": "gamma",
+  "channels": [
+   "C3",
+   "C5",
+   "CP3",
+   "FC3"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.5817757202675286,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.590301210405847,
+  "threshold": 0.7056264486532969,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 3,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   1,
+   4
+  ],
+  "band": "gamma",
+  "channels": [
+   "O2",
+   "Oz",
+   "O1",
+   "PO7",
+   "PO8",
+   "POz",
+   "PO3",
+   "FC6",
+   "TP10",
+   "PO9",
+   "C4",
+   "P1",
+   "PO10",
+   "F4",
+   "PO4",
+   "P3"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.32667179274060537,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.6066808903654907,
+  "threshold": 0.7887901224009711,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 3,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   2,
+   3
+  ],
+  "band": "beta",
+  "channels": [
+   "FT10",
+   "F8",
+   "TP10",
+   "F6",
+   "AF8",
+   "F4",
+   "FT8",
+   "P8",
+   "C4",
+   "AF4",
+   "Fp2",
+   "P6",
+   "T7",
+   "T8",
+   "C6",
+   "C5",
+   "TP7",
+   "FC3",
+   "FC1",
+   "F3",
+   "TP9",
+   "AF3",
+   "P5",
+   "CP6",
+   "FC2",
+   "TP8",
+   "C3",
+   "CP3",
+   "P7",
+   "FC4",
+   "CP1",
+   "CP2",
+   "PO4",
+   "P4",
+   "PO9",
+   "C1",
+   "F1",
+   "P2",
+   "FT7",
+   "FC6",
+   "Oz",
+   "PO3",
+   "F2",
+   "P1",
+   "FC5",
+   "O2",
+   "P3",
+   "F7",
+   "Fz",
+   "C2",
+   "Fp1",
+   "POz",
+   "PO7",
+   "PO10",
+   "Cz",
+   "AF7",
+   "F5",
+   "CPz",
+   "PO8",
+   "O1",
+   "CP5",
+   "FT9",
+   "CP4",
+   "Pz"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.22802257018858932,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9038371714412812,
+  "threshold": 0.5547551307845782,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 4,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "broad",
+  "channels": [
+   "FC3",
+   "Fz",
+   "FC5",
+   "P8",
+   "CP4",
+   "TP7",
+   "CP6",
+   "P7",
+   "C3",
+   "PO10",
+   "F1",
+   "P4",
+   "Cz",
+   "P6",
+   "C6",
+   "TP10"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.45574691172063875,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.4427431291735363,
+  "threshold": 0.6886156625834534,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 4,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   3,
+   4
+  ],
+  "band": "gamma",
+  "channels": [
+   "Fp2",
+   "PO10",
+   "TP10",
+   "O2",
+   "PO8",
+   "C5",
+   "FC5",
+   "FC1",
+   "P8",
+   "C3",
+   "T7",
+   "FT8",
+   "PO9",
+   "FC3",
+   "AF4",
+   "Fz"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.41170839672619236,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.46138270666132525,
+  "threshold": 0.6269411989988382,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 4,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   2,
+   4
+  ],
+  "band": "beta",
+  "channels": [
+   "FC6",
+   "F6",
+   "T8",
+   "F4",
+   "FT8",
+   "F8",
+   "C6",
+   "FC4",
+   "Fp2",
+   "CP6",
+   "FC2",
+   "F2",
+   "FT10",
+   "C4",
+   "F5",
+   "AF7"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.29842126989428736,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.8014162456116851,
+  "threshold": 0.6265354933631468,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 4,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "alpha",
+  "channels": [
+   "CP1",
+   "C1",
+   "P1",
+   "Pz",
+   "CPz",
+   "Cz",
+   "P3",
+   "FC4",
+   "CP3",
+   "P5",
+   "PO3",
+   "CP2",
+   "P2",
+   "CP5",
+   "P7",
+   "C3",
+   "FC2",
+   "PO7",
+   "TP7",
+   "POz",
+   "FC6",
+   "T7",
+   "C2",
+   "TP9",
+   "C4",
+   "FC1",
+   "C5",
+   "O1",
+   "P8",
+   "CP4",
+   "Oz",
+   "PO10",
+   "PO9",
+   "O2",
+   "PO8",
+   "F4",
+   "PO4",
+   "P4",
+   "C6",
+   "CP6",
+   "P6",
+   "TP10",
+   "F6",
+   "T8",
+   "Fz",
+   "TP8",
+   "F2",
+   "FT9",
+   "FC5",
+   "FT8",
+   "F8",
+   "F7",
+   "FT7",
+   "AF4",
+   "FT10",
+   "Fp1",
+   "Fp2",
+   "AF3",
+   "AF8",
+   "FC3",
+   "AF7",
+   "F1",
+   "F5",
+   "F3"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.669351846225945,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.4976015827567413,
+  "threshold": 0.7014948087750539,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 4,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   2,
+   4
+  ],
+  "band": "broad",
+  "channels": [
+   "FC6",
+   "Cz",
+   "T8",
+   "P5",
+   "Fz",
+   "P7",
+   "PO7",
+   "PO3"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.1979008577412333,
+  "bias": [
+   0.0,
+   0.060676807393765755
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "platt",
+  "discount": 0.6001869842284294,
+  "threshold": 0.5639728029893131,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 5,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   3
+  ],
+  "band": "gamma",
+  "channels": [
+   "C6",
+   "PO10",
+   "C4",
+   "FC6",
+   "FC4",
+   "FT8",
+   "FC2",
+   "C2",
+   "T8",
+   "F2",
+   "TP7",
+   "FT10",
+   "TP9",
+   "CP6",
+   "F1",
+   "C3"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.8512838900307843,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9999961145088642,
+  "threshold": 0.6373458324172198,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 5,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   2,
+   4
+  ],
+  "band": "theta",
+  "channels": [
+   "P6",
+   "O2",
+   "PO8",
+   "P4"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.7828245754487974,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.8808743374901635,
+  "threshold": 0.6510721413875425,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 5,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   2,
+   4
+  ],
+  "band": "theta",
+  "channels": [
+   "P5",
+   "PO7",
+   "O1",
+   "P7"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.21474009637539757,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.6194062256104005,
+  "threshold": 0.60806187734009,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 5,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   1,
+   3
+  ],
+  "band": "beta",
+  "channels": [
+   "F4",
+   "FC5",
+   "F6",
+   "F5",
+   "P4",
+   "CP4",
+   "PO3",
+   "P6",
+   "CP2",
+   "CP5",
+   "AF3",
+   "P2",
+   "O1",
+   "AF7",
+   "F2",
+   "POz",
+   "PO4",
+   "T8",
+   "Oz",
+   "PO7",
+   "FC6",
+   "P5",
+   "P3",
+   "P1",
+   "FT10",
+   "FC4",
+   "Pz",
+   "Cz",
+   "CPz",
+   "C3",
+   "C6",
+   "C5",
+   "PO8",
+   "F7",
+   "O2",
+   "FC3",
+   "TP8",
+   "CP1",
+   "FT7",
+   "TP10",
+   "FC1",
+   "CP3",
+   "Fz",
+   "AF4",
+   "P7",
+   "FT9",
+   "P8",
+   "TP7",
+   "FC2",
+   "Fp1",
+   "F1",
+   "C4",
+   "CP6",
+   "C2",
+   "F3",
+   "PO10",
+   "F8",
+   "Fp2",
+   "TP9",
+   "PO9",
+   "C1",
+   "T7",
+   "FT8",
+   "AF8"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.49941027506408375,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9999961145088642,
+  "threshold": 0.5837509154390117,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 5,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   0,
+   4
+  ],
+  "band": "theta",
+  "channels": [
+   "CP3",
+   "PO9",
+   "Pz",
+   "P5"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.5111380223092152,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.4165196705551876,
+  "threshold": 0.5625225519494491,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 6,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "beta",
+  "channels": [
+   "TP7",
+   "T8",
+   "C5",
+   "C1"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.5919892367248748,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.4107708694581017,
+  "threshold": 0.5926645479771354,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 6,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "beta",
+  "channels": [
+   "TP7",
+   "C1",
+   "T8",
+   "Fp2",
+   "FT8",
+   "AF3",
+   "CP1",
+   "POz"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.4240395014909365,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.38271900346095217,
+  "threshold": 0.5628640703203287,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 6,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "gamma",
+  "channels": [
+   "TP7",
+   "F6",
+   "T8",
+   "Fp2",
+   "C3",
+   "C4",
+   "FT8",
+   "T7"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.247865547425303,
+  "bias": [
+   0.0,
+   -0.05687583433803288
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "platt",
+  "discount": 0.4202215239677659,
+  "threshold": 0.5315110415390932,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 6,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "beta",
+  "channels": [
+   "TP7",
+   "C5",
+   "Fp2",
+   "CP1"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.34598904283887955,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.7159964180441754,
+  "threshold": 0.6415990183849403,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 6,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "broad",
+  "channels": [
+   "FC2",
+   "C2",
+   "C3",
+   "FC4",
+   "C4",
+   "F6",
+   "Fp2",
+   "FT8",
+   "C1",
+   "CP2",
+   "Fz",
+   "CP3",
+   "C6",
+   "FC6",
+   "CP1",
+   "CP4",
+   "CP5",
+   "F8",
+   "Pz",
+   "AF8",
+   "P1",
+   "CP6",
+   "F4",
+   "P2",
+   "P3",
+   "CPz",
+   "T7",
+   "TP8",
+   "F2",
+   "P5",
+   "T8",
+   "AF4",
+   "PO3",
+   "P8",
+   "P4",
+   "PO7",
+   "POz",
+   "AF3",
+   "TP7",
+   "P6",
+   "P7",
+   "FC1",
+   "PO8",
+   "C5",
+   "Cz",
+   "PO4",
+   "FT10",
+   "FT9",
+   "O2",
+   "TP10",
+   "FT7",
+   "Oz",
+   "O1",
+   "TP9",
+   "PO10",
+   "PO9",
+   "FC3",
+   "F5",
+   "F3",
+   "FC5",
+   "AF7",
+   "F1",
+   "Fp1",
+   "F7"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.6558930416149812,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.3310245764703849,
+  "threshold": 0.5897174534634944,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 7,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "gamma",
+  "channels": [
+   "C6",
+   "T8",
+   "TP8",
+   "T7",
+   "TP10",
+   "P8",
+   "TP7",
+   "PO9"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.8894856322600285,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.3845351373566123,
+  "threshold": 0.6404166763387114,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 7,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   2,
+   3
+  ],
+  "band": "beta",
+  "channels": [
+   "T8",
+   "P6",
+   "TP8",
+   "P8"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.2654840894900287,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.623363840664891,
+  "threshold": 0.609596344403556,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 7,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   2,
+   4
+  ],
+  "band": "beta",
+  "channels": [
+   "C5",
+   "F3",
+   "Oz",
+   "F5",
+   "POz",
+   "O1",
+   "FC5",
+   "PO7",
+   "P5",
+   "AF7",
+   "PO3",
+   "FC6",
+   "F8",
+   "AF3",
+   "P3",
+   "Pz",
+   "O2",
+   "P1",
+   "PO9",
+   "P7",
+   "AF8",
+   "CP3",
+   "F7",
+   "PO4",
+   "F6",
+   "FC3",
+   "CP1",
+   "PO10",
+   "PO8",
+   "CP5",
+   "F1",
+   "CPz",
+   "Fp1",
+   "Fp2",
+   "F4",
+   "C3",
+   "P2",
+   "T8",
+   "FT7",
+   "P8",
+   "TP9",
+   "P6",
+   "FC1",
+   "Cz",
+   "TP10",
+   "P4",
+   "F2",
+   "Fz",
+   "TP7",
+   "C2",
+   "FT8",
+   "FT10",
+   "AF4",
+   "TP8",
+   "FT9",
+   "FC2",
+   "C4",
+   "CP2",
+   "T7",
+   "FC4",
+   "C1",
+   "CP6",
+   "CP4",
+   "C6"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.8379791470198119,
+  "bias": [
+   0.0,
+   0.1526906940467649
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "platt",
+  "discount": 0.37774680752510054,
+  "threshold": 0.582841095473214,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 7,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "beta",
+  "channels": [
+   "C6",
+   "T8",
+   "TP8",
+   "T7"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.7431918283347104,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.4963881190580783,
+  "threshold": 0.6711483907939876,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 7,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "delta",
+  "channels": [
+   "C1",
+   "F5",
+   "FT9",
+   "C5",
+   "FC5",
+   "CP5",
+   "TP10",
+   "F3"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.5719290899821061,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.7982522467649146,
+  "threshold": 0.6652460935685485,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 8,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   2,
+   4
+  ],
+  "band": "alpha",
+  "channels": [
+   "Pz",
+   "P1",
+   "CP1",
+   "C2",
+   "CPz",
+   "FC2",
+   "FC3",
+   "FC4"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.02043850299522349,
+  "bias": [
+   0.0,
+   0.0025910344220930535
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "platt",
+  "discount": 0.250003896615219,
+  "threshold": 0.5033536370733775,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 8,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "alpha",
+  "channels": [
+   "Fp1",
+   "CP1",
+   "P1",
+   "C1",
+   "AF7",
+   "FC2",
+   "PO3",
+   "FC1",
+   "CP3",
+   "Pz",
+   "C3",
+   "P3",
+   "POz",
+   "TP10",
+   "F8",
+   "FT7",
+   "C5",
+   "F7",
+   "P2",
+   "P4",
+   "PO4",
+   "F3",
+   "FC5",
+   "Cz",
+   "C2",
+   "F5",
+   "P6",
+   "TP9",
+   "F2",
+   "CP4",
+   "P7",
+   "CP5",
+   "CPz",
+   "PO9",
+   "FT10",
+   "PO8",
+   "Oz",
+   "F1",
+   "AF3",
+   "TP7",
+   "O2",
+   "O1",
+   "AF4",
+   "F4",
+   "FT9",
+   "T7",
+   "T8",
+   "PO7",
+   "FC4",
+   "Fz",
+   "CP2",
+   "TP8",
+   "C4",
+   "C6",
+   "CP6",
+   "FT8",
+   "AF8",
+   "PO10",
+   "P5",
+   "FC6",
+   "Fp2",
+   "P8",
+   "FC3",
+   "F6"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.15701045636897176,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.3347212639180331,
+  "threshold": 0.5608899949397939,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 8,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "broad",
+  "channels": [
+   "T8",
+   "F8",
+   "F5",
+   "F6",
+   "F4",
+   "AF8",
+   "FC6",
+   "FT8",
+   "C6",
+   "TP10",
+   "FC4",
+   "FC3",
+   "Fp2",
+   "F3",
+   "FT10",
+   "FC5",
+   "Fp1",
+   "FC1",
+   "TP9",
+   "AF7",
+   "F7",
+   "AF4",
+   "Oz",
+   "C4",
+   "F2",
+   "AF3",
+   "TP8",
+   "O2",
+   "PO10",
+   "C5",
+   "FT7",
+   "CP6",
+   "FC2",
+   "C1",
+   "P8",
+   "CP5",
+   "TP7",
+   "C3",
+   "FT9",
+   "O1",
+   "P7",
+   "Pz",
+   "P2",
+   "F1",
+   "P5",
+   "PO9",
+   "C2",
+   "P1",
+   "PO3",
+   "PO4",
+   "CP4",
+   "P4",
+   "CP3",
+   "T7",
+   "PO8",
+   "CP2",
+   "PO7",
+   "CP1",
+   "P3",
+   "Cz",
+   "POz",
+   "Fz",
+   "P6",
+   "CPz"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.16443399789693808,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9999961145088642,
+  "threshold": 0.6195102529472599,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 8,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "delta",
+  "channels": [
+   "PO7",
+   "C2",
+   "FC1",
+   "CP4",
+   "C4",
+   "PO9",
+   "FC5",
+   "O1",
+   "P8",
+   "P6",
+   "TP8",
+   "CP2",
+   "O2",
+   "Oz",
+   "PO8",
+   "PO10",
+   "C6",
+   "CP6",
+   "PO3",
+   "PO4",
+   "P7",
+   "P3",
+   "P5",
+   "C3",
+   "FT7",
+   "POz",
+   "T8",
+   "T7",
+   "C1",
+   "Pz",
+   "FT8",
+   "P2",
+   "P4",
+   "FC3",
+   "F3",
+   "TP10",
+   "P1",
+   "CP1",
+   "F4",
+   "FC4",
+   "F1",
+   "FT10",
+   "F5",
+   "C5",
+   "AF3",
+   "Cz",
+   "AF4",
+   "FT9",
+   "CP3",
+   "F2",
+   "TP9",
+   "Fp1",
+   "FC2",
+   "TP7",
+   "Fp2",
+   "AF7",
+   "F6",
+   "CPz",
+   "Fz",
+   "F8",
+   "AF8",
+   "F7",
+   "FC6",
+   "CP5"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.4498701484543031,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.390307765040238,
+  "threshold": 0.5786751573305559,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 8,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "beta",
+  "channels": [
+   "T8",
+   "O1",
+   "AF8",
+   "AF3",
+   "F4",
+   "Fp2",
+   "F8",
+   "FC5"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.6499821352869338,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5758243849319384,
+  "threshold": 0.664268423454601,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 9,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   4
+  ],
+  "band": "alpha",
+  "channels": [
+   "AF7",
+   "F5",
+   "Fp1",
+   "F7",
+   "Fp2",
+   "AF4",
+   "AF3",
+   "F3",
+   "TP7",
+   "FT7",
+   "AF8",
+   "F1",
+   "PO10",
+   "PO9",
+   "O2",
+   "PO8"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.055867597764704666,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9999961145088642,
+  "threshold": 0.5093927031913695,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 9,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "delta",
+  "channels": [
+   "FT7",
+   "FC5",
+   "FC6",
+   "FC1",
+   "FT8",
+   "TP8",
+   "P8",
+   "FT9",
+   "F8",
+   "TP10",
+   "PO10",
+   "PO8",
+   "FC4",
+   "PO7",
+   "T8",
+   "CP6"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.36852915819784354,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.38779758422480104,
+  "threshold": 0.5701367289454204,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 9,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "broad",
+  "channels": [
+   "FT7",
+   "AF3",
+   "F1",
+   "F2",
+   "Fz",
+   "F3",
+   "F7",
+   "T7",
+   "TP7",
+   "TP8",
+   "AF8",
+   "F5",
+   "F8",
+   "C5",
+   "TP10",
+   "FC3"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.18793320198518798,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.44279409476022896,
+  "threshold": 0.6068635875538692,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 9,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "gamma",
+  "channels": [
+   "TP10",
+   "FC4",
+   "FC6",
+   "FT7",
+   "C6",
+   "FC2",
+   "Fz",
+   "CP5",
+   "O1",
+   "TP7",
+   "FT8",
+   "C4",
+   "TP8",
+   "F1",
+   "C5",
+   "Oz",
+   "T7",
+   "Fp1",
+   "F8",
+   "F3",
+   "PO9",
+   "AF3",
+   "FT10",
+   "O2",
+   "CP6",
+   "F2",
+   "PO10",
+   "PO8",
+   "PO7",
+   "P4",
+   "C2",
+   "CPz",
+   "PO3",
+   "Pz",
+   "P8",
+   "P2",
+   "TP9",
+   "P5",
+   "POz",
+   "PO4",
+   "F4",
+   "Cz",
+   "FC3",
+   "C3",
+   "F6",
+   "P3",
+   "CP2",
+   "F5",
+   "T8",
+   "CP4",
+   "FC5",
+   "AF8",
+   "FC1",
+   "AF7",
+   "F7",
+   "CP3",
+   "P1",
+   "FT9",
+   "C1",
+   "P7",
+   "P6",
+   "AF4",
+   "Fp2",
+   "CP1"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.5335668365815611,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.42472088729427887,
+  "threshold": 0.5857813147757958,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 9,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "broad",
+  "channels": [
+   "FT7",
+   "TP7",
+   "C5",
+   "F7"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.2530555233737887,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.6721357663962622,
+  "threshold": 0.5510102382196709,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 10,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   3,
+   4
+  ],
+  "band": "beta",
+  "channels": [
+   "AF3",
+   "Fp1",
+   "C3",
+   "F8",
+   "AF7",
+   "AF8",
+   "C1",
+   "C4",
+   "CP3",
+   "Cz",
+   "TP8",
+   "Fp2",
+   "F3",
+   "FC5",
+   "FC6",
+   "F4"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.7581666212925148,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5784234897792441,
+  "threshold": 0.6250569843487392,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 10,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   3,
+   4
+  ],
+  "band": "alpha",
+  "channels": [
+   "AF7",
+   "Fp1",
+   "AF3",
+   "F3"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.6406622692775915,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5145484530766345,
+  "threshold": 0.7010195990549299,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 10,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   3
+  ],
+  "band": "gamma",
+  "channels": [
+   "AF8",
+   "C5",
+   "Fp1",
+   "Fp2",
+   "C3",
+   "F8",
+   "AF3",
+   "FC5",
+   "AF4",
+   "C4",
+   "CP3",
+   "F3",
+   "F4",
+   "TP8",
+   "AF7",
+   "F6"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.2683343611923485,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9999961145088642,
+  "threshold": 0.6850546200928469,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 10,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   3,
+   4
+  ],
+  "band": "beta",
+  "channels": [
+   "Fp1",
+   "AF3",
+   "AF8",
+   "F8",
+   "Fp2",
+   "AF7",
+   "F3",
+   "C4",
+   "F1",
+   "AF4",
+   "F4",
+   "C6",
+   "C3",
+   "TP9",
+   "F2",
+   "FC5",
+   "FT8",
+   "F6",
+   "PO10",
+   "F7",
+   "F5",
+   "TP10",
+   "TP8",
+   "C1",
+   "P8",
+   "TP7",
+   "CP3",
+   "C5",
+   "P6",
+   "C2",
+   "FC6",
+   "CP4",
+   "PO9",
+   "PO4",
+   "T7",
+   "CP5",
+   "P2",
+   "Pz",
+   "PO7",
+   "CP6",
+   "PO3",
+   "P7",
+   "POz",
+   "Fz",
+   "PO8",
+   "FC3",
+   "O1",
+   "P4",
+   "Cz",
+   "T8",
+   "Oz",
+   "CP1",
+   "FT10",
+   "P1",
+   "P5",
+   "FC1",
+   "O2",
+   "CPz",
+   "P3",
+   "FC2",
+   "FT7",
+   "FT9",
+   "CP2",
+   "FC4"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.01,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9999961145088642,
+  "threshold": 0.5024411529364404,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 10,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   0,
+   4
+  ],
+  "band": "broad",
+  "channels": [
+   "TP7",
+   "F3",
+   "FC1",
+   "F7",
+   "T7",
+   "AF3",
+   "C5",
+   "F4",
+   "PO8",
+   "F5",
+   "AF7",
+   "F8",
+   "FC3",
+   "P7",
+   "PO7",
+   "PO10"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.14744925021069782,
+  "bias": [
+   0.0,
+   -0.08224994374537622
+  ],
+  "prior": [
+   0.5333333333333333,
+   0.4666666666666667
+  ],
+  "calibration": "platt",
+  "discount": 0.5631117802984333,
+  "threshold": 0.5685416928257856,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 11,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   3,
+   4
+  ],
+  "band": "beta",
+  "channels": [
+   "F5",
+   "F7",
+   "F3",
+   "FC5",
+   "AF3",
+   "F4",
+   "F6",
+   "Fz",
+   "FT7",
+   "FC3",
+   "FC1",
+   "Fp2",
+   "Cz",
+   "P1",
+   "AF4",
+   "CP1",
+   "Pz",
+   "CP2",
+   "F2",
+   "O1",
+   "PO7",
+   "PO3",
+   "P2",
+   "C6",
+   "CP4",
+   "C4",
+   "P3",
+   "P5",
+   "CP6",
+   "POz",
+   "PO9",
+   "AF8",
+   "PO10",
+   "O2",
+   "PO8",
+   "FC4",
+   "FT9",
+   "C1",
+   "P8",
+   "TP8",
+   "CP3",
+   "CPz",
+   "Fp1",
+   "T8",
+   "P4",
+   "P6",
+   "TP9",
+   "PO4",
+   "P7",
+   "FC6",
+   "CP5",
+   "AF7",
+   "C3",
+   "C5",
+   "T7",
+   "TP10",
+   "FT10",
+   "F1",
+   "Oz",
+   "FT8",
+   "TP7",
+   "FC2",
+   "F8",
+   "C2"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.3067774428999513,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5333333333333333,
+   0.4666666666666667
+  ],
+  "calibration": "temperature",
+  "discount": 0.5879829735520898,
+  "threshold": 0.6575508369286306,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 11,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   3,
+   4
+  ],
+  "band": "gamma",
+  "channels": [
+   "O2",
+   "F3",
+   "F7",
+   "F5",
+   "AF3",
+   "FC3",
+   "FC5",
+   "FT7",
+   "Cz",
+   "PO10",
+   "Oz",
+   "FC1",
+   "C2",
+   "AF7",
+   "PO8",
+   "PO4",
+   "FT9",
+   "CPz",
+   "TP10",
+   "F8",
+   "PO3",
+   "Fp1",
+   "Pz",
+   "CP1",
+   "F1",
+   "P4",
+   "P6",
+   "TP9",
+   "FT8",
+   "P7",
+   "P1",
+   "P8",
+   "F6",
+   "TP7",
+   "P2",
+   "FC6",
+   "POz",
+   "Fp2",
+   "F4",
+   "C6",
+   "C3",
+   "FC2",
+   "TP8",
+   "FC4",
+   "O1",
+   "T7",
+   "CP2",
+   "F2",
+   "Fz",
+   "PO9",
+   "FT10",
+   "P3",
+   "CP3",
+   "CP5",
+   "T8",
+   "C1",
+   "CP6",
+   "PO7",
+   "P5",
+   "AF4",
+   "C4",
+   "AF8",
+   "C5",
+   "CP4"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.38613947637226276,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.4921297230621193,
+  "threshold": 0.5402737949788871,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 11,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   3
+  ],
+  "band": "beta",
+  "channels": [
+   "Fp2",
+   "T7",
+   "FC1",
+   "AF8"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.07696080250217863,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5161290322580645,
+   0.4838709677419355
+  ],
+  "calibration": "temperature",
+  "discount": 0.45262545921357494,
+  "threshold": 0.5362114414978546,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 11,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   3,
+   4
+  ],
+  "band": "gamma",
+  "channels": [
+   "Cz",
+   "O2",
+   "C2",
+   "CPz",
+   "PO10",
+   "AF3",
+   "Oz",
+   "C5",
+   "FC3",
+   "CP1",
+   "F3",
+   "F4",
+   "PO8",
+   "CP3",
+   "PO3",
+   "T7",
+   "P5",
+   "Pz",
+   "AF4",
+   "F6",
+   "F1",
+   "CP2",
+   "F5",
+   "FC1",
+   "CP5",
+   "P1",
+   "C3",
+   "PO7",
+   "PO9",
+   "FC5",
+   "F7",
+   "FC6",
+   "P4",
+   "Fz",
+   "TP9",
+   "P3",
+   "AF8",
+   "PO4",
+   "T8",
+   "FT7",
+   "FC2",
+   "C1",
+   "FT9",
+   "O1",
+   "AF7",
+   "P6",
+   "P8",
+   "Fp2",
+   "F2",
+   "TP10",
+   "FT10",
+   "C6",
+   "CP4",
+   "TP8",
+   "F8",
+   "FC4",
+   "FT8",
+   "Fp1",
+   "CP6",
+   "C4",
+   "P2",
+   "POz",
+   "P7",
+   "TP7"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.3981969116890285,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.3598498982655267,
+  "threshold": 0.5415839303805948,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 11,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "beta",
+  "channels": [
+   "F7",
+   "F5",
+   "FT7",
+   "FC5"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.5090984633090698,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.42390487415986294,
+  "threshold": 0.6134348064920302,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 12,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   1,
+   3
+  ],
+  "band": "delta",
+  "channels": [
+   "PO9",
+   "PO8",
+   "O1",
+   "TP9",
+   "PO7",
+   "Oz",
+   "PO3",
+   "TP10"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.512519272066793,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5195320837614846,
+  "threshold": 0.6409938982154395,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 12,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   1,
+   3
+  ],
+  "band": "delta",
+  "channels": [
+   "PO9",
+   "PO8",
+   "TP9",
+   "O1",
+   "PO7",
+   "TP10",
+   "Oz",
+   "P7",
+   "PO3",
+   "O2",
+   "PO10",
+   "P5",
+   "POz",
+   "P3",
+   "P8",
+   "TP7"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.4144418136204251,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.4224049279893334,
+  "threshold": 0.5931003238034497,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 12,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   1,
+   3
+  ],
+  "band": "delta",
+  "channels": [
+   "PO9",
+   "PO8",
+   "TP9",
+   "TP10",
+   "O1",
+   "Oz",
+   "P7",
+   "PO7"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.4490673481164559,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.4147435692873096,
+  "threshold": 0.6594015905727998,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 12,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   1,
+   3
+  ],
+  "band": "delta",
+  "channels": [
+   "PO9",
+   "PO8",
+   "O1",
+   "Oz",
+   "PO3",
+   "PO7",
+   "TP9",
+   "TP10",
+   "O2",
+   "P7",
+   "PO10",
+   "POz",
+   "P5",
+   "P3",
+   "P8",
+   "P1"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.3851869055211852,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5000098953255325,
+  "threshold": 0.7442820287612839,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 12,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "delta",
+  "channels": [
+   "PO9",
+   "PO8",
+   "TP10",
+   "TP9",
+   "PO7",
+   "O1",
+   "Oz",
+   "O2",
+   "PO10",
+   "P7",
+   "P8",
+   "P5",
+   "PO3",
+   "TP8",
+   "P6",
+   "TP7",
+   "POz",
+   "P3",
+   "PO4",
+   "P4",
+   "F8",
+   "P1",
+   "CP5",
+   "CP6",
+   "CP3",
+   "AF8",
+   "P2",
+   "F6",
+   "CP4",
+   "Pz",
+   "CP1",
+   "AF4",
+   "CP2",
+   "F7",
+   "Fz",
+   "Fp2",
+   "T8",
+   "CPz",
+   "Fp1",
+   "F2",
+   "AF3",
+   "C3",
+   "T7",
+   "F5",
+   "C1",
+   "AF7",
+   "FC1",
+   "F4",
+   "Cz",
+   "F3",
+   "F1",
+   "C5",
+   "C6",
+   "FT7",
+   "FC3",
+   "C2",
+   "C4",
+   "FT9",
+   "FC5",
+   "FC2",
+   "FT10",
+   "FC4",
+   "FC6",
+   "FT8"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.42681386303665164,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5417270598251875,
+  "threshold": 0.5818503462986536,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 13,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "beta",
+  "channels": [
+   "Fz",
+   "C1",
+   "Fp2",
+   "F2",
+   "AF3",
+   "F1",
+   "Cz",
+   "Fp1"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.5110961145128324,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5401175499675764,
+  "threshold": 0.5543627685101074,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 13,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   1,
+   3
+  ],
+  "band": "broad",
+  "channels": [
+   "F2",
+   "F3",
+   "Fz",
+   "F5"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.6287779916677668,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.4470985242483795,
+  "threshold": 0.6870015455155912,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 13,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   3,
+   4
+  ],
+  "band": "gamma",
+  "channels": [
+   "AF4",
+   "Fp2",
+   "F2",
+   "Fp1"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.34229661852549026,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.41795901341403097,
+  "threshold": 0.5526804314928041,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 13,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   1,
+   3
+  ],
+  "band": "beta",
+  "channels": [
+   "AF4",
+   "Fp2",
+   "AF3",
+   "F2"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.22124648834106544,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5937562128699253,
+  "threshold": 0.5779486345016981,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 13,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "broad",
+  "channels": [
+   "T8",
+   "AF8",
+   "FC3",
+   "FT7",
+   "P2",
+   "C1",
+   "P4",
+   "PO4",
+   "Pz",
+   "Fp1",
+   "POz",
+   "F1",
+   "FC5",
+   "FC6",
+   "P1",
+   "AF7",
+   "F3",
+   "FC1",
+   "O1",
+   "CP4",
+   "CP2",
+   "FT8",
+   "PO3",
+   "P6",
+   "Fz",
+   "C3",
+   "F5",
+   "CP6",
+   "F2",
+   "T7",
+   "F6",
+   "F4",
+   "P3",
+   "TP9",
+   "C6",
+   "FT10",
+   "FC4",
+   "C4",
+   "F8",
+   "TP8",
+   "FC2",
+   "C2",
+   "CP1",
+   "Oz",
+   "CPz",
+   "C5",
+   "Cz",
+   "FT9",
+   "CP5",
+   "PO9",
+   "PO8",
+   "P5",
+   "PO7",
+   "P8",
+   "CP3",
+   "AF4",
+   "AF3",
+   "TP7",
+   "O2",
+   "PO10",
+   "P7",
+   "TP10",
+   "Fp2",
+   "F7"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.6754489520297401,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.40581484680792135,
+  "threshold": 0.654498058659041,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 14,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   1,
+   3
+  ],
+  "band": "gamma",
+  "channels": [
+   "C6",
+   "C4",
+   "FC6",
+   "TP9",
+   "CP4",
+   "CP6",
+   "FC4",
+   "CP3"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.6715526057134276,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.3872073558193182,
+  "threshold": 0.5793747925072565,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 14,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "gamma",
+  "channels": [
+   "TP9",
+   "FT8",
+   "TP8",
+   "F8"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.6439148894809907,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.3470366494584776,
+  "threshold": 0.588057708404702,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 14,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   0,
+   4
+  ],
+  "band": "beta",
+  "channels": [
+   "FT7",
+   "AF7",
+   "AF3",
+   "Fp1"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.5216436995321092,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.47994661666893895,
+  "threshold": 0.5943614580429559,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 14,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "gamma",
+  "channels": [
+   "AF4",
+   "FC5",
+   "F5",
+   "C5",
+   "F7",
+   "AF3",
+   "T8",
+   "FT8"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.6807808687011397,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.4401853980557555,
+  "threshold": 0.6174684281996836,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 14,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "beta",
+  "channels": [
+   "FT7",
+   "Fp1",
+   "Fp2",
+   "FT8"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.6007670633659418,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5675981386781295,
+  "threshold": 0.6731676371248693,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 15,
+  "fold": 1,
+  "shuffle": 0,
+  "words": [
+   0,
+   2
+  ],
+  "band": "gamma",
+  "channels": [
+   "AF8",
+   "F5",
+   "AF7",
+   "Fp1",
+   "F7",
+   "FC5",
+   "T7",
+   "FT8",
+   "TP9",
+   "Fp2",
+   "P4",
+   "P8",
+   "PO4",
+   "PO8",
+   "P6",
+   "POz"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.4858622064422837,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.6309352351511386,
+  "threshold": 0.6154255689307485,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 15,
+  "fold": 2,
+  "shuffle": 0,
+  "words": [
+   0,
+   1
+  ],
+  "band": "alpha",
+  "channels": [
+   "F6",
+   "AF4",
+   "Fp2",
+   "F3",
+   "PO7",
+   "F1",
+   "F8",
+   "Fp1"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.49770797549354184,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.5336740359970789,
+  "threshold": 0.6356145047841361,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 15,
+  "fold": 3,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "gamma",
+  "channels": [
+   "F6",
+   "C5",
+   "AF8",
+   "AF7",
+   "TP9",
+   "P4",
+   "F5",
+   "P5",
+   "P2",
+   "PO8",
+   "PO10",
+   "P8",
+   "Fp1",
+   "P3",
+   "CP2",
+   "PO4"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.6668009316917533,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.9283872351330731,
+  "threshold": 0.6184667363121029,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 15,
+  "fold": 4,
+  "shuffle": 0,
+  "words": [
+   0,
+   3
+  ],
+  "band": "delta",
+  "channels": [
+   "FT8",
+   "AF3",
+   "AF4",
+   "Fz"
+  ],
+  "decoder": "lda"
+ },
+ {
+  "slope": 0.786998487880598,
+  "bias": [
+   0.0,
+   0.0
+  ],
+  "prior": [
+   0.5,
+   0.5
+  ],
+  "calibration": "temperature",
+  "discount": 0.6483373565599182,
+  "threshold": 0.6657448199235307,
+  "maximum": 4,
+  "condition": "bcic",
+  "subject": 15,
+  "fold": 5,
+  "shuffle": 0,
+  "words": [
+   1,
+   2
+  ],
+  "band": "gamma",
+  "channels": [
+   "C5",
+   "TP9",
+   "P4",
+   "P2"
+  ],
+  "decoder": "lda"
+ }
+]

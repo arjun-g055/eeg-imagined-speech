@@ -1,0 +1,33 @@
+condition,arm,n,mean,sd,ci_low,ci_high,min,max,inner_score,optimism,chance,shuffled_mean,shuffled_95,p_shuffle,limit
+agu_game,fixed,15,0.52556,0.06264,0.49667,0.55667,0.43333,0.65000,0.52278,-0.00278,0.50000,0.49821,0.52222,0.02970,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_game,conventional,15,0.48352,0.02948,0.46907,0.49778,0.43056,0.52500,0.49412,0.01060,0.50000,0.49997,0.51283,1.00000,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_game,peak,15,0.50111,0.08297,0.46333,0.54333,0.40000,0.71667,0.69917,0.19806,0.50000,0.50032,0.52561,0.51485,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_game,stability,15,0.52111,0.06740,0.48778,0.55333,0.41667,0.63333,0.68889,0.16778,0.50000,0.50014,0.52672,0.09901,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_game,no_sd,15,0.51556,0.09417,0.47000,0.56222,0.36667,0.71667,0.69472,0.17917,0.50000,0.50036,0.52450,0.17822,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_game,no_cost,15,0.51778,0.06885,0.48444,0.55111,0.40000,0.65000,0.69444,0.17667,0.50000,0.50176,0.52683,0.13861,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_game,no_electrodes,15,0.51778,0.07028,0.48444,0.55222,0.41667,0.63333,0.69028,0.17250,0.50000,0.50099,0.52667,0.13861,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_game,cross_subject,15,0.51111,0.04825,0.48778,0.53556,0.43333,0.63333,,,0.50000,,,,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_trad,fixed,15,0.55000,0.08238,0.50889,0.59111,0.41667,0.66667,0.53111,-0.01889,0.50000,0.50053,0.52889,0.01980,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_trad,conventional,15,0.52204,0.03669,0.50481,0.54056,0.47500,0.58333,0.52028,-0.00176,0.50000,0.49976,0.51250,0.01980,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_trad,peak,15,0.51556,0.06561,0.48333,0.54778,0.40000,0.63333,0.71861,0.20306,0.50000,0.50129,0.52561,0.21782,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_trad,stability,15,0.54333,0.08882,0.50108,0.58667,0.38333,0.68333,0.70000,0.15667,0.50000,0.50266,0.52672,0.00990,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_trad,no_sd,15,0.51444,0.06633,0.48222,0.54667,0.40000,0.63333,0.71306,0.19861,0.50000,0.50178,0.52889,0.27723,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_trad,no_cost,15,0.52778,0.08560,0.48667,0.56889,0.38333,0.65000,0.70750,0.17972,0.50000,0.50306,0.52556,0.04950,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_trad,no_electrodes,15,0.53889,0.08181,0.49889,0.57889,0.38333,0.68333,0.70056,0.16167,0.50000,0.50279,0.53011,0.03960,one word order for all people: cross_subject is not evidence (amendment 1)
+agu_trad,cross_subject,15,0.49444,0.04947,0.47000,0.51889,0.38333,0.61667,,,0.50000,,,,one word order for all people: cross_subject is not evidence (amendment 1)
+bcic,fixed,15,0.54250,0.06340,0.51167,0.57333,0.43750,0.65000,0.54010,-0.00240,0.50000,0.49610,0.51585,0.00990,time order of cues unknown: slow drift not excluded (amendment 2)
+bcic,conventional,15,0.51060,0.03343,0.49447,0.52671,0.45717,0.56000,0.50864,-0.00196,0.50000,0.49907,0.50709,0.02970,time order of cues unknown: slow drift not excluded (amendment 2)
+bcic,peak,15,0.51167,0.06846,0.47875,0.54583,0.36250,0.68125,0.68906,0.17739,0.50000,0.49597,0.51776,0.12871,time order of cues unknown: slow drift not excluded (amendment 2)
+bcic,stability,15,0.52800,0.06577,0.49916,0.56300,0.45625,0.70000,0.67965,0.15165,0.50000,0.49638,0.51729,0.00990,time order of cues unknown: slow drift not excluded (amendment 2)
+bcic,no_sd,15,0.51717,0.07091,0.48383,0.55333,0.38750,0.70000,0.68583,0.16866,0.50000,0.49497,0.51873,0.06931,time order of cues unknown: slow drift not excluded (amendment 2)
+bcic,no_cost,15,0.52742,0.06559,0.49792,0.56200,0.41875,0.70000,0.68092,0.15351,0.50000,0.49617,0.51381,0.00990,time order of cues unknown: slow drift not excluded (amendment 2)
+bcic,no_electrodes,15,0.51092,0.04168,0.49058,0.53142,0.45625,0.58125,0.68049,0.16957,0.50000,0.49715,0.51713,0.13861,time order of cues unknown: slow drift not excluded (amendment 2)
+bcic,cross_subject,15,0.48250,0.02905,0.46833,0.49708,0.43750,0.54375,,,0.50000,,,,time order of cues unknown: slow drift not excluded (amendment 2)
+ds_inner,fixed,10,0.49655,0.06762,0.45655,0.53571,0.39167,0.57500,0.47163,-0.02492,0.50000,0.49904,0.52009,0.52475,each word had one arrow direction
+ds_inner,conventional,10,0.50720,0.03284,0.48806,0.52679,0.44861,0.56250,0.51498,0.00778,0.50000,0.50079,0.51286,0.19802,each word had one arrow direction
+ds_inner,peak,10,0.55016,0.03275,0.53111,0.56905,0.50000,0.59167,0.67319,0.12304,0.50000,0.50269,0.52662,0.00990,each word had one arrow direction
+ds_inner,stability,10,0.54183,0.05116,0.51222,0.57250,0.46667,0.62500,0.66244,0.12062,0.50000,0.50033,0.52612,0.00990,each word had one arrow direction
+ds_inner,no_sd,10,0.54266,0.04582,0.51417,0.56778,0.45000,0.59444,0.67129,0.12863,0.50000,0.50070,0.53006,0.01980,each word had one arrow direction
+ds_inner,no_cost,10,0.53409,0.04308,0.51083,0.56107,0.46667,0.62500,0.66647,0.13238,0.50000,0.50173,0.52135,0.01980,each word had one arrow direction
+ds_inner,no_electrodes,10,0.54270,0.04510,0.51798,0.57056,0.49167,0.62500,0.66258,0.11988,0.50000,0.49998,0.52031,0.00990,each word had one arrow direction
+ds_inner,cross_subject,10,0.49722,0.02896,0.48167,0.51556,0.46667,0.56389,,,0.50000,,,,each word had one arrow direction

@@ -1,0 +1,25 @@
+{
+ "git_commit": "3436812bb64a1c079572b35dd5b1cd4dce100d11",
+ "seed": "shuffle_words: default_rng([0, subject, draw, fold]); select: [0, fold]",
+ "draws": 20,
+ "shifted": [
+  "agu_trad",
+  "agu_game"
+ ],
+ "device": "cpu",
+ "statistic": "group mean, one-sided, fixed before the first draw",
+ "files_sha256": {
+  "src/decoding/personalize.py": "8c89e681d8d95eedb66a9a52819d0b590e9c2edca61925be7327e6f4956bf01a",
+  "src/decoding/models.py": "3d214c1f92603be2a0e1179d1f0303123b7710a33d90ce369a76ac9be16a10ea",
+  "src/decoding/core.py": "06e69b107cfc07afec2bbc8472407fe525ebf5c87013b37fec8a11070d2ffcff",
+  "src/evidence/run.py": "23ffa238d2f13c0cbf37dc2d27275d3cec37da70f161ecf2b9ec96277fd1841e",
+  "src/evidence/accumulate.py": "c5c2bc1e3e0a51865c60f86da3f770d66d36c4d9d144ebdc853ec22d1531c100",
+  "src/preprocessing/unified.py": "219aacf0bed7988c283623dc512b64219325888956e15ac6e8f7371d1582d5c6"
+ },
+ "packages": {
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "pandas": "3.1.2"
+ }
+}

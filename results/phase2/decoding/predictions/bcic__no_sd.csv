@@ -1,0 +1,2405 @@
+trial_id,subject,fold,arm,y_true,y_pred,p_1,pair
+bcic-01-000,1,1,no_sd,1,1,0.661196,Hello|Help me
+bcic-01-001,1,1,no_sd,1,0,0.0071383,Hello|Help me
+bcic-01-002,1,1,no_sd,0,0,0.163604,Hello|Help me
+bcic-01-003,1,1,no_sd,1,1,0.651927,Hello|Help me
+bcic-01-005,1,1,no_sd,1,1,0.978873,Hello|Help me
+bcic-01-009,1,1,no_sd,0,0,0.409107,Hello|Help me
+bcic-01-013,1,1,no_sd,0,0,0.245465,Hello|Help me
+bcic-01-014,1,1,no_sd,0,0,0.351392,Hello|Help me
+bcic-01-034,1,1,no_sd,1,1,0.907438,Hello|Help me
+bcic-01-042,1,1,no_sd,0,0,0.194288,Hello|Help me
+bcic-01-066,1,1,no_sd,0,0,0.412381,Hello|Help me
+bcic-01-076,1,1,no_sd,0,0,0.390113,Hello|Help me
+bcic-01-100,1,1,no_sd,1,1,0.552079,Hello|Help me
+bcic-01-103,1,1,no_sd,0,0,0.180515,Hello|Help me
+bcic-01-108,1,1,no_sd,0,1,0.732235,Hello|Help me
+bcic-01-116,1,1,no_sd,1,0,0.170243,Hello|Help me
+bcic-01-122,1,1,no_sd,1,0,0.213351,Hello|Help me
+bcic-01-147,1,1,no_sd,0,1,0.581394,Hello|Help me
+bcic-01-159,1,1,no_sd,1,1,0.511914,Hello|Help me
+bcic-01-230,1,1,no_sd,1,0,0.158779,Hello|Help me
+bcic-01-240,1,1,no_sd,1,1,0.965578,Hello|Help me
+bcic-01-250,1,1,no_sd,0,0,0.176172,Hello|Help me
+bcic-01-280,1,1,no_sd,1,1,0.957066,Hello|Help me
+bcic-01-285,1,1,no_sd,1,0,0.129629,Hello|Help me
+bcic-01-291,1,1,no_sd,1,1,0.618586,Hello|Help me
+bcic-01-307,1,1,no_sd,1,0,0.0352833,Hello|Help me
+bcic-01-314,1,1,no_sd,1,0,0.437307,Hello|Help me
+bcic-01-325,1,1,no_sd,0,1,0.62482,Hello|Help me
+bcic-01-342,1,1,no_sd,0,0,0.378242,Hello|Help me
+bcic-01-347,1,1,no_sd,0,1,0.700798,Hello|Help me
+bcic-01-385,1,1,no_sd,0,0,0.228114,Hello|Help me
+bcic-01-388,1,1,no_sd,0,0,0.0763396,Hello|Help me
+bcic-01-020,1,2,no_sd,1,1,0.473304,Help me|Stop
+bcic-01-021,1,2,no_sd,1,2,0.654218,Help me|Stop
+bcic-01-030,1,2,no_sd,2,2,0.75688,Help me|Stop
+bcic-01-032,1,2,no_sd,1,1,0.0780026,Help me|Stop
+bcic-01-035,1,2,no_sd,2,1,0.221543,Help me|Stop
+bcic-01-036,1,2,no_sd,1,2,0.579003,Help me|Stop
+bcic-01-040,1,2,no_sd,2,1,0.281716,Help me|Stop
+bcic-01-041,1,2,no_sd,2,1,0.486022,Help me|Stop
+bcic-01-055,1,2,no_sd,2,1,0.316869,Help me|Stop
+bcic-01-065,1,2,no_sd,1,2,0.654699,Help me|Stop
+bcic-01-073,1,2,no_sd,1,2,0.644501,Help me|Stop
+bcic-01-075,1,2,no_sd,1,2,0.596606,Help me|Stop
+bcic-01-088,1,2,no_sd,2,2,0.87871,Help me|Stop
+bcic-01-098,1,2,no_sd,2,2,0.782032,Help me|Stop
+bcic-01-111,1,2,no_sd,2,1,0.1345,Help me|Stop
+bcic-01-114,1,2,no_sd,1,2,0.539233,Help me|Stop
+bcic-01-148,1,2,no_sd,2,1,0.381025,Help me|Stop
+bcic-01-150,1,2,no_sd,2,1,0.137857,Help me|Stop
+bcic-01-175,1,2,no_sd,1,2,0.516189,Help me|Stop
+bcic-01-179,1,2,no_sd,2,1,0.188987,Help me|Stop
+bcic-01-194,1,2,no_sd,1,2,0.618202,Help me|Stop
+bcic-01-206,1,2,no_sd,1,1,0.429252,Help me|Stop
+bcic-01-225,1,2,no_sd,1,1,0.282102,Help me|Stop
+bcic-01-244,1,2,no_sd,1,1,0.0833584,Help me|Stop
+bcic-01-268,1,2,no_sd,1,1,0.153242,Help me|Stop
+bcic-01-292,1,2,no_sd,2,2,0.566373,Help me|Stop
+bcic-01-309,1,2,no_sd,2,1,0.139207,Help me|Stop
+bcic-01-312,1,2,no_sd,2,1,0.186165,Help me|Stop
+bcic-01-341,1,2,no_sd,1,1,0.351744,Help me|Stop
+bcic-01-358,1,2,no_sd,1,1,0.117377,Help me|Stop
+bcic-01-370,1,2,no_sd,2,1,0.119865,Help me|Stop
+bcic-01-398,1,2,no_sd,2,2,0.7752,Help me|Stop
+bcic-01-048,1,3,no_sd,0,0,0.0905113,Hello|Thank you
+bcic-01-056,1,3,no_sd,0,0,0.341703,Hello|Thank you
+bcic-01-058,1,3,no_sd,3,0,0.154435,Hello|Thank you
+bcic-01-059,1,3,no_sd,3,0,0.06298,Hello|Thank you
+bcic-01-062,1,3,no_sd,3,0,0.188244,Hello|Thank you
+bcic-01-067,1,3,no_sd,3,3,0.669598,Hello|Thank you
+bcic-01-085,1,3,no_sd,0,0,0.276868,Hello|Thank you
+bcic-01-090,1,3,no_sd,0,0,0.223809,Hello|Thank you
+bcic-01-097,1,3,no_sd,0,0,0.0810064,Hello|Thank you
+bcic-01-110,1,3,no_sd,0,0,0.141187,Hello|Thank you
+bcic-01-115,1,3,no_sd,0,0,0.415094,Hello|Thank you
+bcic-01-124,1,3,no_sd,0,0,0.0743164,Hello|Thank you
+bcic-01-128,1,3,no_sd,3,0,0.311814,Hello|Thank you
+bcic-01-184,1,3,no_sd,3,0,0.119905,Hello|Thank you
+bcic-01-200,1,3,no_sd,3,0,0.385446,Hello|Thank you
+bcic-01-205,1,3,no_sd,0,3,0.653388,Hello|Thank you
+bcic-01-215,1,3,no_sd,3,0,0.0949898,Hello|Thank you
+bcic-01-222,1,3,no_sd,3,0,0.300681,Hello|Thank you
+bcic-01-229,1,3,no_sd,3,0,0.163007,Hello|Thank you
+bcic-01-231,1,3,no_sd,0,0,0.140609,Hello|Thank you
+bcic-01-235,1,3,no_sd,0,0,0.197385,Hello|Thank you
+bcic-01-246,1,3,no_sd,3,3,0.527259,Hello|Thank you
+bcic-01-259,1,3,no_sd,0,0,0.173299,Hello|Thank you
+bcic-01-266,1,3,no_sd,3,0,0.157002,Hello|Thank you
+bcic-01-267,1,3,no_sd,0,0,0.118122,Hello|Thank you
+bcic-01-290,1,3,no_sd,0,0,0.157813,Hello|Thank you
+bcic-01-296,1,3,no_sd,3,3,0.668766,Hello|Thank you
+bcic-01-299,1,3,no_sd,3,0,0.389454,Hello|Thank you
+bcic-01-339,1,3,no_sd,0,0,0.0886665,Hello|Thank you
+bcic-01-361,1,3,no_sd,3,0,0.487154,Hello|Thank you
+bcic-01-371,1,3,no_sd,3,0,0.276015,Hello|Thank you
+bcic-01-389,1,3,no_sd,0,0,0.100092,Hello|Thank you
+bcic-01-080,1,4,no_sd,3,3,0.523449,Hello|Thank you
+bcic-01-083,1,4,no_sd,3,0,0.0743343,Hello|Thank you
+bcic-01-084,1,4,no_sd,3,0,0.295975,Hello|Thank you
+bcic-01-086,1,4,no_sd,3,0,0.0663658,Hello|Thank you
+bcic-01-102,1,4,no_sd,0,0,0.150177,Hello|Thank you
+bcic-01-107,1,4,no_sd,0,3,0.870377,Hello|Thank you
+bcic-01-112,1,4,no_sd,0,0,0.0173695,Hello|Thank you
+bcic-01-118,1,4,no_sd,0,0,0.0388392,Hello|Thank you
+bcic-01-127,1,4,no_sd,3,0,0.200769,Hello|Thank you
+bcic-01-131,1,4,no_sd,3,0,0.165297,Hello|Thank you
+bcic-01-138,1,4,no_sd,0,3,0.999262,Hello|Thank you
+bcic-01-146,1,4,no_sd,0,0,0.117456,Hello|Thank you
+bcic-01-171,1,4,no_sd,0,0,0.0502181,Hello|Thank you
+bcic-01-192,1,4,no_sd,3,0,0.0964033,Hello|Thank you
+bcic-01-212,1,4,no_sd,0,3,0.987542,Hello|Thank you
+bcic-01-226,1,4,no_sd,0,0,0.460329,Hello|Thank you
+bcic-01-227,1,4,no_sd,3,0,0.371485,Hello|Thank you
+bcic-01-232,1,4,no_sd,0,0,0.208741,Hello|Thank you
+bcic-01-247,1,4,no_sd,3,0,0.193934,Hello|Thank you
+bcic-01-249,1,4,no_sd,3,3,0.878691,Hello|Thank you
+bcic-01-252,1,4,no_sd,0,0,0.0636201,Hello|Thank you
+bcic-01-265,1,4,no_sd,0,3,0.989438,Hello|Thank you
+bcic-01-276,1,4,no_sd,3,3,0.818382,Hello|Thank you
+bcic-01-282,1,4,no_sd,0,0,0.49519,Hello|Thank you
+bcic-01-311,1,4,no_sd,0,0,0.104871,Hello|Thank you
+bcic-01-324,1,4,no_sd,3,0,0.00626925,Hello|Thank you
+bcic-01-331,1,4,no_sd,3,0,0.375959,Hello|Thank you
+bcic-01-346,1,4,no_sd,0,0,0.0424974,Hello|Thank you
+bcic-01-349,1,4,no_sd,3,3,0.747298,Hello|Thank you
+bcic-01-360,1,4,no_sd,3,0,0.335535,Hello|Thank you
+bcic-01-375,1,4,no_sd,3,3,0.731349,Hello|Thank you
+bcic-01-399,1,4,no_sd,0,0,0.0100709,Hello|Thank you
+bcic-01-099,1,5,no_sd,1,1,0.593869,Hello|Help me
+bcic-01-113,1,5,no_sd,1,1,0.577024,Hello|Help me
+bcic-01-120,1,5,no_sd,1,0,0.492016,Hello|Help me
+bcic-01-125,1,5,no_sd,1,1,0.793119,Hello|Help me
+bcic-01-144,1,5,no_sd,1,1,0.717895,Hello|Help me
+bcic-01-162,1,5,no_sd,1,1,0.746623,Hello|Help me
+bcic-01-173,1,5,no_sd,0,1,0.554296,Hello|Help me
+bcic-01-201,1,5,no_sd,0,1,0.611071,Hello|Help me
+bcic-01-202,1,5,no_sd,1,1,0.663496,Hello|Help me
+bcic-01-203,1,5,no_sd,0,1,0.549918,Hello|Help me
+bcic-01-204,1,5,no_sd,0,1,0.51508,Hello|Help me
+bcic-01-209,1,5,no_sd,1,0,0.303811,Hello|Help me
+bcic-01-210,1,5,no_sd,0,1,0.538457,Hello|Help me
+bcic-01-216,1,5,no_sd,1,0,0.486312,Hello|Help me
+bcic-01-224,1,5,no_sd,0,1,0.710916,Hello|Help me
+bcic-01-228,1,5,no_sd,0,1,0.510923,Hello|Help me
+bcic-01-262,1,5,no_sd,1,1,0.752567,Hello|Help me
+bcic-01-274,1,5,no_sd,0,0,0.227399,Hello|Help me
+bcic-01-278,1,5,no_sd,0,1,0.532742,Hello|Help me
+bcic-01-302,1,5,no_sd,1,1,0.875794,Hello|Help me
+bcic-01-304,1,5,no_sd,1,1,0.702931,Hello|Help me
+bcic-01-320,1,5,no_sd,0,1,0.508894,Hello|Help me
+bcic-01-322,1,5,no_sd,0,0,0.265082,Hello|Help me
+bcic-01-330,1,5,no_sd,0,0,0.177254,Hello|Help me
+bcic-01-335,1,5,no_sd,0,0,0.171273,Hello|Help me
+bcic-01-351,1,5,no_sd,0,0,0.221522,Hello|Help me
+bcic-01-354,1,5,no_sd,1,1,0.765683,Hello|Help me
+bcic-01-362,1,5,no_sd,1,0,0.492395,Hello|Help me
+bcic-01-366,1,5,no_sd,1,1,0.925943,Hello|Help me
+bcic-01-367,1,5,no_sd,1,1,0.861042,Hello|Help me
+bcic-01-379,1,5,no_sd,0,0,0.467995,Hello|Help me
+bcic-01-394,1,5,no_sd,0,0,0.437435,Hello|Help me
+bcic-02-000,2,1,no_sd,4,0,0.110204,Hello|Yes
+bcic-02-002,2,1,no_sd,0,0,0.355784,Hello|Yes
+bcic-02-003,2,1,no_sd,4,0,0.399484,Hello|Yes
+bcic-02-006,2,1,no_sd,0,4,0.74532,Hello|Yes
+bcic-02-007,2,1,no_sd,0,0,0.463864,Hello|Yes
+bcic-02-016,2,1,no_sd,4,0,0.422006,Hello|Yes
+bcic-02-018,2,1,no_sd,4,0,0.44629,Hello|Yes
+bcic-02-019,2,1,no_sd,0,0,0.0609656,Hello|Yes
+bcic-02-040,2,1,no_sd,0,0,0.258969,Hello|Yes
+bcic-02-079,2,1,no_sd,0,4,0.630314,Hello|Yes
+bcic-02-085,2,1,no_sd,0,0,0.234528,Hello|Yes
+bcic-02-101,2,1,no_sd,4,0,0.362787,Hello|Yes
+bcic-02-122,2,1,no_sd,4,0,0.234044,Hello|Yes
+bcic-02-139,2,1,no_sd,4,0,0.225507,Hello|Yes
+bcic-02-147,2,1,no_sd,4,0,0.309635,Hello|Yes
+bcic-02-155,2,1,no_sd,4,0,0.115554,Hello|Yes
+bcic-02-178,2,1,no_sd,0,4,0.798493,Hello|Yes
+bcic-02-185,2,1,no_sd,4,4,0.574743,Hello|Yes
+bcic-02-191,2,1,no_sd,0,4,0.537408,Hello|Yes
+bcic-02-204,2,1,no_sd,4,4,0.696996,Hello|Yes
+bcic-02-206,2,1,no_sd,0,0,0.349958,Hello|Yes
+bcic-02-223,2,1,no_sd,4,4,0.863508,Hello|Yes
+bcic-02-224,2,1,no_sd,0,0,0.218947,Hello|Yes
+bcic-02-232,2,1,no_sd,4,4,0.571063,Hello|Yes
+bcic-02-253,2,1,no_sd,0,0,0.0377199,Hello|Yes
+bcic-02-320,2,1,no_sd,0,0,0.258483,Hello|Yes
+bcic-02-321,2,1,no_sd,4,0,0.419949,Hello|Yes
+bcic-02-331,2,1,no_sd,0,0,0.255198,Hello|Yes
+bcic-02-332,2,1,no_sd,4,4,0.523538,Hello|Yes
+bcic-02-361,2,1,no_sd,0,0,0.229841,Hello|Yes
+bcic-02-386,2,1,no_sd,0,0,0.460087,Hello|Yes
+bcic-02-393,2,1,no_sd,4,0,0.257408,Hello|Yes
+bcic-02-015,2,2,no_sd,1,1,0.890733,Hello|Help me
+bcic-02-022,2,2,no_sd,0,1,0.567506,Hello|Help me
+bcic-02-023,2,2,no_sd,0,0,0.460705,Hello|Help me
+bcic-02-024,2,2,no_sd,1,0,0.413411,Hello|Help me
+bcic-02-025,2,2,no_sd,1,0,0.250095,Hello|Help me
+bcic-02-028,2,2,no_sd,1,0,0.466408,Hello|Help me
+bcic-02-033,2,2,no_sd,0,1,0.762126,Hello|Help me
+bcic-02-035,2,2,no_sd,0,0,0.215266,Hello|Help me
+bcic-02-043,2,2,no_sd,1,1,0.671146,Hello|Help me
+bcic-02-061,2,2,no_sd,1,1,0.801481,Hello|Help me
+bcic-02-069,2,2,no_sd,1,0,0.132689,Hello|Help me
+bcic-02-089,2,2,no_sd,0,1,0.674058,Hello|Help me
+bcic-02-094,2,2,no_sd,1,0,0.40654,Hello|Help me
+bcic-02-105,2,2,no_sd,0,0,0.283723,Hello|Help me
+bcic-02-126,2,2,no_sd,0,1,0.703077,Hello|Help me
+bcic-02-129,2,2,no_sd,1,0,0.442822,Hello|Help me
+bcic-02-141,2,2,no_sd,1,0,0.316169,Hello|Help me
+bcic-02-144,2,2,no_sd,1,1,0.702154,Hello|Help me
+bcic-02-172,2,2,no_sd,1,0,0.356739,Hello|Help me
+bcic-02-196,2,2,no_sd,0,0,0.414848,Hello|Help me
+bcic-02-230,2,2,no_sd,0,0,0.354059,Hello|Help me
+bcic-02-236,2,2,no_sd,0,0,0.16198,Hello|Help me
+bcic-02-245,2,2,no_sd,0,0,0.395751,Hello|Help me
+bcic-02-248,2,2,no_sd,0,0,0.416677,Hello|Help me
+bcic-02-265,2,2,no_sd,0,0,0.235051,Hello|Help me
+bcic-02-274,2,2,no_sd,1,0,0.213215,Hello|Help me
+bcic-02-291,2,2,no_sd,1,0,0.227667,Hello|Help me
+bcic-02-293,2,2,no_sd,0,1,0.593622,Hello|Help me
+bcic-02-303,2,2,no_sd,1,0,0.433654,Hello|Help me
+bcic-02-351,2,2,no_sd,0,1,0.734766,Hello|Help me
+bcic-02-366,2,2,no_sd,0,1,0.602447,Hello|Help me
+bcic-02-396,2,2,no_sd,1,1,0.878925,Hello|Help me
+bcic-02-037,2,3,no_sd,0,0,0.393256,Hello|Yes
+bcic-02-044,2,3,no_sd,4,4,0.665671,Hello|Yes
+bcic-02-052,2,3,no_sd,0,0,0.49232,Hello|Yes
+bcic-02-059,2,3,no_sd,4,4,0.569502,Hello|Yes
+bcic-02-060,2,3,no_sd,4,0,0.442871,Hello|Yes
+bcic-02-062,2,3,no_sd,0,0,0.321943,Hello|Yes
+bcic-02-065,2,3,no_sd,0,4,0.535606,Hello|Yes
+bcic-02-071,2,3,no_sd,4,4,0.729974,Hello|Yes
+bcic-02-073,2,3,no_sd,0,4,0.570297,Hello|Yes
+bcic-02-077,2,3,no_sd,0,4,0.911474,Hello|Yes
+bcic-02-090,2,3,no_sd,0,0,0.333056,Hello|Yes
+bcic-02-107,2,3,no_sd,4,4,0.718244,Hello|Yes
+bcic-02-114,2,3,no_sd,4,4,0.788065,Hello|Yes
+bcic-02-142,2,3,no_sd,0,4,0.580047,Hello|Yes
+bcic-02-149,2,3,no_sd,4,0,0.417966,Hello|Yes
+bcic-02-167,2,3,no_sd,4,0,0.226159,Hello|Yes
+bcic-02-169,2,3,no_sd,0,4,0.589587,Hello|Yes
+bcic-02-181,2,3,no_sd,4,4,0.859438,Hello|Yes
+bcic-02-200,2,3,no_sd,4,0,0.49571,Hello|Yes
+bcic-02-201,2,3,no_sd,4,4,0.716828,Hello|Yes
+bcic-02-221,2,3,no_sd,0,0,0.134048,Hello|Yes
+bcic-02-228,2,3,no_sd,4,4,0.582665,Hello|Yes
+bcic-02-239,2,3,no_sd,0,4,0.834534,Hello|Yes
+bcic-02-241,2,3,no_sd,0,4,0.658287,Hello|Yes
+bcic-02-266,2,3,no_sd,4,4,0.698379,Hello|Yes
+bcic-02-295,2,3,no_sd,0,0,0.417509,Hello|Yes
+bcic-02-316,2,3,no_sd,0,4,0.779245,Hello|Yes
+bcic-02-318,2,3,no_sd,4,0,0.270241,Hello|Yes
+bcic-02-335,2,3,no_sd,0,4,0.510288,Hello|Yes
+bcic-02-363,2,3,no_sd,4,4,0.679782,Hello|Yes
+bcic-02-370,2,3,no_sd,0,0,0.331223,Hello|Yes
+bcic-02-392,2,3,no_sd,4,4,0.820518,Hello|Yes
+bcic-02-055,2,4,no_sd,1,3,0.591179,Help me|Thank you
+bcic-02-058,2,4,no_sd,1,3,0.695685,Help me|Thank you
+bcic-02-064,2,4,no_sd,1,3,0.552271,Help me|Thank you
+bcic-02-074,2,4,no_sd,1,1,0.356695,Help me|Thank you
+bcic-02-108,2,4,no_sd,1,1,0.247896,Help me|Thank you
+bcic-02-115,2,4,no_sd,3,1,0.453078,Help me|Thank you
+bcic-02-119,2,4,no_sd,1,1,0.261058,Help me|Thank you
+bcic-02-123,2,4,no_sd,3,1,0.238587,Help me|Thank you
+bcic-02-127,2,4,no_sd,3,1,0.457287,Help me|Thank you
+bcic-02-136,2,4,no_sd,3,3,0.50246,Help me|Thank you
+bcic-02-143,2,4,no_sd,1,3,0.519006,Help me|Thank you
+bcic-02-145,2,4,no_sd,3,3,0.536993,Help me|Thank you
+bcic-02-157,2,4,no_sd,3,1,0.207395,Help me|Thank you
+bcic-02-182,2,4,no_sd,1,1,0.357358,Help me|Thank you
+bcic-02-183,2,4,no_sd,3,3,0.667178,Help me|Thank you
+bcic-02-189,2,4,no_sd,3,1,0.0742047,Help me|Thank you
+bcic-02-195,2,4,no_sd,1,1,0.169038,Help me|Thank you
+bcic-02-205,2,4,no_sd,3,1,0.433439,Help me|Thank you
+bcic-02-209,2,4,no_sd,3,3,0.523773,Help me|Thank you
+bcic-02-220,2,4,no_sd,3,1,0.364853,Help me|Thank you
+bcic-02-247,2,4,no_sd,3,1,0.209061,Help me|Thank you
+bcic-02-250,2,4,no_sd,1,3,0.520776,Help me|Thank you
+bcic-02-260,2,4,no_sd,1,3,0.546336,Help me|Thank you
+bcic-02-275,2,4,no_sd,3,1,0.453255,Help me|Thank you
+bcic-02-313,2,4,no_sd,1,1,0.485766,Help me|Thank you
+bcic-02-348,2,4,no_sd,1,1,0.383356,Help me|Thank you
+bcic-02-358,2,4,no_sd,3,1,0.265597,Help me|Thank you
+bcic-02-376,2,4,no_sd,1,3,0.578231,Help me|Thank you
+bcic-02-379,2,4,no_sd,1,1,0.412976,Help me|Thank you
+bcic-02-391,2,4,no_sd,3,3,0.649952,Help me|Thank you
+bcic-02-397,2,4,no_sd,1,1,0.439196,Help me|Thank you
+bcic-02-399,2,4,no_sd,3,1,0.347339,Help me|Thank you
+bcic-02-083,2,5,no_sd,1,1,0.762939,Hello|Help me
+bcic-02-086,2,5,no_sd,1,1,0.686924,Hello|Help me
+bcic-02-133,2,5,no_sd,0,0,0.432789,Hello|Help me
+bcic-02-135,2,5,no_sd,0,1,0.741157,Hello|Help me
+bcic-02-140,2,5,no_sd,1,1,0.832876,Hello|Help me
+bcic-02-152,2,5,no_sd,0,0,0.0230179,Hello|Help me
+bcic-02-158,2,5,no_sd,1,1,0.630993,Hello|Help me
+bcic-02-164,2,5,no_sd,1,0,0.213582,Hello|Help me
+bcic-02-165,2,5,no_sd,1,0,0.257146,Hello|Help me
+bcic-02-187,2,5,no_sd,0,0,0.116289,Hello|Help me
+bcic-02-190,2,5,no_sd,0,1,0.871398,Hello|Help me
+bcic-02-203,2,5,no_sd,1,1,0.843393,Hello|Help me
+bcic-02-214,2,5,no_sd,1,1,0.635716,Hello|Help me
+bcic-02-226,2,5,no_sd,1,0,0.374113,Hello|Help me
+bcic-02-229,2,5,no_sd,1,1,0.981823,Hello|Help me
+bcic-02-270,2,5,no_sd,0,1,0.918248,Hello|Help me
+bcic-02-283,2,5,no_sd,0,0,0.488147,Hello|Help me
+bcic-02-289,2,5,no_sd,0,0,0.342893,Hello|Help me
+bcic-02-298,2,5,no_sd,0,1,0.900847,Hello|Help me
+bcic-02-300,2,5,no_sd,1,0,0.124066,Hello|Help me
+bcic-02-304,2,5,no_sd,1,0,0.184174,Hello|Help me
+bcic-02-323,2,5,no_sd,0,1,0.606978,Hello|Help me
+bcic-02-324,2,5,no_sd,0,1,0.657872,Hello|Help me
+bcic-02-327,2,5,no_sd,0,1,0.600107,Hello|Help me
+bcic-02-333,2,5,no_sd,1,1,0.916929,Hello|Help me
+bcic-02-336,2,5,no_sd,1,0,0.377545,Hello|Help me
+bcic-02-337,2,5,no_sd,1,0,0.443334,Hello|Help me
+bcic-02-355,2,5,no_sd,0,0,0.4133,Hello|Help me
+bcic-02-356,2,5,no_sd,1,0,0.107661,Hello|Help me
+bcic-02-371,2,5,no_sd,0,1,0.558725,Hello|Help me
+bcic-02-372,2,5,no_sd,0,1,0.864018,Hello|Help me
+bcic-02-378,2,5,no_sd,0,1,0.524479,Hello|Help me
+bcic-03-000,3,1,no_sd,4,4,0.856461,Help me|Yes
+bcic-03-002,3,1,no_sd,1,4,0.749686,Help me|Yes
+bcic-03-004,3,1,no_sd,1,1,0.289201,Help me|Yes
+bcic-03-008,3,1,no_sd,1,4,0.526999,Help me|Yes
+bcic-03-010,3,1,no_sd,4,4,0.833225,Help me|Yes
+bcic-03-013,3,1,no_sd,4,4,0.625991,Help me|Yes
+bcic-03-014,3,1,no_sd,4,1,0.171304,Help me|Yes
+bcic-03-015,3,1,no_sd,1,4,0.749022,Help me|Yes
+bcic-03-024,3,1,no_sd,1,1,0.27222,Help me|Yes
+bcic-03-060,3,1,no_sd,4,4,0.778938,Help me|Yes
+bcic-03-062,3,1,no_sd,4,1,0.273756,Help me|Yes
+bcic-03-064,3,1,no_sd,1,1,0.387808,Help me|Yes
+bcic-03-066,3,1,no_sd,1,1,0.23688,Help me|Yes
+bcic-03-081,3,1,no_sd,4,4,0.709381,Help me|Yes
+bcic-03-103,3,1,no_sd,1,1,0.415953,Help me|Yes
+bcic-03-111,3,1,no_sd,1,1,0.108252,Help me|Yes
+bcic-03-115,3,1,no_sd,1,1,0.178348,Help me|Yes
+bcic-03-121,3,1,no_sd,1,1,0.394516,Help me|Yes
+bcic-03-130,3,1,no_sd,1,1,0.11465,Help me|Yes
+bcic-03-161,3,1,no_sd,4,1,0.403767,Help me|Yes
+bcic-03-172,3,1,no_sd,4,4,0.547784,Help me|Yes
+bcic-03-196,3,1,no_sd,4,4,0.64461,Help me|Yes
+bcic-03-209,3,1,no_sd,4,1,0.341627,Help me|Yes
+bcic-03-234,3,1,no_sd,4,4,0.871212,Help me|Yes
+bcic-03-271,3,1,no_sd,4,1,0.373901,Help me|Yes
+bcic-03-298,3,1,no_sd,1,1,0.135517,Help me|Yes
+bcic-03-304,3,1,no_sd,4,1,0.246773,Help me|Yes
+bcic-03-354,3,1,no_sd,1,1,0.0999378,Help me|Yes
+bcic-03-359,3,1,no_sd,1,1,0.184015,Help me|Yes
+bcic-03-362,3,1,no_sd,4,1,0.310111,Help me|Yes
+bcic-03-370,3,1,no_sd,4,1,0.251306,Help me|Yes
+bcic-03-385,3,1,no_sd,1,1,0.358851,Help me|Yes
+bcic-03-021,3,2,no_sd,1,1,0.568329,Hello|Help me
+bcic-03-028,3,2,no_sd,1,0,0.252994,Hello|Help me
+bcic-03-034,3,2,no_sd,1,0,0.310321,Hello|Help me
+bcic-03-040,3,2,no_sd,1,0,0.203051,Hello|Help me
+bcic-03-041,3,2,no_sd,1,0,0.356276,Hello|Help me
+bcic-03-044,3,2,no_sd,0,0,0.420937,Hello|Help me
+bcic-03-047,3,2,no_sd,0,0,0.14281,Hello|Help me
+bcic-03-057,3,2,no_sd,0,0,0.361086,Hello|Help me
+bcic-03-067,3,2,no_sd,0,1,0.59286,Hello|Help me
+bcic-03-069,3,2,no_sd,0,0,0.38632,Hello|Help me
+bcic-03-072,3,2,no_sd,1,0,0.231299,Hello|Help me
+bcic-03-075,3,2,no_sd,1,0,0.247467,Hello|Help me
+bcic-03-082,3,2,no_sd,0,0,0.301212,Hello|Help me
+bcic-03-090,3,2,no_sd,1,1,0.567426,Hello|Help me
+bcic-03-092,3,2,no_sd,0,1,0.759689,Hello|Help me
+bcic-03-120,3,2,no_sd,0,0,0.128674,Hello|Help me
+bcic-03-128,3,2,no_sd,1,1,0.659655,Hello|Help me
+bcic-03-140,3,2,no_sd,1,0,0.422884,Hello|Help me
+bcic-03-171,3,2,no_sd,1,0,0.385772,Hello|Help me
+bcic-03-188,3,2,no_sd,0,0,0.382262,Hello|Help me
+bcic-03-205,3,2,no_sd,1,0,0.4475,Hello|Help me
+bcic-03-210,3,2,no_sd,1,0,0.398324,Hello|Help me
+bcic-03-221,3,2,no_sd,0,0,0.433527,Hello|Help me
+bcic-03-233,3,2,no_sd,0,0,0.156436,Hello|Help me
+bcic-03-237,3,2,no_sd,0,0,0.325146,Hello|Help me
+bcic-03-252,3,2,no_sd,1,1,0.698232,Hello|Help me
+bcic-03-307,3,2,no_sd,0,1,0.67558,Hello|Help me
+bcic-03-341,3,2,no_sd,1,0,0.290687,Hello|Help me
+bcic-03-345,3,2,no_sd,1,0,0.341227,Hello|Help me
+bcic-03-348,3,2,no_sd,0,1,0.618697,Hello|Help me
+bcic-03-393,3,2,no_sd,0,0,0.489502,Hello|Help me
+bcic-03-398,3,2,no_sd,0,0,0.162095,Hello|Help me
+bcic-03-036,3,3,no_sd,3,3,0.770776,Hello|Thank you
+bcic-03-051,3,3,no_sd,3,3,0.878763,Hello|Thank you
+bcic-03-053,3,3,no_sd,3,3,0.722317,Hello|Thank you
+bcic-03-055,3,3,no_sd,3,3,0.825297,Hello|Thank you
+bcic-03-058,3,3,no_sd,3,0,0.282809,Hello|Thank you
+bcic-03-068,3,3,no_sd,0,3,0.620335,Hello|Thank you
+bcic-03-070,3,3,no_sd,0,0,0.0445027,Hello|Thank you
+bcic-03-071,3,3,no_sd,3,3,0.635861,Hello|Thank you
+bcic-03-084,3,3,no_sd,0,3,0.806685,Hello|Thank you
+bcic-03-085,3,3,no_sd,0,0,0.429279,Hello|Thank you
+bcic-03-099,3,3,no_sd,0,3,0.864755,Hello|Thank you
+bcic-03-100,3,3,no_sd,0,0,0.103216,Hello|Thank you
+bcic-03-117,3,3,no_sd,0,0,0.208829,Hello|Thank you
+bcic-03-143,3,3,no_sd,0,3,0.900452,Hello|Thank you
+bcic-03-194,3,3,no_sd,0,3,0.784115,Hello|Thank you
+bcic-03-223,3,3,no_sd,0,3,0.798711,Hello|Thank you
+bcic-03-229,3,3,no_sd,3,0,0.0950125,Hello|Thank you
+bcic-03-241,3,3,no_sd,3,3,0.803562,Hello|Thank you
+bcic-03-248,3,3,no_sd,0,0,0.27154,Hello|Thank you
+bcic-03-254,3,3,no_sd,0,0,0.237502,Hello|Thank you
+bcic-03-260,3,3,no_sd,0,0,0.071354,Hello|Thank you
+bcic-03-279,3,3,no_sd,0,3,0.813615,Hello|Thank you
+bcic-03-299,3,3,no_sd,3,3,0.633008,Hello|Thank you
+bcic-03-306,3,3,no_sd,3,0,0.298706,Hello|Thank you
+bcic-03-313,3,3,no_sd,3,3,0.83303,Hello|Thank you
+bcic-03-314,3,3,no_sd,0,3,0.543715,Hello|Thank you
+bcic-03-317,3,3,no_sd,3,0,0.150709,Hello|Thank you
+bcic-03-323,3,3,no_sd,3,3,0.726872,Hello|Thank you
+bcic-03-333,3,3,no_sd,3,0,0.199968,Hello|Thank you
+bcic-03-365,3,3,no_sd,3,3,0.637626,Hello|Thank you
+bcic-03-372,3,3,no_sd,0,0,0.239181,Hello|Thank you
+bcic-03-387,3,3,no_sd,3,3,0.572859,Hello|Thank you
+bcic-03-098,3,4,no_sd,4,1,0.243181,Help me|Yes
+bcic-03-102,3,4,no_sd,1,4,0.656669,Help me|Yes
+bcic-03-104,3,4,no_sd,1,4,0.906026,Help me|Yes
+bcic-03-105,3,4,no_sd,4,4,0.530958,Help me|Yes
+bcic-03-106,3,4,no_sd,4,4,0.941454,Help me|Yes
+bcic-03-109,3,4,no_sd,1,1,0.0821527,Help me|Yes
+bcic-03-113,3,4,no_sd,1,4,0.715839,Help me|Yes
+bcic-03-132,3,4,no_sd,1,4,0.756139,Help me|Yes
+bcic-03-147,3,4,no_sd,1,4,0.638306,Help me|Yes
+bcic-03-150,3,4,no_sd,4,1,0.314856,Help me|Yes
+bcic-03-152,3,4,no_sd,4,4,0.792091,Help me|Yes
+bcic-03-157,3,4,no_sd,4,4,0.887392,Help me|Yes
+bcic-03-163,3,4,no_sd,1,1,0.12475,Help me|Yes
+bcic-03-165,3,4,no_sd,1,4,0.548297,Help me|Yes
+bcic-03-174,3,4,no_sd,4,4,0.785689,Help me|Yes
+bcic-03-180,3,4,no_sd,1,1,0.1821,Help me|Yes
+bcic-03-216,3,4,no_sd,1,1,0.280197,Help me|Yes
+bcic-03-219,3,4,no_sd,4,1,0.367865,Help me|Yes
+bcic-03-227,3,4,no_sd,4,4,0.593119,Help me|Yes
+bcic-03-231,3,4,no_sd,4,4,0.612264,Help me|Yes
+bcic-03-243,3,4,no_sd,4,4,0.630219,Help me|Yes
+bcic-03-244,3,4,no_sd,4,1,0.04288,Help me|Yes
+bcic-03-249,3,4,no_sd,1,1,0.455999,Help me|Yes
+bcic-03-294,3,4,no_sd,1,4,0.560921,Help me|Yes
+bcic-03-335,3,4,no_sd,1,1,0.174477,Help me|Yes
+bcic-03-350,3,4,no_sd,4,4,0.758202,Help me|Yes
+bcic-03-351,3,4,no_sd,1,1,0.177537,Help me|Yes
+bcic-03-358,3,4,no_sd,1,4,0.568921,Help me|Yes
+bcic-03-366,3,4,no_sd,4,4,0.710971,Help me|Yes
+bcic-03-390,3,4,no_sd,4,1,0.451365,Help me|Yes
+bcic-03-392,3,4,no_sd,1,4,0.556534,Help me|Yes
+bcic-03-399,3,4,no_sd,4,4,0.613156,Help me|Yes
+bcic-03-123,3,5,no_sd,3,3,0.920239,Stop|Thank you
+bcic-03-149,3,5,no_sd,3,3,0.976441,Stop|Thank you
+bcic-03-156,3,5,no_sd,3,3,0.999256,Stop|Thank you
+bcic-03-164,3,5,no_sd,3,2,0.00188075,Stop|Thank you
+bcic-03-167,3,5,no_sd,3,2,0.171624,Stop|Thank you
+bcic-03-177,3,5,no_sd,2,2,0.32177,Stop|Thank you
+bcic-03-178,3,5,no_sd,2,2,0.379964,Stop|Thank you
+bcic-03-182,3,5,no_sd,3,3,0.973037,Stop|Thank you
+bcic-03-197,3,5,no_sd,2,2,0.0214984,Stop|Thank you
+bcic-03-202,3,5,no_sd,3,2,0.010132,Stop|Thank you
+bcic-03-208,3,5,no_sd,3,3,0.99979,Stop|Thank you
+bcic-03-211,3,5,no_sd,2,2,0.00840472,Stop|Thank you
+bcic-03-214,3,5,no_sd,3,3,0.863018,Stop|Thank you
+bcic-03-215,3,5,no_sd,2,3,0.998952,Stop|Thank you
+bcic-03-226,3,5,no_sd,2,3,0.999371,Stop|Thank you
+bcic-03-247,3,5,no_sd,2,3,0.654373,Stop|Thank you
+bcic-03-261,3,5,no_sd,3,3,0.939114,Stop|Thank you
+bcic-03-274,3,5,no_sd,2,2,0.0239707,Stop|Thank you
+bcic-03-277,3,5,no_sd,3,3,0.581712,Stop|Thank you
+bcic-03-283,3,5,no_sd,2,3,0.999315,Stop|Thank you
+bcic-03-284,3,5,no_sd,2,3,0.724646,Stop|Thank you
+bcic-03-287,3,5,no_sd,3,3,0.945878,Stop|Thank you
+bcic-03-289,3,5,no_sd,2,3,0.999348,Stop|Thank you
+bcic-03-293,3,5,no_sd,2,3,0.700189,Stop|Thank you
+bcic-03-301,3,5,no_sd,3,2,0.25445,Stop|Thank you
+bcic-03-308,3,5,no_sd,2,3,0.594104,Stop|Thank you
+bcic-03-356,3,5,no_sd,3,2,0.0422713,Stop|Thank you
+bcic-03-371,3,5,no_sd,3,3,0.671997,Stop|Thank you
+bcic-03-377,3,5,no_sd,2,2,0.00491785,Stop|Thank you
+bcic-03-380,3,5,no_sd,3,2,0.373263,Stop|Thank you
+bcic-03-386,3,5,no_sd,2,2,0.0556511,Stop|Thank you
+bcic-03-391,3,5,no_sd,2,3,0.989371,Stop|Thank you
+bcic-04-000,4,1,no_sd,2,0,0.359046,Hello|Stop
+bcic-04-003,4,1,no_sd,0,0,0.420352,Hello|Stop
+bcic-04-005,4,1,no_sd,0,0,0.0570198,Hello|Stop
+bcic-04-006,4,1,no_sd,0,0,0.483455,Hello|Stop
+bcic-04-007,4,1,no_sd,2,0,0.474321,Hello|Stop
+bcic-04-009,4,1,no_sd,2,2,0.532952,Hello|Stop
+bcic-04-015,4,1,no_sd,0,2,0.858052,Hello|Stop
+bcic-04-018,4,1,no_sd,2,0,0.322146,Hello|Stop
+bcic-04-020,4,1,no_sd,0,0,0.461275,Hello|Stop
+bcic-04-022,4,1,no_sd,2,0,0.280776,Hello|Stop
+bcic-04-023,4,1,no_sd,2,0,0.202662,Hello|Stop
+bcic-04-054,4,1,no_sd,0,2,0.517263,Hello|Stop
+bcic-04-089,4,1,no_sd,0,0,0.135086,Hello|Stop
+bcic-04-105,4,1,no_sd,0,0,0.225399,Hello|Stop
+bcic-04-128,4,1,no_sd,2,2,0.568708,Hello|Stop
+bcic-04-144,4,1,no_sd,2,0,0.355666,Hello|Stop
+bcic-04-145,4,1,no_sd,0,0,0.265916,Hello|Stop
+bcic-04-214,4,1,no_sd,2,2,0.551099,Hello|Stop
+bcic-04-225,4,1,no_sd,2,0,0.228397,Hello|Stop
+bcic-04-264,4,1,no_sd,0,2,0.666676,Hello|Stop
+bcic-04-265,4,1,no_sd,0,0,0.262344,Hello|Stop
+bcic-04-268,4,1,no_sd,2,2,0.76758,Hello|Stop
+bcic-04-270,4,1,no_sd,0,0,0.34001,Hello|Stop
+bcic-04-294,4,1,no_sd,2,0,0.431468,Hello|Stop
+bcic-04-301,4,1,no_sd,2,0,0.228634,Hello|Stop
+bcic-04-316,4,1,no_sd,2,0,0.329421,Hello|Stop
+bcic-04-318,4,1,no_sd,2,0,0.167761,Hello|Stop
+bcic-04-336,4,1,no_sd,0,0,0.139879,Hello|Stop
+bcic-04-345,4,1,no_sd,0,0,0.163142,Hello|Stop
+bcic-04-376,4,1,no_sd,0,2,0.756151,Hello|Stop
+bcic-04-377,4,1,no_sd,2,0,0.279391,Hello|Stop
+bcic-04-380,4,1,no_sd,0,0,0.397101,Hello|Stop
+bcic-04-017,4,2,no_sd,3,4,0.968208,Thank you|Yes
+bcic-04-024,4,2,no_sd,3,3,0.00529621,Thank you|Yes
+bcic-04-027,4,2,no_sd,3,3,0.00897552,Thank you|Yes
+bcic-04-029,4,2,no_sd,3,4,0.714809,Thank you|Yes
+bcic-04-034,4,2,no_sd,4,3,0.0818859,Thank you|Yes
+bcic-04-036,4,2,no_sd,3,4,0.916613,Thank you|Yes
+bcic-04-040,4,2,no_sd,4,3,0.21449,Thank you|Yes
+bcic-04-049,4,2,no_sd,4,3,0.212806,Thank you|Yes
+bcic-04-058,4,2,no_sd,4,3,0.107084,Thank you|Yes
+bcic-04-076,4,2,no_sd,4,4,0.993348,Thank you|Yes
+bcic-04-092,4,2,no_sd,3,3,0.114311,Thank you|Yes
+bcic-04-119,4,2,no_sd,4,4,0.94158,Thank you|Yes
+bcic-04-120,4,2,no_sd,4,3,0.109155,Thank you|Yes
+bcic-04-125,4,2,no_sd,4,3,0.0276277,Thank you|Yes
+bcic-04-131,4,2,no_sd,4,3,0.3983,Thank you|Yes
+bcic-04-133,4,2,no_sd,3,4,0.981384,Thank you|Yes
+bcic-04-163,4,2,no_sd,4,3,0.281939,Thank you|Yes
+bcic-04-171,4,2,no_sd,3,4,0.981261,Thank you|Yes
+bcic-04-256,4,2,no_sd,3,3,0.0275164,Thank you|Yes
+bcic-04-260,4,2,no_sd,4,3,0.0806434,Thank you|Yes
+bcic-04-261,4,2,no_sd,3,4,0.977699,Thank you|Yes
+bcic-04-290,4,2,no_sd,4,4,0.641119,Thank you|Yes
+bcic-04-311,4,2,no_sd,4,4,0.983342,Thank you|Yes
+bcic-04-325,4,2,no_sd,3,3,0.0780418,Thank you|Yes
+bcic-04-326,4,2,no_sd,4,4,0.959061,Thank you|Yes
+bcic-04-337,4,2,no_sd,3,4,0.962271,Thank you|Yes
+bcic-04-341,4,2,no_sd,3,3,0.401714,Thank you|Yes
+bcic-04-355,4,2,no_sd,3,3,0.00410624,Thank you|Yes
+bcic-04-356,4,2,no_sd,3,3,0.0411333,Thank you|Yes
+bcic-04-368,4,2,no_sd,4,3,0.120823,Thank you|Yes
+bcic-04-379,4,2,no_sd,4,3,0.011305,Thank you|Yes
+bcic-04-386,4,2,no_sd,3,3,0.0794981,Thank you|Yes
+bcic-04-066,4,3,no_sd,2,4,0.659389,Stop|Yes
+bcic-04-070,4,3,no_sd,2,4,0.538296,Stop|Yes
+bcic-04-072,4,3,no_sd,2,4,0.558683,Stop|Yes
+bcic-04-074,4,3,no_sd,2,2,0.131956,Stop|Yes
+bcic-04-075,4,3,no_sd,2,4,0.9175,Stop|Yes
+bcic-04-080,4,3,no_sd,4,4,0.875095,Stop|Yes
+bcic-04-083,4,3,no_sd,4,4,0.82175,Stop|Yes
+bcic-04-091,4,3,no_sd,4,4,0.962825,Stop|Yes
+bcic-04-111,4,3,no_sd,2,4,0.854236,Stop|Yes
+bcic-04-121,4,3,no_sd,4,4,0.987211,Stop|Yes
+bcic-04-148,4,3,no_sd,2,2,0.424209,Stop|Yes
+bcic-04-155,4,3,no_sd,4,4,0.988077,Stop|Yes
+bcic-04-165,4,3,no_sd,4,4,0.983371,Stop|Yes
+bcic-04-193,4,3,no_sd,2,2,0.146737,Stop|Yes
+bcic-04-199,4,3,no_sd,4,4,0.976641,Stop|Yes
+bcic-04-236,4,3,no_sd,4,4,0.813603,Stop|Yes
+bcic-04-240,4,3,no_sd,4,2,0.426057,Stop|Yes
+bcic-04-241,4,3,no_sd,2,4,0.969008,Stop|Yes
+bcic-04-247,4,3,no_sd,2,2,0.35159,Stop|Yes
+bcic-04-278,4,3,no_sd,4,4,0.658173,Stop|Yes
+bcic-04-282,4,3,no_sd,4,4,0.69189,Stop|Yes
+bcic-04-285,4,3,no_sd,2,4,0.929171,Stop|Yes
+bcic-04-296,4,3,no_sd,4,4,0.966521,Stop|Yes
+bcic-04-303,4,3,no_sd,4,4,0.925303,Stop|Yes
+bcic-04-306,4,3,no_sd,2,2,0.00632222,Stop|Yes
+bcic-04-308,4,3,no_sd,2,2,0.260736,Stop|Yes
+bcic-04-309,4,3,no_sd,2,4,0.679133,Stop|Yes
+bcic-04-324,4,3,no_sd,4,4,0.638,Stop|Yes
+bcic-04-331,4,3,no_sd,4,4,0.677272,Stop|Yes
+bcic-04-338,4,3,no_sd,2,2,0.356001,Stop|Yes
+bcic-04-359,4,3,no_sd,2,2,0.298411,Stop|Yes
+bcic-04-378,4,3,no_sd,4,4,0.88752,Stop|Yes
+bcic-04-078,4,4,no_sd,2,3,0.562989,Stop|Thank you
+bcic-04-081,4,4,no_sd,2,2,0.458857,Stop|Thank you
+bcic-04-082,4,4,no_sd,3,2,0.250392,Stop|Thank you
+bcic-04-087,4,4,no_sd,2,3,0.609217,Stop|Thank you
+bcic-04-090,4,4,no_sd,2,3,0.653731,Stop|Thank you
+bcic-04-095,4,4,no_sd,2,2,0.42631,Stop|Thank you
+bcic-04-099,4,4,no_sd,3,2,0.355056,Stop|Thank you
+bcic-04-104,4,4,no_sd,2,2,0.472485,Stop|Thank you
+bcic-04-108,4,4,no_sd,3,2,0.464454,Stop|Thank you
+bcic-04-113,4,4,no_sd,2,2,0.390733,Stop|Thank you
+bcic-04-114,4,4,no_sd,3,3,0.798644,Stop|Thank you
+bcic-04-115,4,4,no_sd,2,3,0.674618,Stop|Thank you
+bcic-04-127,4,4,no_sd,2,2,0.244236,Stop|Thank you
+bcic-04-137,4,4,no_sd,2,3,0.597069,Stop|Thank you
+bcic-04-154,4,4,no_sd,3,2,0.458814,Stop|Thank you
+bcic-04-159,4,4,no_sd,2,2,0.449064,Stop|Thank you
+bcic-04-190,4,4,no_sd,3,2,0.365105,Stop|Thank you
+bcic-04-198,4,4,no_sd,2,3,0.61885,Stop|Thank you
+bcic-04-207,4,4,no_sd,3,2,0.488091,Stop|Thank you
+bcic-04-219,4,4,no_sd,3,2,0.449416,Stop|Thank you
+bcic-04-238,4,4,no_sd,3,2,0.414382,Stop|Thank you
+bcic-04-250,4,4,no_sd,2,3,0.510759,Stop|Thank you
+bcic-04-253,4,4,no_sd,2,2,0.208147,Stop|Thank you
+bcic-04-267,4,4,no_sd,3,2,0.27109,Stop|Thank you
+bcic-04-281,4,4,no_sd,3,2,0.216597,Stop|Thank you
+bcic-04-299,4,4,no_sd,3,2,0.203341,Stop|Thank you
+bcic-04-312,4,4,no_sd,3,3,0.531318,Stop|Thank you
+bcic-04-339,4,4,no_sd,3,3,0.781814,Stop|Thank you
+bcic-04-360,4,4,no_sd,2,2,0.173007,Stop|Thank you
+bcic-04-373,4,4,no_sd,2,3,0.514939,Stop|Thank you
+bcic-04-394,4,4,no_sd,3,2,0.479044,Stop|Thank you
+bcic-04-397,4,4,no_sd,3,2,0.335571,Stop|Thank you
+bcic-04-153,4,5,no_sd,2,2,0.118824,Stop|Yes
+bcic-04-156,4,5,no_sd,2,4,0.73876,Stop|Yes
+bcic-04-170,4,5,no_sd,4,2,0.0188134,Stop|Yes
+bcic-04-175,4,5,no_sd,2,2,0.299078,Stop|Yes
+bcic-04-176,4,5,no_sd,2,4,0.64847,Stop|Yes
+bcic-04-178,4,5,no_sd,4,2,0.167093,Stop|Yes
+bcic-04-183,4,5,no_sd,2,4,0.92749,Stop|Yes
+bcic-04-187,4,5,no_sd,4,2,0.39545,Stop|Yes
+bcic-04-188,4,5,no_sd,4,2,0.199098,Stop|Yes
+bcic-04-191,4,5,no_sd,4,2,0.131396,Stop|Yes
+bcic-04-209,4,5,no_sd,4,2,0.11896,Stop|Yes
+bcic-04-244,4,5,no_sd,4,4,0.652693,Stop|Yes
+bcic-04-255,4,5,no_sd,2,4,0.839403,Stop|Yes
+bcic-04-258,4,5,no_sd,2,4,0.801935,Stop|Yes
+bcic-04-259,4,5,no_sd,4,4,0.659332,Stop|Yes
+bcic-04-262,4,5,no_sd,4,2,0.334244,Stop|Yes
+bcic-04-266,4,5,no_sd,2,2,0.174539,Stop|Yes
+bcic-04-269,4,5,no_sd,2,2,0.0896586,Stop|Yes
+bcic-04-280,4,5,no_sd,4,2,0.0371386,Stop|Yes
+bcic-04-283,4,5,no_sd,4,2,0.013473,Stop|Yes
+bcic-04-287,4,5,no_sd,2,4,0.790031,Stop|Yes
+bcic-04-300,4,5,no_sd,4,2,0.0988599,Stop|Yes
+bcic-04-322,4,5,no_sd,4,4,0.561546,Stop|Yes
+bcic-04-347,4,5,no_sd,4,2,0.247044,Stop|Yes
+bcic-04-349,4,5,no_sd,2,2,0.00329693,Stop|Yes
+bcic-04-353,4,5,no_sd,2,4,0.99676,Stop|Yes
+bcic-04-357,4,5,no_sd,2,4,0.701291,Stop|Yes
+bcic-04-366,4,5,no_sd,2,4,0.879445,Stop|Yes
+bcic-04-372,4,5,no_sd,2,4,0.646693,Stop|Yes
+bcic-04-375,4,5,no_sd,4,2,0.157077,Stop|Yes
+bcic-04-385,4,5,no_sd,2,2,0.158273,Stop|Yes
+bcic-04-393,4,5,no_sd,4,2,0.216663,Stop|Yes
+bcic-05-000,5,1,no_sd,3,3,0.656664,Hello|Thank you
+bcic-05-001,5,1,no_sd,0,3,0.542904,Hello|Thank you
+bcic-05-004,5,1,no_sd,0,3,0.580137,Hello|Thank you
+bcic-05-010,5,1,no_sd,0,3,0.630613,Hello|Thank you
+bcic-05-012,5,1,no_sd,0,0,0.319083,Hello|Thank you
+bcic-05-015,5,1,no_sd,3,0,0.094148,Hello|Thank you
+bcic-05-018,5,1,no_sd,3,0,0.231949,Hello|Thank you
+bcic-05-019,5,1,no_sd,3,3,0.904664,Hello|Thank you
+bcic-05-043,5,1,no_sd,3,3,0.660692,Hello|Thank you
+bcic-05-053,5,1,no_sd,0,0,0.463751,Hello|Thank you
+bcic-05-056,5,1,no_sd,3,0,0.358064,Hello|Thank you
+bcic-05-078,5,1,no_sd,0,0,0.122155,Hello|Thank you
+bcic-05-089,5,1,no_sd,0,0,0.217683,Hello|Thank you
+bcic-05-090,5,1,no_sd,3,0,0.0140977,Hello|Thank you
+bcic-05-144,5,1,no_sd,0,3,0.69477,Hello|Thank you
+bcic-05-148,5,1,no_sd,0,3,0.820006,Hello|Thank you
+bcic-05-169,5,1,no_sd,3,0,0.283857,Hello|Thank you
+bcic-05-220,5,1,no_sd,3,3,0.587633,Hello|Thank you
+bcic-05-246,5,1,no_sd,3,3,0.6133,Hello|Thank you
+bcic-05-247,5,1,no_sd,3,3,0.516199,Hello|Thank you
+bcic-05-268,5,1,no_sd,0,0,0.049027,Hello|Thank you
+bcic-05-272,5,1,no_sd,3,3,0.515901,Hello|Thank you
+bcic-05-294,5,1,no_sd,3,0,0.210629,Hello|Thank you
+bcic-05-325,5,1,no_sd,0,3,0.751793,Hello|Thank you
+bcic-05-329,5,1,no_sd,0,3,0.71826,Hello|Thank you
+bcic-05-331,5,1,no_sd,3,0,0.432423,Hello|Thank you
+bcic-05-336,5,1,no_sd,0,3,0.84192,Hello|Thank you
+bcic-05-344,5,1,no_sd,0,0,0.109402,Hello|Thank you
+bcic-05-348,5,1,no_sd,0,0,0.12179,Hello|Thank you
+bcic-05-373,5,1,no_sd,3,0,0.462096,Hello|Thank you
+bcic-05-391,5,1,no_sd,3,0,0.240594,Hello|Thank you
+bcic-05-395,5,1,no_sd,0,0,0.388719,Hello|Thank you
+bcic-05-026,5,2,no_sd,2,2,0.190463,Stop|Thank you
+bcic-05-028,5,2,no_sd,3,2,0.121058,Stop|Thank you
+bcic-05-029,5,2,no_sd,3,3,0.938984,Stop|Thank you
+bcic-05-038,5,2,no_sd,2,2,0.291655,Stop|Thank you
+bcic-05-041,5,2,no_sd,3,2,0.178507,Stop|Thank you
+bcic-05-042,5,2,no_sd,2,2,0.286242,Stop|Thank you
+bcic-05-044,5,2,no_sd,2,3,0.845568,Stop|Thank you
+bcic-05-045,5,2,no_sd,3,2,0.210596,Stop|Thank you
+bcic-05-047,5,2,no_sd,3,2,0.488656,Stop|Thank you
+bcic-05-050,5,2,no_sd,2,3,0.798925,Stop|Thank you
+bcic-05-059,5,2,no_sd,3,3,0.577497,Stop|Thank you
+bcic-05-064,5,2,no_sd,2,3,0.904124,Stop|Thank you
+bcic-05-086,5,2,no_sd,2,2,0.320494,Stop|Thank you
+bcic-05-093,5,2,no_sd,2,3,0.658582,Stop|Thank you
+bcic-05-107,5,2,no_sd,3,2,0.229852,Stop|Thank you
+bcic-05-110,5,2,no_sd,3,3,0.513152,Stop|Thank you
+bcic-05-128,5,2,no_sd,3,2,0.424777,Stop|Thank you
+bcic-05-136,5,2,no_sd,3,2,0.366237,Stop|Thank you
+bcic-05-170,5,2,no_sd,3,3,0.581224,Stop|Thank you
+bcic-05-186,5,2,no_sd,3,2,0.209815,Stop|Thank you
+bcic-05-195,5,2,no_sd,3,3,0.876128,Stop|Thank you
+bcic-05-240,5,2,no_sd,2,3,0.916358,Stop|Thank you
+bcic-05-257,5,2,no_sd,3,2,0.357393,Stop|Thank you
+bcic-05-258,5,2,no_sd,2,3,0.914357,Stop|Thank you
+bcic-05-273,5,2,no_sd,2,2,0.110249,Stop|Thank you
+bcic-05-284,5,2,no_sd,2,2,0.434503,Stop|Thank you
+bcic-05-304,5,2,no_sd,2,3,0.982504,Stop|Thank you
+bcic-05-340,5,2,no_sd,2,3,0.780689,Stop|Thank you
+bcic-05-342,5,2,no_sd,2,2,0.215376,Stop|Thank you
+bcic-05-346,5,2,no_sd,2,3,0.923653,Stop|Thank you
+bcic-05-384,5,2,no_sd,3,3,0.787741,Stop|Thank you
+bcic-05-393,5,2,no_sd,3,2,0.180067,Stop|Thank you
+bcic-05-033,5,3,no_sd,0,0,0.357881,Hello|Yes
+bcic-05-051,5,3,no_sd,0,4,0.57703,Hello|Yes
+bcic-05-054,5,3,no_sd,0,4,0.604084,Hello|Yes
+bcic-05-057,5,3,no_sd,0,4,0.600323,Hello|Yes
+bcic-05-060,5,3,no_sd,0,0,0.291646,Hello|Yes
+bcic-05-062,5,3,no_sd,0,4,0.786087,Hello|Yes
+bcic-05-070,5,3,no_sd,4,4,0.802318,Hello|Yes
+bcic-05-079,5,3,no_sd,4,0,0.323334,Hello|Yes
+bcic-05-106,5,3,no_sd,0,0,0.497471,Hello|Yes
+bcic-05-112,5,3,no_sd,0,0,0.171761,Hello|Yes
+bcic-05-118,5,3,no_sd,0,0,0.310491,Hello|Yes
+bcic-05-119,5,3,no_sd,0,0,0.415044,Hello|Yes
+bcic-05-121,5,3,no_sd,0,0,0.302737,Hello|Yes
+bcic-05-126,5,3,no_sd,4,0,0.264071,Hello|Yes
+bcic-05-130,5,3,no_sd,0,4,0.557483,Hello|Yes
+bcic-05-143,5,3,no_sd,4,4,0.527292,Hello|Yes
+bcic-05-153,5,3,no_sd,0,4,0.545808,Hello|Yes
+bcic-05-178,5,3,no_sd,4,0,0.479664,Hello|Yes
+bcic-05-184,5,3,no_sd,4,4,0.626954,Hello|Yes
+bcic-05-187,5,3,no_sd,0,0,0.316034,Hello|Yes
+bcic-05-188,5,3,no_sd,4,4,0.80045,Hello|Yes
+bcic-05-199,5,3,no_sd,4,4,0.699105,Hello|Yes
+bcic-05-200,5,3,no_sd,4,4,0.776377,Hello|Yes
+bcic-05-224,5,3,no_sd,4,0,0.389628,Hello|Yes
+bcic-05-230,5,3,no_sd,4,0,0.467146,Hello|Yes
+bcic-05-251,5,3,no_sd,4,0,0.431477,Hello|Yes
+bcic-05-259,5,3,no_sd,4,0,0.402732,Hello|Yes
+bcic-05-260,5,3,no_sd,4,4,0.723118,Hello|Yes
+bcic-05-301,5,3,no_sd,0,0,0.480963,Hello|Yes
+bcic-05-368,5,3,no_sd,4,4,0.867688,Hello|Yes
+bcic-05-378,5,3,no_sd,4,0,0.466752,Hello|Yes
+bcic-05-394,5,3,no_sd,0,0,0.327367,Hello|Yes
+bcic-05-076,5,4,no_sd,0,0,0.211159,Hello|Yes
+bcic-05-080,5,4,no_sd,0,4,0.787779,Hello|Yes
+bcic-05-100,5,4,no_sd,0,4,0.542689,Hello|Yes
+bcic-05-108,5,4,no_sd,0,0,0.313518,Hello|Yes
+bcic-05-117,5,4,no_sd,0,4,0.821575,Hello|Yes
+bcic-05-147,5,4,no_sd,4,4,0.686533,Hello|Yes
+bcic-05-152,5,4,no_sd,4,0,0.478124,Hello|Yes
+bcic-05-164,5,4,no_sd,0,4,0.566624,Hello|Yes
+bcic-05-167,5,4,no_sd,4,4,0.53854,Hello|Yes
+bcic-05-171,5,4,no_sd,4,4,0.627718,Hello|Yes
+bcic-05-181,5,4,no_sd,0,0,0.385688,Hello|Yes
+bcic-05-182,5,4,no_sd,0,4,0.835142,Hello|Yes
+bcic-05-191,5,4,no_sd,4,0,0.23857,Hello|Yes
+bcic-05-197,5,4,no_sd,4,4,0.870564,Hello|Yes
+bcic-05-217,5,4,no_sd,4,4,0.774086,Hello|Yes
+bcic-05-223,5,4,no_sd,4,0,0.337738,Hello|Yes
+bcic-05-237,5,4,no_sd,4,4,0.667695,Hello|Yes
+bcic-05-276,5,4,no_sd,0,4,0.544664,Hello|Yes
+bcic-05-282,5,4,no_sd,0,0,0.345097,Hello|Yes
+bcic-05-283,5,4,no_sd,0,4,0.919965,Hello|Yes
+bcic-05-287,5,4,no_sd,0,0,0.210301,Hello|Yes
+bcic-05-291,5,4,no_sd,4,4,0.550274,Hello|Yes
+bcic-05-300,5,4,no_sd,4,4,0.798738,Hello|Yes
+bcic-05-302,5,4,no_sd,4,4,0.884664,Hello|Yes
+bcic-05-312,5,4,no_sd,4,4,0.712318,Hello|Yes
+bcic-05-337,5,4,no_sd,4,0,0.481432,Hello|Yes
+bcic-05-350,5,4,no_sd,0,4,0.831605,Hello|Yes
+bcic-05-355,5,4,no_sd,4,4,0.836831,Hello|Yes
+bcic-05-357,5,4,no_sd,4,0,0.196146,Hello|Yes
+bcic-05-367,5,4,no_sd,0,0,0.380626,Hello|Yes
+bcic-05-374,5,4,no_sd,0,4,0.704956,Hello|Yes
+bcic-05-397,5,4,no_sd,0,0,0.36667,Hello|Yes
+bcic-05-120,5,5,no_sd,0,3,0.559576,Hello|Thank you
+bcic-05-129,5,5,no_sd,0,3,0.900248,Hello|Thank you
+bcic-05-140,5,5,no_sd,3,0,0.279293,Hello|Thank you
+bcic-05-154,5,5,no_sd,3,3,0.574969,Hello|Thank you
+bcic-05-155,5,5,no_sd,3,0,0.394145,Hello|Thank you
+bcic-05-163,5,5,no_sd,3,3,0.812959,Hello|Thank you
+bcic-05-175,5,5,no_sd,3,3,0.652879,Hello|Thank you
+bcic-05-205,5,5,no_sd,0,0,0.193741,Hello|Thank you
+bcic-05-212,5,5,no_sd,3,3,0.669881,Hello|Thank you
+bcic-05-227,5,5,no_sd,0,3,0.583511,Hello|Thank you
+bcic-05-229,5,5,no_sd,3,3,0.51109,Hello|Thank you
+bcic-05-231,5,5,no_sd,0,3,0.841409,Hello|Thank you
+bcic-05-234,5,5,no_sd,0,3,0.504041,Hello|Thank you
+bcic-05-244,5,5,no_sd,0,0,0.264703,Hello|Thank you
+bcic-05-249,5,5,no_sd,0,0,0.34851,Hello|Thank you
+bcic-05-255,5,5,no_sd,0,3,0.7698,Hello|Thank you
+bcic-05-264,5,5,no_sd,3,3,0.927291,Hello|Thank you
+bcic-05-271,5,5,no_sd,3,0,0.334823,Hello|Thank you
+bcic-05-277,5,5,no_sd,3,3,0.738536,Hello|Thank you
+bcic-05-299,5,5,no_sd,3,0,0.264634,Hello|Thank you
+bcic-05-307,5,5,no_sd,0,3,0.84736,Hello|Thank you
+bcic-05-308,5,5,no_sd,3,0,0.452493,Hello|Thank you
+bcic-05-313,5,5,no_sd,3,3,0.631665,Hello|Thank you
+bcic-05-314,5,5,no_sd,0,0,0.0623412,Hello|Thank you
+bcic-05-315,5,5,no_sd,3,3,0.823077,Hello|Thank you
+bcic-05-326,5,5,no_sd,3,3,0.823646,Hello|Thank you
+bcic-05-327,5,5,no_sd,3,3,0.617847,Hello|Thank you
+bcic-05-335,5,5,no_sd,0,3,0.544906,Hello|Thank you
+bcic-05-343,5,5,no_sd,0,3,0.678414,Hello|Thank you
+bcic-05-356,5,5,no_sd,0,0,0.381322,Hello|Thank you
+bcic-05-362,5,5,no_sd,0,3,0.510173,Hello|Thank you
+bcic-05-399,5,5,no_sd,0,3,0.854487,Hello|Thank you
+bcic-06-000,6,1,no_sd,0,2,0.586737,Hello|Stop
+bcic-06-001,6,1,no_sd,0,0,0.443719,Hello|Stop
+bcic-06-005,6,1,no_sd,2,0,0.351194,Hello|Stop
+bcic-06-011,6,1,no_sd,2,2,0.615595,Hello|Stop
+bcic-06-013,6,1,no_sd,0,2,0.995992,Hello|Stop
+bcic-06-015,6,1,no_sd,2,0,0.350207,Hello|Stop
+bcic-06-017,6,1,no_sd,0,2,0.99745,Hello|Stop
+bcic-06-018,6,1,no_sd,0,0,0.384241,Hello|Stop
+bcic-06-019,6,1,no_sd,2,2,0.638731,Hello|Stop
+bcic-06-020,6,1,no_sd,2,2,0.633196,Hello|Stop
+bcic-06-023,6,1,no_sd,2,2,0.709466,Hello|Stop
+bcic-06-030,6,1,no_sd,0,2,0.998568,Hello|Stop
+bcic-06-040,6,1,no_sd,2,2,0.588387,Hello|Stop
+bcic-06-062,6,1,no_sd,2,0,0.342282,Hello|Stop
+bcic-06-063,6,1,no_sd,2,2,0.814672,Hello|Stop
+bcic-06-087,6,1,no_sd,0,0,0.40186,Hello|Stop
+bcic-06-088,6,1,no_sd,0,2,0.998515,Hello|Stop
+bcic-06-132,6,1,no_sd,0,2,0.522798,Hello|Stop
+bcic-06-161,6,1,no_sd,2,2,0.660725,Hello|Stop
+bcic-06-164,6,1,no_sd,0,0,0.378719,Hello|Stop
+bcic-06-188,6,1,no_sd,0,0,0.401978,Hello|Stop
+bcic-06-191,6,1,no_sd,0,2,0.748889,Hello|Stop
+bcic-06-222,6,1,no_sd,2,2,0.645079,Hello|Stop
+bcic-06-224,6,1,no_sd,0,2,0.755616,Hello|Stop
+bcic-06-274,6,1,no_sd,0,2,0.839696,Hello|Stop
+bcic-06-291,6,1,no_sd,2,2,0.718295,Hello|Stop
+bcic-06-294,6,1,no_sd,2,2,0.721038,Hello|Stop
+bcic-06-312,6,1,no_sd,2,0,0.432835,Hello|Stop
+bcic-06-317,6,1,no_sd,2,0,0.125788,Hello|Stop
+bcic-06-335,6,1,no_sd,0,2,0.617404,Hello|Stop
+bcic-06-373,6,1,no_sd,0,2,0.696646,Hello|Stop
+bcic-06-379,6,1,no_sd,2,2,0.579114,Hello|Stop
+bcic-06-025,6,2,no_sd,2,2,0.540776,Hello|Stop
+bcic-06-026,6,2,no_sd,2,0,0.236961,Hello|Stop
+bcic-06-028,6,2,no_sd,0,0,0.431729,Hello|Stop
+bcic-06-034,6,2,no_sd,2,0,0.285319,Hello|Stop
+bcic-06-038,6,2,no_sd,2,0,0.212457,Hello|Stop
+bcic-06-039,6,2,no_sd,0,2,0.650043,Hello|Stop
+bcic-06-044,6,2,no_sd,2,2,0.575804,Hello|Stop
+bcic-06-050,6,2,no_sd,2,2,0.547226,Hello|Stop
+bcic-06-052,6,2,no_sd,0,0,0.197317,Hello|Stop
+bcic-06-064,6,2,no_sd,0,0,0.369308,Hello|Stop
+bcic-06-094,6,2,no_sd,0,0,0.196495,Hello|Stop
+bcic-06-109,6,2,no_sd,2,2,0.717746,Hello|Stop
+bcic-06-122,6,2,no_sd,0,2,0.715419,Hello|Stop
+bcic-06-138,6,2,no_sd,0,0,0.135976,Hello|Stop
+bcic-06-141,6,2,no_sd,2,2,0.600534,Hello|Stop
+bcic-06-181,6,2,no_sd,0,0,0.432319,Hello|Stop
+bcic-06-197,6,2,no_sd,0,2,0.789401,Hello|Stop
+bcic-06-203,6,2,no_sd,0,0,0.396574,Hello|Stop
+bcic-06-236,6,2,no_sd,0,2,0.76722,Hello|Stop
+bcic-06-237,6,2,no_sd,2,0,0.34588,Hello|Stop
+bcic-06-250,6,2,no_sd,0,0,0.39431,Hello|Stop
+bcic-06-295,6,2,no_sd,2,2,0.655402,Hello|Stop
+bcic-06-297,6,2,no_sd,2,0,0.28014,Hello|Stop
+bcic-06-310,6,2,no_sd,0,2,0.53908,Hello|Stop
+bcic-06-326,6,2,no_sd,2,0,0.497337,Hello|Stop
+bcic-06-332,6,2,no_sd,0,0,0.373156,Hello|Stop
+bcic-06-333,6,2,no_sd,2,2,0.787908,Hello|Stop
+bcic-06-338,6,2,no_sd,2,2,0.880031,Hello|Stop
+bcic-06-349,6,2,no_sd,2,0,0.376768,Hello|Stop
+bcic-06-371,6,2,no_sd,0,0,0.29793,Hello|Stop
+bcic-06-392,6,2,no_sd,0,2,0.598242,Hello|Stop
+bcic-06-396,6,2,no_sd,2,0,0.481201,Hello|Stop
+bcic-06-046,6,3,no_sd,2,0,0.141223,Hello|Stop
+bcic-06-056,6,3,no_sd,2,2,0.915749,Hello|Stop
+bcic-06-057,6,3,no_sd,2,2,0.512286,Hello|Stop
+bcic-06-065,6,3,no_sd,2,0,0.411764,Hello|Stop
+bcic-06-075,6,3,no_sd,0,0,0.494808,Hello|Stop
+bcic-06-079,6,3,no_sd,2,2,0.931999,Hello|Stop
+bcic-06-082,6,3,no_sd,0,0,0.204486,Hello|Stop
+bcic-06-083,6,3,no_sd,2,0,0.144509,Hello|Stop
+bcic-06-084,6,3,no_sd,0,0,0.371097,Hello|Stop
+bcic-06-086,6,3,no_sd,2,0,0.397143,Hello|Stop
+bcic-06-092,6,3,no_sd,0,2,0.885568,Hello|Stop
+bcic-06-098,6,3,no_sd,0,2,0.811502,Hello|Stop
+bcic-06-099,6,3,no_sd,0,2,0.89605,Hello|Stop
+bcic-06-101,6,3,no_sd,0,0,0.307898,Hello|Stop
+bcic-06-136,6,3,no_sd,2,2,0.537971,Hello|Stop
+bcic-06-137,6,3,no_sd,0,0,0.238488,Hello|Stop
+bcic-06-166,6,3,no_sd,2,0,0.253007,Hello|Stop
+bcic-06-168,6,3,no_sd,0,0,0.417727,Hello|Stop
+bcic-06-201,6,3,no_sd,2,2,0.917673,Hello|Stop
+bcic-06-205,6,3,no_sd,0,0,0.135949,Hello|Stop
+bcic-06-214,6,3,no_sd,2,2,0.921395,Hello|Stop
+bcic-06-217,6,3,no_sd,2,2,0.533054,Hello|Stop
+bcic-06-218,6,3,no_sd,0,0,0.423512,Hello|Stop
+bcic-06-226,6,3,no_sd,0,0,0.387079,Hello|Stop
+bcic-06-254,6,3,no_sd,0,2,0.846686,Hello|Stop
+bcic-06-265,6,3,no_sd,0,0,0.299731,Hello|Stop
+bcic-06-273,6,3,no_sd,2,2,0.845269,Hello|Stop
+bcic-06-276,6,3,no_sd,2,0,0.309795,Hello|Stop
+bcic-06-350,6,3,no_sd,0,0,0.177995,Hello|Stop
+bcic-06-354,6,3,no_sd,2,0,0.211211,Hello|Stop
+bcic-06-390,6,3,no_sd,2,0,0.299089,Hello|Stop
+bcic-06-393,6,3,no_sd,0,2,0.711469,Hello|Stop
+bcic-06-072,6,4,no_sd,2,2,0.550597,Help me|Stop
+bcic-06-073,6,4,no_sd,2,2,0.674413,Help me|Stop
+bcic-06-078,6,4,no_sd,2,2,0.768959,Help me|Stop
+bcic-06-081,6,4,no_sd,2,1,0.323333,Help me|Stop
+bcic-06-089,6,4,no_sd,2,2,0.766425,Help me|Stop
+bcic-06-090,6,4,no_sd,2,2,0.772793,Help me|Stop
+bcic-06-105,6,4,no_sd,2,2,0.697031,Help me|Stop
+bcic-06-118,6,4,no_sd,1,2,0.7041,Help me|Stop
+bcic-06-119,6,4,no_sd,2,2,0.6236,Help me|Stop
+bcic-06-120,6,4,no_sd,1,2,0.649481,Help me|Stop
+bcic-06-126,6,4,no_sd,1,2,0.870482,Help me|Stop
+bcic-06-127,6,4,no_sd,1,2,0.637335,Help me|Stop
+bcic-06-130,6,4,no_sd,1,2,0.736537,Help me|Stop
+bcic-06-133,6,4,no_sd,2,2,0.781718,Help me|Stop
+bcic-06-144,6,4,no_sd,1,2,0.768819,Help me|Stop
+bcic-06-187,6,4,no_sd,1,1,0.464892,Help me|Stop
+bcic-06-195,6,4,no_sd,2,2,0.655929,Help me|Stop
+bcic-06-198,6,4,no_sd,1,2,0.517758,Help me|Stop
+bcic-06-199,6,4,no_sd,1,2,0.569304,Help me|Stop
+bcic-06-213,6,4,no_sd,2,1,0.44372,Help me|Stop
+bcic-06-241,6,4,no_sd,1,2,0.535258,Help me|Stop
+bcic-06-258,6,4,no_sd,2,1,0.311171,Help me|Stop
+bcic-06-269,6,4,no_sd,2,2,0.556324,Help me|Stop
+bcic-06-279,6,4,no_sd,1,2,0.729355,Help me|Stop
+bcic-06-283,6,4,no_sd,1,2,0.875349,Help me|Stop
+bcic-06-293,6,4,no_sd,1,2,0.845621,Help me|Stop
+bcic-06-313,6,4,no_sd,1,1,0.481826,Help me|Stop
+bcic-06-314,6,4,no_sd,2,2,0.871542,Help me|Stop
+bcic-06-324,6,4,no_sd,1,1,0.318263,Help me|Stop
+bcic-06-368,6,4,no_sd,1,2,0.694748,Help me|Stop
+bcic-06-369,6,4,no_sd,2,2,0.778889,Help me|Stop
+bcic-06-370,6,4,no_sd,2,1,0.405112,Help me|Stop
+bcic-06-129,6,5,no_sd,2,2,0.588433,Hello|Stop
+bcic-06-135,6,5,no_sd,2,0,0.07391,Hello|Stop
+bcic-06-147,6,5,no_sd,0,0,0.0197951,Hello|Stop
+bcic-06-152,6,5,no_sd,0,2,0.829774,Hello|Stop
+bcic-06-157,6,5,no_sd,0,2,0.858764,Hello|Stop
+bcic-06-171,6,5,no_sd,0,2,0.816008,Hello|Stop
+bcic-06-180,6,5,no_sd,2,0,0.0330506,Hello|Stop
+bcic-06-184,6,5,no_sd,2,0,0.0894694,Hello|Stop
+bcic-06-196,6,5,no_sd,2,2,0.851833,Hello|Stop
+bcic-06-206,6,5,no_sd,2,0,0.0738864,Hello|Stop
+bcic-06-221,6,5,no_sd,0,2,0.602986,Hello|Stop
+bcic-06-228,6,5,no_sd,2,2,0.914016,Hello|Stop
+bcic-06-233,6,5,no_sd,0,2,0.82353,Hello|Stop
+bcic-06-255,6,5,no_sd,0,0,0.441256,Hello|Stop
+bcic-06-256,6,5,no_sd,2,2,0.973902,Hello|Stop
+bcic-06-278,6,5,no_sd,0,0,0.0367923,Hello|Stop
+bcic-06-282,6,5,no_sd,0,2,0.901359,Hello|Stop
+bcic-06-286,6,5,no_sd,0,0,0.481921,Hello|Stop
+bcic-06-289,6,5,no_sd,2,2,0.532783,Hello|Stop
+bcic-06-305,6,5,no_sd,0,0,0.0552136,Hello|Stop
+bcic-06-308,6,5,no_sd,2,2,0.876433,Hello|Stop
+bcic-06-315,6,5,no_sd,2,2,0.92836,Hello|Stop
+bcic-06-331,6,5,no_sd,0,0,0.203977,Hello|Stop
+bcic-06-345,6,5,no_sd,0,0,0.149276,Hello|Stop
+bcic-06-348,6,5,no_sd,2,0,0.30714,Hello|Stop
+bcic-06-359,6,5,no_sd,0,2,0.62204,Hello|Stop
+bcic-06-360,6,5,no_sd,2,0,0.0570433,Hello|Stop
+bcic-06-366,6,5,no_sd,0,2,0.894188,Hello|Stop
+bcic-06-367,6,5,no_sd,0,0,0.296641,Hello|Stop
+bcic-06-372,6,5,no_sd,2,0,0.104148,Hello|Stop
+bcic-06-377,6,5,no_sd,2,0,0.480855,Hello|Stop
+bcic-06-388,6,5,no_sd,2,0,0.0269208,Hello|Stop
+bcic-07-001,7,1,no_sd,2,1,0.138892,Help me|Stop
+bcic-07-005,7,1,no_sd,1,1,0.274701,Help me|Stop
+bcic-07-006,7,1,no_sd,1,1,0.486582,Help me|Stop
+bcic-07-013,7,1,no_sd,2,1,0.269325,Help me|Stop
+bcic-07-014,7,1,no_sd,1,2,0.749198,Help me|Stop
+bcic-07-017,7,1,no_sd,1,1,0.329477,Help me|Stop
+bcic-07-028,7,1,no_sd,2,2,0.651469,Help me|Stop
+bcic-07-029,7,1,no_sd,2,2,0.794235,Help me|Stop
+bcic-07-035,7,1,no_sd,2,1,0.206551,Help me|Stop
+bcic-07-047,7,1,no_sd,2,1,0.431438,Help me|Stop
+bcic-07-050,7,1,no_sd,2,1,0.117618,Help me|Stop
+bcic-07-054,7,1,no_sd,1,1,0.396524,Help me|Stop
+bcic-07-068,7,1,no_sd,1,2,0.624833,Help me|Stop
+bcic-07-076,7,1,no_sd,1,2,0.575893,Help me|Stop
+bcic-07-080,7,1,no_sd,2,2,0.856605,Help me|Stop
+bcic-07-105,7,1,no_sd,1,1,0.495483,Help me|Stop
+bcic-07-153,7,1,no_sd,2,1,0.292359,Help me|Stop
+bcic-07-154,7,1,no_sd,1,2,0.585867,Help me|Stop
+bcic-07-160,7,1,no_sd,1,2,0.55963,Help me|Stop
+bcic-07-171,7,1,no_sd,1,1,0.126269,Help me|Stop
+bcic-07-186,7,1,no_sd,2,1,0.177799,Help me|Stop
+bcic-07-214,7,1,no_sd,2,1,0.165775,Help me|Stop
+bcic-07-228,7,1,no_sd,2,1,0.183236,Help me|Stop
+bcic-07-251,7,1,no_sd,2,2,0.825716,Help me|Stop
+bcic-07-282,7,1,no_sd,1,1,0.323443,Help me|Stop
+bcic-07-303,7,1,no_sd,1,2,0.58538,Help me|Stop
+bcic-07-319,7,1,no_sd,1,1,0.312246,Help me|Stop
+bcic-07-322,7,1,no_sd,1,1,0.384784,Help me|Stop
+bcic-07-345,7,1,no_sd,1,1,0.246038,Help me|Stop
+bcic-07-358,7,1,no_sd,2,1,0.151129,Help me|Stop
+bcic-07-385,7,1,no_sd,2,2,0.756779,Help me|Stop
+bcic-07-390,7,1,no_sd,2,1,0.402926,Help me|Stop
+bcic-07-021,7,2,no_sd,3,2,0.181759,Stop|Thank you
+bcic-07-022,7,2,no_sd,3,3,0.515045,Stop|Thank you
+bcic-07-023,7,2,no_sd,3,3,0.76267,Stop|Thank you
+bcic-07-027,7,2,no_sd,3,2,0.432907,Stop|Thank you
+bcic-07-031,7,2,no_sd,3,3,0.68635,Stop|Thank you
+bcic-07-041,7,2,no_sd,2,2,0.089365,Stop|Thank you
+bcic-07-049,7,2,no_sd,2,3,0.53436,Stop|Thank you
+bcic-07-063,7,2,no_sd,2,3,0.759567,Stop|Thank you
+bcic-07-070,7,2,no_sd,3,2,0.0753173,Stop|Thank you
+bcic-07-075,7,2,no_sd,2,3,0.833196,Stop|Thank you
+bcic-07-078,7,2,no_sd,3,3,0.604504,Stop|Thank you
+bcic-07-127,7,2,no_sd,3,2,0.430024,Stop|Thank you
+bcic-07-140,7,2,no_sd,3,2,0.416675,Stop|Thank you
+bcic-07-159,7,2,no_sd,2,3,0.538712,Stop|Thank you
+bcic-07-182,7,2,no_sd,2,2,0.422229,Stop|Thank you
+bcic-07-195,7,2,no_sd,3,3,0.503783,Stop|Thank you
+bcic-07-204,7,2,no_sd,3,2,0.422093,Stop|Thank you
+bcic-07-207,7,2,no_sd,2,3,0.734583,Stop|Thank you
+bcic-07-209,7,2,no_sd,2,2,0.0631169,Stop|Thank you
+bcic-07-229,7,2,no_sd,3,2,0.336604,Stop|Thank you
+bcic-07-236,7,2,no_sd,2,3,0.506447,Stop|Thank you
+bcic-07-266,7,2,no_sd,2,3,0.856623,Stop|Thank you
+bcic-07-277,7,2,no_sd,2,2,0.0489475,Stop|Thank you
+bcic-07-279,7,2,no_sd,2,2,0.0477202,Stop|Thank you
+bcic-07-300,7,2,no_sd,3,2,0.159854,Stop|Thank you
+bcic-07-308,7,2,no_sd,2,2,0.49221,Stop|Thank you
+bcic-07-323,7,2,no_sd,2,2,0.382554,Stop|Thank you
+bcic-07-335,7,2,no_sd,3,2,0.152382,Stop|Thank you
+bcic-07-371,7,2,no_sd,2,3,0.728655,Stop|Thank you
+bcic-07-377,7,2,no_sd,2,3,0.791641,Stop|Thank you
+bcic-07-382,7,2,no_sd,3,3,0.525724,Stop|Thank you
+bcic-07-388,7,2,no_sd,3,3,0.505721,Stop|Thank you
+bcic-07-036,7,3,no_sd,4,2,0.378505,Stop|Yes
+bcic-07-037,7,3,no_sd,4,2,0.134944,Stop|Yes
+bcic-07-045,7,3,no_sd,4,4,0.979811,Stop|Yes
+bcic-07-046,7,3,no_sd,4,4,0.945638,Stop|Yes
+bcic-07-082,7,3,no_sd,4,4,0.529237,Stop|Yes
+bcic-07-091,7,3,no_sd,2,4,0.990002,Stop|Yes
+bcic-07-099,7,3,no_sd,2,4,0.985154,Stop|Yes
+bcic-07-103,7,3,no_sd,4,2,0.334868,Stop|Yes
+bcic-07-108,7,3,no_sd,2,4,0.570278,Stop|Yes
+bcic-07-116,7,3,no_sd,2,2,0.233808,Stop|Yes
+bcic-07-119,7,3,no_sd,2,2,0.0402404,Stop|Yes
+bcic-07-136,7,3,no_sd,4,2,0.100607,Stop|Yes
+bcic-07-148,7,3,no_sd,4,4,0.566295,Stop|Yes
+bcic-07-156,7,3,no_sd,2,4,0.999934,Stop|Yes
+bcic-07-157,7,3,no_sd,4,2,0.0359367,Stop|Yes
+bcic-07-164,7,3,no_sd,2,2,0.422312,Stop|Yes
+bcic-07-177,7,3,no_sd,2,4,0.93103,Stop|Yes
+bcic-07-179,7,3,no_sd,2,4,0.75104,Stop|Yes
+bcic-07-188,7,3,no_sd,4,4,0.660667,Stop|Yes
+bcic-07-205,7,3,no_sd,2,4,0.969204,Stop|Yes
+bcic-07-206,7,3,no_sd,4,2,0.13795,Stop|Yes
+bcic-07-222,7,3,no_sd,4,4,0.94599,Stop|Yes
+bcic-07-262,7,3,no_sd,4,4,0.976684,Stop|Yes
+bcic-07-264,7,3,no_sd,2,4,0.95172,Stop|Yes
+bcic-07-287,7,3,no_sd,2,2,0.0683411,Stop|Yes
+bcic-07-302,7,3,no_sd,4,4,0.895478,Stop|Yes
+bcic-07-311,7,3,no_sd,4,2,0.070319,Stop|Yes
+bcic-07-325,7,3,no_sd,2,2,0.0173467,Stop|Yes
+bcic-07-327,7,3,no_sd,4,4,0.986408,Stop|Yes
+bcic-07-338,7,3,no_sd,2,4,1,Stop|Yes
+bcic-07-356,7,3,no_sd,2,4,1,Stop|Yes
+bcic-07-367,7,3,no_sd,2,2,0.410519,Stop|Yes
+bcic-07-051,7,4,no_sd,3,4,0.597959,Thank you|Yes
+bcic-07-058,7,4,no_sd,3,3,0.427566,Thank you|Yes
+bcic-07-067,7,4,no_sd,3,3,0.42188,Thank you|Yes
+bcic-07-073,7,4,no_sd,4,3,0.0935206,Thank you|Yes
+bcic-07-079,7,4,no_sd,4,3,0.122474,Thank you|Yes
+bcic-07-097,7,4,no_sd,3,4,0.625015,Thank you|Yes
+bcic-07-104,7,4,no_sd,4,4,0.581731,Thank you|Yes
+bcic-07-112,7,4,no_sd,4,4,0.633061,Thank you|Yes
+bcic-07-114,7,4,no_sd,3,4,0.803784,Thank you|Yes
+bcic-07-149,7,4,no_sd,4,3,0.0746582,Thank you|Yes
+bcic-07-155,7,4,no_sd,4,4,0.643668,Thank you|Yes
+bcic-07-165,7,4,no_sd,4,3,0.367664,Thank you|Yes
+bcic-07-174,7,4,no_sd,3,4,0.639888,Thank you|Yes
+bcic-07-196,7,4,no_sd,3,3,0.466678,Thank you|Yes
+bcic-07-215,7,4,no_sd,4,4,0.693771,Thank you|Yes
+bcic-07-216,7,4,no_sd,4,3,0.196237,Thank you|Yes
+bcic-07-223,7,4,no_sd,3,3,0.416788,Thank you|Yes
+bcic-07-261,7,4,no_sd,4,4,0.616243,Thank you|Yes
+bcic-07-265,7,4,no_sd,3,4,0.5433,Thank you|Yes
+bcic-07-290,7,4,no_sd,3,4,0.601672,Thank you|Yes
+bcic-07-296,7,4,no_sd,3,4,0.822054,Thank you|Yes
+bcic-07-309,7,4,no_sd,3,3,0.445825,Thank you|Yes
+bcic-07-314,7,4,no_sd,3,4,0.529449,Thank you|Yes
+bcic-07-324,7,4,no_sd,3,3,0.0899426,Thank you|Yes
+bcic-07-328,7,4,no_sd,3,4,0.721398,Thank you|Yes
+bcic-07-340,7,4,no_sd,4,3,0.387694,Thank you|Yes
+bcic-07-343,7,4,no_sd,4,4,0.729288,Thank you|Yes
+bcic-07-344,7,4,no_sd,3,3,0.0825854,Thank you|Yes
+bcic-07-348,7,4,no_sd,4,3,0.452623,Thank you|Yes
+bcic-07-375,7,4,no_sd,4,4,0.649112,Thank you|Yes
+bcic-07-396,7,4,no_sd,4,4,0.642811,Thank you|Yes
+bcic-07-398,7,4,no_sd,4,3,0.16061,Thank you|Yes
+bcic-07-100,7,5,no_sd,0,0,0.47757,Hello|Stop
+bcic-07-115,7,5,no_sd,0,2,0.707289,Hello|Stop
+bcic-07-122,7,5,no_sd,0,2,0.637079,Hello|Stop
+bcic-07-158,7,5,no_sd,2,0,0.149914,Hello|Stop
+bcic-07-166,7,5,no_sd,2,0,0.103848,Hello|Stop
+bcic-07-169,7,5,no_sd,2,0,0.141494,Hello|Stop
+bcic-07-170,7,5,no_sd,0,0,0.396776,Hello|Stop
+bcic-07-175,7,5,no_sd,0,2,0.532132,Hello|Stop
+bcic-07-189,7,5,no_sd,2,0,0.308486,Hello|Stop
+bcic-07-198,7,5,no_sd,2,0,0.20095,Hello|Stop
+bcic-07-200,7,5,no_sd,0,0,0.264484,Hello|Stop
+bcic-07-203,7,5,no_sd,0,2,0.870181,Hello|Stop
+bcic-07-219,7,5,no_sd,2,0,0.0754098,Hello|Stop
+bcic-07-227,7,5,no_sd,2,0,0.13254,Hello|Stop
+bcic-07-239,7,5,no_sd,2,0,0.102753,Hello|Stop
+bcic-07-247,7,5,no_sd,0,0,0.168008,Hello|Stop
+bcic-07-254,7,5,no_sd,2,2,0.66235,Hello|Stop
+bcic-07-255,7,5,no_sd,0,2,0.811275,Hello|Stop
+bcic-07-259,7,5,no_sd,2,0,0.35822,Hello|Stop
+bcic-07-278,7,5,no_sd,0,2,0.673425,Hello|Stop
+bcic-07-280,7,5,no_sd,2,0,0.118925,Hello|Stop
+bcic-07-288,7,5,no_sd,0,2,0.593027,Hello|Stop
+bcic-07-301,7,5,no_sd,0,0,0.217399,Hello|Stop
+bcic-07-304,7,5,no_sd,2,0,0.190081,Hello|Stop
+bcic-07-305,7,5,no_sd,0,0,0.204511,Hello|Stop
+bcic-07-331,7,5,no_sd,2,2,0.624077,Hello|Stop
+bcic-07-332,7,5,no_sd,0,0,0.180978,Hello|Stop
+bcic-07-366,7,5,no_sd,0,0,0.416355,Hello|Stop
+bcic-07-368,7,5,no_sd,2,0,0.166985,Hello|Stop
+bcic-07-370,7,5,no_sd,0,0,0.186501,Hello|Stop
+bcic-07-383,7,5,no_sd,2,0,0.180061,Hello|Stop
+bcic-07-386,7,5,no_sd,2,0,0.152772,Hello|Stop
+bcic-08-002,8,1,no_sd,1,3,0.993312,Help me|Thank you
+bcic-08-004,8,1,no_sd,3,1,0.0374196,Help me|Thank you
+bcic-08-005,8,1,no_sd,3,1,0.00931185,Help me|Thank you
+bcic-08-007,8,1,no_sd,1,3,0.999286,Help me|Thank you
+bcic-08-011,8,1,no_sd,3,3,0.878486,Help me|Thank you
+bcic-08-013,8,1,no_sd,1,3,0.806902,Help me|Thank you
+bcic-08-018,8,1,no_sd,3,1,0.400015,Help me|Thank you
+bcic-08-020,8,1,no_sd,1,3,0.991693,Help me|Thank you
+bcic-08-021,8,1,no_sd,3,3,0.990323,Help me|Thank you
+bcic-08-029,8,1,no_sd,1,3,0.614726,Help me|Thank you
+bcic-08-038,8,1,no_sd,1,3,0.998526,Help me|Thank you
+bcic-08-043,8,1,no_sd,1,3,0.732356,Help me|Thank you
+bcic-08-045,8,1,no_sd,3,3,0.858088,Help me|Thank you
+bcic-08-064,8,1,no_sd,3,1,0.282516,Help me|Thank you
+bcic-08-096,8,1,no_sd,3,1,0.149306,Help me|Thank you
+bcic-08-106,8,1,no_sd,3,1,0.0464837,Help me|Thank you
+bcic-08-111,8,1,no_sd,1,3,0.946067,Help me|Thank you
+bcic-08-129,8,1,no_sd,3,1,0.0111096,Help me|Thank you
+bcic-08-133,8,1,no_sd,1,1,0.319514,Help me|Thank you
+bcic-08-146,8,1,no_sd,3,1,0.334262,Help me|Thank you
+bcic-08-171,8,1,no_sd,3,1,0.252204,Help me|Thank you
+bcic-08-172,8,1,no_sd,3,1,0.0129365,Help me|Thank you
+bcic-08-191,8,1,no_sd,1,3,0.946052,Help me|Thank you
+bcic-08-226,8,1,no_sd,3,1,0.00370156,Help me|Thank you
+bcic-08-262,8,1,no_sd,1,3,0.820131,Help me|Thank you
+bcic-08-314,8,1,no_sd,3,3,0.633813,Help me|Thank you
+bcic-08-315,8,1,no_sd,1,1,0.00243364,Help me|Thank you
+bcic-08-322,8,1,no_sd,1,3,0.960648,Help me|Thank you
+bcic-08-331,8,1,no_sd,1,1,0.166961,Help me|Thank you
+bcic-08-389,8,1,no_sd,1,3,0.99998,Help me|Thank you
+bcic-08-398,8,1,no_sd,3,1,0.480784,Help me|Thank you
+bcic-08-399,8,1,no_sd,1,1,0.000799048,Help me|Thank you
+bcic-08-042,8,2,no_sd,4,1,0.318933,Help me|Yes
+bcic-08-047,8,2,no_sd,1,4,0.90934,Help me|Yes
+bcic-08-051,8,2,no_sd,4,1,0.0225976,Help me|Yes
+bcic-08-052,8,2,no_sd,1,4,0.983172,Help me|Yes
+bcic-08-059,8,2,no_sd,1,1,0.214412,Help me|Yes
+bcic-08-062,8,2,no_sd,4,1,0.259556,Help me|Yes
+bcic-08-065,8,2,no_sd,4,1,0.240884,Help me|Yes
+bcic-08-066,8,2,no_sd,1,1,0.00469608,Help me|Yes
+bcic-08-099,8,2,no_sd,1,4,0.721085,Help me|Yes
+bcic-08-114,8,2,no_sd,4,1,0.178828,Help me|Yes
+bcic-08-119,8,2,no_sd,4,1,0.00503768,Help me|Yes
+bcic-08-122,8,2,no_sd,4,4,0.546724,Help me|Yes
+bcic-08-136,8,2,no_sd,1,1,0.256502,Help me|Yes
+bcic-08-147,8,2,no_sd,1,4,0.766201,Help me|Yes
+bcic-08-153,8,2,no_sd,1,1,0.0646431,Help me|Yes
+bcic-08-180,8,2,no_sd,1,4,0.966499,Help me|Yes
+bcic-08-204,8,2,no_sd,4,1,0.0194692,Help me|Yes
+bcic-08-209,8,2,no_sd,4,4,0.763918,Help me|Yes
+bcic-08-212,8,2,no_sd,1,4,0.941914,Help me|Yes
+bcic-08-228,8,2,no_sd,1,4,0.972498,Help me|Yes
+bcic-08-229,8,2,no_sd,1,4,0.890446,Help me|Yes
+bcic-08-242,8,2,no_sd,4,1,0.211455,Help me|Yes
+bcic-08-260,8,2,no_sd,1,4,0.674651,Help me|Yes
+bcic-08-278,8,2,no_sd,4,4,0.793911,Help me|Yes
+bcic-08-279,8,2,no_sd,1,1,0.448401,Help me|Yes
+bcic-08-295,8,2,no_sd,4,1,0.115107,Help me|Yes
+bcic-08-332,8,2,no_sd,4,4,0.607151,Help me|Yes
+bcic-08-345,8,2,no_sd,4,1,0.351639,Help me|Yes
+bcic-08-375,8,2,no_sd,1,1,0.27251,Help me|Yes
+bcic-08-379,8,2,no_sd,4,4,0.924028,Help me|Yes
+bcic-08-383,8,2,no_sd,1,4,0.669217,Help me|Yes
+bcic-08-394,8,2,no_sd,4,4,0.584389,Help me|Yes
+bcic-08-030,8,3,no_sd,2,2,0.313747,Stop|Thank you
+bcic-08-032,8,3,no_sd,2,3,0.711349,Stop|Thank you
+bcic-08-033,8,3,no_sd,2,3,0.994309,Stop|Thank you
+bcic-08-037,8,3,no_sd,2,3,0.662207,Stop|Thank you
+bcic-08-041,8,3,no_sd,2,3,0.916376,Stop|Thank you
+bcic-08-080,8,3,no_sd,3,3,0.677538,Stop|Thank you
+bcic-08-081,8,3,no_sd,3,3,0.948212,Stop|Thank you
+bcic-08-100,8,3,no_sd,2,3,0.728035,Stop|Thank you
+bcic-08-110,8,3,no_sd,3,3,0.693032,Stop|Thank you
+bcic-08-113,8,3,no_sd,3,2,0.0926329,Stop|Thank you
+bcic-08-138,8,3,no_sd,3,2,0.131236,Stop|Thank you
+bcic-08-143,8,3,no_sd,2,2,0.42492,Stop|Thank you
+bcic-08-150,8,3,no_sd,3,3,0.509296,Stop|Thank you
+bcic-08-174,8,3,no_sd,3,3,0.735211,Stop|Thank you
+bcic-08-183,8,3,no_sd,2,3,0.721488,Stop|Thank you
+bcic-08-188,8,3,no_sd,3,3,0.708151,Stop|Thank you
+bcic-08-201,8,3,no_sd,3,3,0.515162,Stop|Thank you
+bcic-08-227,8,3,no_sd,3,2,0.46468,Stop|Thank you
+bcic-08-232,8,3,no_sd,3,3,0.89144,Stop|Thank you
+bcic-08-239,8,3,no_sd,2,2,0.398051,Stop|Thank you
+bcic-08-246,8,3,no_sd,3,2,0.088369,Stop|Thank you
+bcic-08-274,8,3,no_sd,3,3,0.594029,Stop|Thank you
+bcic-08-284,8,3,no_sd,2,3,0.728301,Stop|Thank you
+bcic-08-297,8,3,no_sd,2,3,0.686442,Stop|Thank you
+bcic-08-318,8,3,no_sd,2,3,0.795384,Stop|Thank you
+bcic-08-341,8,3,no_sd,2,3,0.859458,Stop|Thank you
+bcic-08-346,8,3,no_sd,2,3,0.749277,Stop|Thank you
+bcic-08-347,8,3,no_sd,2,3,0.915935,Stop|Thank you
+bcic-08-353,8,3,no_sd,2,3,0.534531,Stop|Thank you
+bcic-08-359,8,3,no_sd,3,2,0.309175,Stop|Thank you
+bcic-08-377,8,3,no_sd,3,3,0.63686,Stop|Thank you
+bcic-08-391,8,3,no_sd,3,2,0.284493,Stop|Thank you
+bcic-08-060,8,4,no_sd,0,4,0.535027,Hello|Yes
+bcic-08-071,8,4,no_sd,0,4,0.810407,Hello|Yes
+bcic-08-076,8,4,no_sd,0,4,0.689515,Hello|Yes
+bcic-08-086,8,4,no_sd,0,0,0.37574,Hello|Yes
+bcic-08-093,8,4,no_sd,0,4,0.650776,Hello|Yes
+bcic-08-105,8,4,no_sd,4,4,0.599394,Hello|Yes
+bcic-08-115,8,4,no_sd,4,0,0.490209,Hello|Yes
+bcic-08-116,8,4,no_sd,0,0,0.453256,Hello|Yes
+bcic-08-117,8,4,no_sd,0,4,0.676362,Hello|Yes
+bcic-08-130,8,4,no_sd,4,0,0.360652,Hello|Yes
+bcic-08-132,8,4,no_sd,4,4,0.523284,Hello|Yes
+bcic-08-142,8,4,no_sd,4,0,0.380146,Hello|Yes
+bcic-08-155,8,4,no_sd,4,4,0.788379,Hello|Yes
+bcic-08-159,8,4,no_sd,0,4,0.720283,Hello|Yes
+bcic-08-163,8,4,no_sd,4,4,0.667457,Hello|Yes
+bcic-08-169,8,4,no_sd,0,4,0.821328,Hello|Yes
+bcic-08-193,8,4,no_sd,4,4,0.671536,Hello|Yes
+bcic-08-211,8,4,no_sd,4,4,0.534504,Hello|Yes
+bcic-08-223,8,4,no_sd,0,4,0.559389,Hello|Yes
+bcic-08-224,8,4,no_sd,0,4,0.504403,Hello|Yes
+bcic-08-256,8,4,no_sd,4,4,0.629206,Hello|Yes
+bcic-08-268,8,4,no_sd,0,4,0.689717,Hello|Yes
+bcic-08-273,8,4,no_sd,4,0,0.494361,Hello|Yes
+bcic-08-281,8,4,no_sd,4,4,0.611234,Hello|Yes
+bcic-08-304,8,4,no_sd,0,4,0.607832,Hello|Yes
+bcic-08-324,8,4,no_sd,0,4,0.612249,Hello|Yes
+bcic-08-325,8,4,no_sd,4,0,0.493514,Hello|Yes
+bcic-08-329,8,4,no_sd,4,4,0.730946,Hello|Yes
+bcic-08-352,8,4,no_sd,0,4,0.65608,Hello|Yes
+bcic-08-363,8,4,no_sd,4,4,0.57554,Hello|Yes
+bcic-08-385,8,4,no_sd,4,4,0.682713,Hello|Yes
+bcic-08-396,8,4,no_sd,0,4,0.558168,Hello|Yes
+bcic-08-167,8,5,no_sd,2,2,0.380401,Stop|Thank you
+bcic-08-175,8,5,no_sd,2,2,0.26113,Stop|Thank you
+bcic-08-178,8,5,no_sd,2,2,0.385922,Stop|Thank you
+bcic-08-184,8,5,no_sd,3,2,0.442191,Stop|Thank you
+bcic-08-198,8,5,no_sd,2,2,0.451099,Stop|Thank you
+bcic-08-213,8,5,no_sd,3,3,0.590158,Stop|Thank you
+bcic-08-214,8,5,no_sd,2,3,0.623688,Stop|Thank you
+bcic-08-216,8,5,no_sd,2,2,0.300746,Stop|Thank you
+bcic-08-219,8,5,no_sd,3,3,0.576623,Stop|Thank you
+bcic-08-230,8,5,no_sd,3,2,0.364405,Stop|Thank you
+bcic-08-231,8,5,no_sd,3,3,0.78108,Stop|Thank you
+bcic-08-247,8,5,no_sd,2,2,0.492661,Stop|Thank you
+bcic-08-249,8,5,no_sd,3,2,0.464143,Stop|Thank you
+bcic-08-258,8,5,no_sd,3,2,0.454805,Stop|Thank you
+bcic-08-259,8,5,no_sd,3,3,0.691465,Stop|Thank you
+bcic-08-266,8,5,no_sd,2,3,0.592631,Stop|Thank you
+bcic-08-280,8,5,no_sd,2,3,0.757809,Stop|Thank you
+bcic-08-293,8,5,no_sd,3,2,0.259943,Stop|Thank you
+bcic-08-300,8,5,no_sd,3,3,0.6852,Stop|Thank you
+bcic-08-302,8,5,no_sd,2,2,0.445206,Stop|Thank you
+bcic-08-309,8,5,no_sd,2,3,0.638273,Stop|Thank you
+bcic-08-316,8,5,no_sd,3,3,0.631749,Stop|Thank you
+bcic-08-323,8,5,no_sd,3,2,0.389913,Stop|Thank you
+bcic-08-339,8,5,no_sd,2,2,0.295379,Stop|Thank you
+bcic-08-351,8,5,no_sd,2,3,0.640215,Stop|Thank you
+bcic-08-354,8,5,no_sd,3,2,0.378793,Stop|Thank you
+bcic-08-357,8,5,no_sd,2,3,0.788585,Stop|Thank you
+bcic-08-358,8,5,no_sd,3,3,0.641713,Stop|Thank you
+bcic-08-362,8,5,no_sd,3,2,0.260848,Stop|Thank you
+bcic-08-365,8,5,no_sd,2,3,0.68945,Stop|Thank you
+bcic-08-370,8,5,no_sd,2,2,0.408203,Stop|Thank you
+bcic-08-371,8,5,no_sd,3,2,0.229343,Stop|Thank you
+bcic-09-003,9,1,no_sd,1,1,0.412773,Help me|Stop
+bcic-09-004,9,1,no_sd,2,1,0.483811,Help me|Stop
+bcic-09-005,9,1,no_sd,2,2,0.806384,Help me|Stop
+bcic-09-007,9,1,no_sd,2,1,0.187457,Help me|Stop
+bcic-09-008,9,1,no_sd,1,1,0.433451,Help me|Stop
+bcic-09-009,9,1,no_sd,1,1,0.0720949,Help me|Stop
+bcic-09-010,9,1,no_sd,1,1,0.014449,Help me|Stop
+bcic-09-012,9,1,no_sd,2,1,0.0376331,Help me|Stop
+bcic-09-013,9,1,no_sd,2,1,0.198774,Help me|Stop
+bcic-09-015,9,1,no_sd,2,1,0.35475,Help me|Stop
+bcic-09-020,9,1,no_sd,2,1,0.41764,Help me|Stop
+bcic-09-049,9,1,no_sd,1,1,0.149907,Help me|Stop
+bcic-09-070,9,1,no_sd,1,1,0.170421,Help me|Stop
+bcic-09-107,9,1,no_sd,2,1,0.405256,Help me|Stop
+bcic-09-109,9,1,no_sd,2,1,0.388385,Help me|Stop
+bcic-09-144,9,1,no_sd,1,1,0.354307,Help me|Stop
+bcic-09-207,9,1,no_sd,1,2,0.614397,Help me|Stop
+bcic-09-228,9,1,no_sd,1,2,0.729291,Help me|Stop
+bcic-09-233,9,1,no_sd,2,1,0.193058,Help me|Stop
+bcic-09-262,9,1,no_sd,1,2,0.627076,Help me|Stop
+bcic-09-272,9,1,no_sd,2,1,0.116624,Help me|Stop
+bcic-09-280,9,1,no_sd,2,2,0.811007,Help me|Stop
+bcic-09-284,9,1,no_sd,2,2,0.58544,Help me|Stop
+bcic-09-288,9,1,no_sd,1,2,0.595036,Help me|Stop
+bcic-09-292,9,1,no_sd,2,1,0.255044,Help me|Stop
+bcic-09-303,9,1,no_sd,2,1,0.254308,Help me|Stop
+bcic-09-323,9,1,no_sd,1,1,0.0343784,Help me|Stop
+bcic-09-328,9,1,no_sd,1,1,0.00969047,Help me|Stop
+bcic-09-365,9,1,no_sd,1,1,0.260865,Help me|Stop
+bcic-09-378,9,1,no_sd,2,1,0.272284,Help me|Stop
+bcic-09-386,9,1,no_sd,1,2,0.605461,Help me|Stop
+bcic-09-398,9,1,no_sd,1,1,0.300446,Help me|Stop
+bcic-09-017,9,2,no_sd,2,2,0.465811,Stop|Thank you
+bcic-09-019,9,2,no_sd,2,2,0.45944,Stop|Thank you
+bcic-09-024,9,2,no_sd,3,2,0.190948,Stop|Thank you
+bcic-09-025,9,2,no_sd,3,3,0.607708,Stop|Thank you
+bcic-09-029,9,2,no_sd,2,2,0.36082,Stop|Thank you
+bcic-09-032,9,2,no_sd,3,2,0.407643,Stop|Thank you
+bcic-09-033,9,2,no_sd,2,2,0.174626,Stop|Thank you
+bcic-09-034,9,2,no_sd,3,3,0.55371,Stop|Thank you
+bcic-09-038,9,2,no_sd,3,3,0.586847,Stop|Thank you
+bcic-09-040,9,2,no_sd,3,3,0.595983,Stop|Thank you
+bcic-09-061,9,2,no_sd,3,2,0.110871,Stop|Thank you
+bcic-09-073,9,2,no_sd,2,3,0.655939,Stop|Thank you
+bcic-09-088,9,2,no_sd,3,2,0.188366,Stop|Thank you
+bcic-09-114,9,2,no_sd,2,3,0.588102,Stop|Thank you
+bcic-09-143,9,2,no_sd,2,2,0.298236,Stop|Thank you
+bcic-09-148,9,2,no_sd,3,3,0.615951,Stop|Thank you
+bcic-09-201,9,2,no_sd,2,3,0.522185,Stop|Thank you
+bcic-09-208,9,2,no_sd,2,2,0.433654,Stop|Thank you
+bcic-09-248,9,2,no_sd,3,2,0.316584,Stop|Thank you
+bcic-09-257,9,2,no_sd,3,3,0.629243,Stop|Thank you
+bcic-09-258,9,2,no_sd,2,2,0.275938,Stop|Thank you
+bcic-09-302,9,2,no_sd,3,3,0.677092,Stop|Thank you
+bcic-09-324,9,2,no_sd,2,2,0.400035,Stop|Thank you
+bcic-09-333,9,2,no_sd,2,3,0.566473,Stop|Thank you
+bcic-09-343,9,2,no_sd,2,2,0.396715,Stop|Thank you
+bcic-09-346,9,2,no_sd,2,2,0.202168,Stop|Thank you
+bcic-09-352,9,2,no_sd,3,2,0.31887,Stop|Thank you
+bcic-09-367,9,2,no_sd,2,2,0.212729,Stop|Thank you
+bcic-09-372,9,2,no_sd,3,3,0.676412,Stop|Thank you
+bcic-09-395,9,2,no_sd,3,3,0.784108,Stop|Thank you
+bcic-09-396,9,2,no_sd,2,3,0.568473,Stop|Thank you
+bcic-09-399,9,2,no_sd,3,2,0.341237,Stop|Thank you
+bcic-09-035,9,3,no_sd,2,2,0.871955,Help me|Stop
+bcic-09-036,9,3,no_sd,2,1,0.296261,Help me|Stop
+bcic-09-043,9,3,no_sd,2,2,0.87714,Help me|Stop
+bcic-09-050,9,3,no_sd,2,2,0.932371,Help me|Stop
+bcic-09-051,9,3,no_sd,2,2,0.851851,Help me|Stop
+bcic-09-068,9,3,no_sd,1,1,0.447057,Help me|Stop
+bcic-09-076,9,3,no_sd,1,1,0.127353,Help me|Stop
+bcic-09-077,9,3,no_sd,1,1,0.144098,Help me|Stop
+bcic-09-078,9,3,no_sd,1,1,0.1954,Help me|Stop
+bcic-09-080,9,3,no_sd,1,2,0.777464,Help me|Stop
+bcic-09-086,9,3,no_sd,2,1,0.185503,Help me|Stop
+bcic-09-093,9,3,no_sd,1,2,0.720472,Help me|Stop
+bcic-09-098,9,3,no_sd,2,1,0.146932,Help me|Stop
+bcic-09-139,9,3,no_sd,2,1,0.0840753,Help me|Stop
+bcic-09-142,9,3,no_sd,2,2,0.812617,Help me|Stop
+bcic-09-154,9,3,no_sd,1,2,0.827032,Help me|Stop
+bcic-09-160,9,3,no_sd,1,1,0.0943869,Help me|Stop
+bcic-09-217,9,3,no_sd,1,1,0.10826,Help me|Stop
+bcic-09-231,9,3,no_sd,1,2,0.578324,Help me|Stop
+bcic-09-240,9,3,no_sd,2,1,0.200911,Help me|Stop
+bcic-09-251,9,3,no_sd,2,2,0.899439,Help me|Stop
+bcic-09-253,9,3,no_sd,2,1,0.293705,Help me|Stop
+bcic-09-254,9,3,no_sd,2,1,0.117676,Help me|Stop
+bcic-09-263,9,3,no_sd,2,1,0.486201,Help me|Stop
+bcic-09-298,9,3,no_sd,2,1,0.48225,Help me|Stop
+bcic-09-299,9,3,no_sd,1,2,0.536844,Help me|Stop
+bcic-09-305,9,3,no_sd,1,1,0.150159,Help me|Stop
+bcic-09-311,9,3,no_sd,1,2,0.748654,Help me|Stop
+bcic-09-318,9,3,no_sd,2,2,0.58235,Help me|Stop
+bcic-09-364,9,3,no_sd,1,1,0.265403,Help me|Stop
+bcic-09-381,9,3,no_sd,1,1,0.234294,Help me|Stop
+bcic-09-392,9,3,no_sd,1,2,0.695592,Help me|Stop
+bcic-09-053,9,4,no_sd,2,2,0.952023,Hello|Stop
+bcic-09-075,9,4,no_sd,2,0,0.0017286,Hello|Stop
+bcic-09-079,9,4,no_sd,2,0,0.100629,Hello|Stop
+bcic-09-100,9,4,no_sd,2,0,0.00941464,Hello|Stop
+bcic-09-121,9,4,no_sd,0,2,0.958552,Hello|Stop
+bcic-09-128,9,4,no_sd,0,2,0.760593,Hello|Stop
+bcic-09-129,9,4,no_sd,0,0,0.171547,Hello|Stop
+bcic-09-138,9,4,no_sd,0,0,0.0883895,Hello|Stop
+bcic-09-152,9,4,no_sd,0,0,0.206226,Hello|Stop
+bcic-09-163,9,4,no_sd,2,0,0.0640015,Hello|Stop
+bcic-09-170,9,4,no_sd,2,0,0.202885,Hello|Stop
+bcic-09-191,9,4,no_sd,0,2,0.984757,Hello|Stop
+bcic-09-206,9,4,no_sd,2,0,0.0178932,Hello|Stop
+bcic-09-209,9,4,no_sd,0,0,0.314646,Hello|Stop
+bcic-09-210,9,4,no_sd,2,0,0.0586778,Hello|Stop
+bcic-09-225,9,4,no_sd,0,0,0.0939649,Hello|Stop
+bcic-09-226,9,4,no_sd,2,2,0.997425,Hello|Stop
+bcic-09-238,9,4,no_sd,2,0,0.131142,Hello|Stop
+bcic-09-249,9,4,no_sd,0,2,0.927675,Hello|Stop
+bcic-09-259,9,4,no_sd,0,0,0.0413298,Hello|Stop
+bcic-09-291,9,4,no_sd,0,0,0.0383577,Hello|Stop
+bcic-09-294,9,4,no_sd,0,2,0.978821,Hello|Stop
+bcic-09-296,9,4,no_sd,0,2,0.99333,Hello|Stop
+bcic-09-307,9,4,no_sd,2,2,0.534037,Hello|Stop
+bcic-09-341,9,4,no_sd,2,2,0.634848,Hello|Stop
+bcic-09-353,9,4,no_sd,0,0,0.0278949,Hello|Stop
+bcic-09-358,9,4,no_sd,0,2,0.968678,Hello|Stop
+bcic-09-369,9,4,no_sd,2,2,0.931342,Hello|Stop
+bcic-09-370,9,4,no_sd,2,0,0.0514998,Hello|Stop
+bcic-09-379,9,4,no_sd,2,2,0.986842,Hello|Stop
+bcic-09-388,9,4,no_sd,2,0,0.00244488,Hello|Stop
+bcic-09-391,9,4,no_sd,0,0,0.120135,Hello|Stop
+bcic-09-105,9,5,no_sd,2,2,0.327075,Stop|Thank you
+bcic-09-118,9,5,no_sd,3,3,0.710676,Stop|Thank you
+bcic-09-125,9,5,no_sd,3,3,0.667722,Stop|Thank you
+bcic-09-130,9,5,no_sd,2,2,0.330128,Stop|Thank you
+bcic-09-132,9,5,no_sd,3,2,0.415142,Stop|Thank you
+bcic-09-146,9,5,no_sd,3,3,0.631233,Stop|Thank you
+bcic-09-162,9,5,no_sd,3,3,0.796803,Stop|Thank you
+bcic-09-175,9,5,no_sd,2,2,0.14399,Stop|Thank you
+bcic-09-186,9,5,no_sd,3,2,0.427394,Stop|Thank you
+bcic-09-193,9,5,no_sd,2,3,0.875043,Stop|Thank you
+bcic-09-197,9,5,no_sd,2,2,0.489112,Stop|Thank you
+bcic-09-202,9,5,no_sd,2,2,0.0549029,Stop|Thank you
+bcic-09-212,9,5,no_sd,2,2,0.372713,Stop|Thank you
+bcic-09-216,9,5,no_sd,3,3,0.503006,Stop|Thank you
+bcic-09-219,9,5,no_sd,2,3,0.769787,Stop|Thank you
+bcic-09-222,9,5,no_sd,3,3,0.506562,Stop|Thank you
+bcic-09-224,9,5,no_sd,2,2,0.170138,Stop|Thank you
+bcic-09-239,9,5,no_sd,3,2,0.275037,Stop|Thank you
+bcic-09-255,9,5,no_sd,3,2,0.421036,Stop|Thank you
+bcic-09-264,9,5,no_sd,3,2,0.364224,Stop|Thank you
+bcic-09-281,9,5,no_sd,2,2,0.440261,Stop|Thank you
+bcic-09-295,9,5,no_sd,2,2,0.487698,Stop|Thank you
+bcic-09-304,9,5,no_sd,2,3,0.610902,Stop|Thank you
+bcic-09-313,9,5,no_sd,3,2,0.201397,Stop|Thank you
+bcic-09-316,9,5,no_sd,3,3,0.647676,Stop|Thank you
+bcic-09-329,9,5,no_sd,2,3,0.830013,Stop|Thank you
+bcic-09-342,9,5,no_sd,3,3,0.536784,Stop|Thank you
+bcic-09-355,9,5,no_sd,2,2,0.23929,Stop|Thank you
+bcic-09-360,9,5,no_sd,3,2,0.403415,Stop|Thank you
+bcic-09-363,9,5,no_sd,2,2,0.256766,Stop|Thank you
+bcic-09-385,9,5,no_sd,2,3,0.593807,Stop|Thank you
+bcic-09-397,9,5,no_sd,3,3,0.687891,Stop|Thank you
+bcic-10-008,10,1,no_sd,3,3,0.474835,Thank you|Yes
+bcic-10-009,10,1,no_sd,3,3,0.438611,Thank you|Yes
+bcic-10-010,10,1,no_sd,4,4,0.529752,Thank you|Yes
+bcic-10-013,10,1,no_sd,4,4,0.748057,Thank you|Yes
+bcic-10-014,10,1,no_sd,3,3,0.438824,Thank you|Yes
+bcic-10-020,10,1,no_sd,4,3,0.463503,Thank you|Yes
+bcic-10-021,10,1,no_sd,3,3,0.408745,Thank you|Yes
+bcic-10-022,10,1,no_sd,3,3,0.375549,Thank you|Yes
+bcic-10-024,10,1,no_sd,3,3,0.453108,Thank you|Yes
+bcic-10-027,10,1,no_sd,4,4,0.814066,Thank you|Yes
+bcic-10-030,10,1,no_sd,4,4,0.553132,Thank you|Yes
+bcic-10-067,10,1,no_sd,3,3,0.2936,Thank you|Yes
+bcic-10-074,10,1,no_sd,4,4,0.728166,Thank you|Yes
+bcic-10-078,10,1,no_sd,4,4,0.643392,Thank you|Yes
+bcic-10-096,10,1,no_sd,4,4,0.756462,Thank you|Yes
+bcic-10-116,10,1,no_sd,3,3,0.407155,Thank you|Yes
+bcic-10-121,10,1,no_sd,3,3,0.49326,Thank you|Yes
+bcic-10-154,10,1,no_sd,3,4,0.519949,Thank you|Yes
+bcic-10-173,10,1,no_sd,4,4,0.734202,Thank you|Yes
+bcic-10-202,10,1,no_sd,3,3,0.447903,Thank you|Yes
+bcic-10-220,10,1,no_sd,4,4,0.740215,Thank you|Yes
+bcic-10-242,10,1,no_sd,3,4,0.554714,Thank you|Yes
+bcic-10-243,10,1,no_sd,4,4,0.647454,Thank you|Yes
+bcic-10-250,10,1,no_sd,3,4,0.502017,Thank you|Yes
+bcic-10-322,10,1,no_sd,4,4,0.590279,Thank you|Yes
+bcic-10-341,10,1,no_sd,4,4,0.586641,Thank you|Yes
+bcic-10-342,10,1,no_sd,3,3,0.499092,Thank you|Yes
+bcic-10-348,10,1,no_sd,3,3,0.392997,Thank you|Yes
+bcic-10-357,10,1,no_sd,3,3,0.47792,Thank you|Yes
+bcic-10-373,10,1,no_sd,4,3,0.497432,Thank you|Yes
+bcic-10-385,10,1,no_sd,4,4,0.825828,Thank you|Yes
+bcic-10-386,10,1,no_sd,4,4,0.639301,Thank you|Yes
+bcic-10-031,10,2,no_sd,3,3,0.259777,Thank you|Yes
+bcic-10-032,10,2,no_sd,4,3,0.0918264,Thank you|Yes
+bcic-10-035,10,2,no_sd,4,3,0.450354,Thank you|Yes
+bcic-10-036,10,2,no_sd,4,4,0.71634,Thank you|Yes
+bcic-10-037,10,2,no_sd,4,4,0.834632,Thank you|Yes
+bcic-10-046,10,2,no_sd,3,4,0.666239,Thank you|Yes
+bcic-10-048,10,2,no_sd,3,4,0.656416,Thank you|Yes
+bcic-10-052,10,2,no_sd,4,4,0.666147,Thank you|Yes
+bcic-10-054,10,2,no_sd,4,4,0.522049,Thank you|Yes
+bcic-10-060,10,2,no_sd,3,4,0.536068,Thank you|Yes
+bcic-10-071,10,2,no_sd,3,4,0.949085,Thank you|Yes
+bcic-10-092,10,2,no_sd,3,3,0.341047,Thank you|Yes
+bcic-10-101,10,2,no_sd,3,3,0.491907,Thank you|Yes
+bcic-10-110,10,2,no_sd,3,4,0.566535,Thank you|Yes
+bcic-10-113,10,2,no_sd,4,3,0.487714,Thank you|Yes
+bcic-10-157,10,2,no_sd,3,4,0.765707,Thank you|Yes
+bcic-10-164,10,2,no_sd,3,3,0.403391,Thank you|Yes
+bcic-10-197,10,2,no_sd,4,4,0.761552,Thank you|Yes
+bcic-10-204,10,2,no_sd,4,4,0.8895,Thank you|Yes
+bcic-10-241,10,2,no_sd,4,4,0.848107,Thank you|Yes
+bcic-10-255,10,2,no_sd,4,3,0.293769,Thank you|Yes
+bcic-10-256,10,2,no_sd,3,3,0.273277,Thank you|Yes
+bcic-10-281,10,2,no_sd,4,3,0.424802,Thank you|Yes
+bcic-10-282,10,2,no_sd,3,4,0.852408,Thank you|Yes
+bcic-10-284,10,2,no_sd,4,4,0.915988,Thank you|Yes
+bcic-10-292,10,2,no_sd,4,3,0.325977,Thank you|Yes
+bcic-10-302,10,2,no_sd,3,3,0.487429,Thank you|Yes
+bcic-10-304,10,2,no_sd,3,3,0.240272,Thank you|Yes
+bcic-10-314,10,2,no_sd,3,3,0.183009,Thank you|Yes
+bcic-10-324,10,2,no_sd,4,4,0.548492,Thank you|Yes
+bcic-10-329,10,2,no_sd,4,3,0.352368,Thank you|Yes
+bcic-10-377,10,2,no_sd,3,4,0.924663,Thank you|Yes
+bcic-10-050,10,3,no_sd,0,3,0.598114,Hello|Thank you
+bcic-10-055,10,3,no_sd,0,0,0.146951,Hello|Thank you
+bcic-10-057,10,3,no_sd,0,3,0.554635,Hello|Thank you
+bcic-10-058,10,3,no_sd,0,3,0.587992,Hello|Thank you
+bcic-10-062,10,3,no_sd,3,0,0.447967,Hello|Thank you
+bcic-10-065,10,3,no_sd,3,0,0.156941,Hello|Thank you
+bcic-10-068,10,3,no_sd,0,3,0.86586,Hello|Thank you
+bcic-10-069,10,3,no_sd,0,3,0.602197,Hello|Thank you
+bcic-10-076,10,3,no_sd,3,0,0.391133,Hello|Thank you
+bcic-10-079,10,3,no_sd,3,0,0.280169,Hello|Thank you
+bcic-10-087,10,3,no_sd,3,0,0.481523,Hello|Thank you
+bcic-10-100,10,3,no_sd,3,0,0.418922,Hello|Thank you
+bcic-10-122,10,3,no_sd,3,0,0.259121,Hello|Thank you
+bcic-10-130,10,3,no_sd,3,0,0.103703,Hello|Thank you
+bcic-10-137,10,3,no_sd,0,0,0.370757,Hello|Thank you
+bcic-10-146,10,3,no_sd,0,3,0.849279,Hello|Thank you
+bcic-10-152,10,3,no_sd,3,0,0.30216,Hello|Thank you
+bcic-10-160,10,3,no_sd,3,0,0.292683,Hello|Thank you
+bcic-10-162,10,3,no_sd,0,3,0.946337,Hello|Thank you
+bcic-10-170,10,3,no_sd,0,0,0.396639,Hello|Thank you
+bcic-10-191,10,3,no_sd,0,3,0.530384,Hello|Thank you
+bcic-10-198,10,3,no_sd,3,0,0.176307,Hello|Thank you
+bcic-10-203,10,3,no_sd,0,3,0.804885,Hello|Thank you
+bcic-10-257,10,3,no_sd,3,0,0.136519,Hello|Thank you
+bcic-10-293,10,3,no_sd,3,3,0.539913,Hello|Thank you
+bcic-10-303,10,3,no_sd,0,0,0.114024,Hello|Thank you
+bcic-10-313,10,3,no_sd,3,0,0.304485,Hello|Thank you
+bcic-10-317,10,3,no_sd,0,0,0.196318,Hello|Thank you
+bcic-10-335,10,3,no_sd,0,0,0.455417,Hello|Thank you
+bcic-10-339,10,3,no_sd,0,3,0.877821,Hello|Thank you
+bcic-10-365,10,3,no_sd,3,0,0.343302,Hello|Thank you
+bcic-10-378,10,3,no_sd,3,3,0.958914,Hello|Thank you
+bcic-10-075,10,4,no_sd,4,4,0.614574,Thank you|Yes
+bcic-10-085,10,4,no_sd,4,3,0.00378972,Thank you|Yes
+bcic-10-088,10,4,no_sd,4,3,0.45518,Thank you|Yes
+bcic-10-089,10,4,no_sd,4,4,0.963431,Thank you|Yes
+bcic-10-090,10,4,no_sd,3,4,0.828272,Thank you|Yes
+bcic-10-099,10,4,no_sd,3,3,0.0166514,Thank you|Yes
+bcic-10-126,10,4,no_sd,3,3,0.452447,Thank you|Yes
+bcic-10-128,10,4,no_sd,3,3,0.2258,Thank you|Yes
+bcic-10-151,10,4,no_sd,4,4,0.881064,Thank you|Yes
+bcic-10-158,10,4,no_sd,4,3,0.00926702,Thank you|Yes
+bcic-10-159,10,4,no_sd,3,3,0.0804708,Thank you|Yes
+bcic-10-168,10,4,no_sd,3,4,0.897814,Thank you|Yes
+bcic-10-175,10,4,no_sd,4,3,0.00349335,Thank you|Yes
+bcic-10-184,10,4,no_sd,3,3,0.306186,Thank you|Yes
+bcic-10-212,10,4,no_sd,4,4,0.897411,Thank you|Yes
+bcic-10-216,10,4,no_sd,3,3,0.340222,Thank you|Yes
+bcic-10-231,10,4,no_sd,3,3,0.00259857,Thank you|Yes
+bcic-10-261,10,4,no_sd,3,4,0.658219,Thank you|Yes
+bcic-10-262,10,4,no_sd,3,3,0.298889,Thank you|Yes
+bcic-10-272,10,4,no_sd,3,3,0.444417,Thank you|Yes
+bcic-10-278,10,4,no_sd,4,4,0.822517,Thank you|Yes
+bcic-10-307,10,4,no_sd,3,3,0.00689154,Thank you|Yes
+bcic-10-310,10,4,no_sd,4,4,0.866756,Thank you|Yes
+bcic-10-315,10,4,no_sd,4,4,0.722262,Thank you|Yes
+bcic-10-318,10,4,no_sd,3,3,0.000565016,Thank you|Yes
+bcic-10-330,10,4,no_sd,4,3,0.0805425,Thank you|Yes
+bcic-10-332,10,4,no_sd,3,4,0.596542,Thank you|Yes
+bcic-10-351,10,4,no_sd,4,3,0.415901,Thank you|Yes
+bcic-10-355,10,4,no_sd,4,3,0.000436944,Thank you|Yes
+bcic-10-361,10,4,no_sd,4,3,0.365567,Thank you|Yes
+bcic-10-363,10,4,no_sd,4,3,0.0779686,Thank you|Yes
+bcic-10-368,10,4,no_sd,3,3,0.0956906,Thank you|Yes
+bcic-10-106,10,5,no_sd,4,3,0.139799,Thank you|Yes
+bcic-10-112,10,5,no_sd,4,4,0.658855,Thank you|Yes
+bcic-10-123,10,5,no_sd,4,4,0.612063,Thank you|Yes
+bcic-10-138,10,5,no_sd,4,4,0.571717,Thank you|Yes
+bcic-10-149,10,5,no_sd,3,3,0.298025,Thank you|Yes
+bcic-10-163,10,5,no_sd,3,4,0.785898,Thank you|Yes
+bcic-10-165,10,5,no_sd,3,4,0.690454,Thank you|Yes
+bcic-10-167,10,5,no_sd,4,3,0.402657,Thank you|Yes
+bcic-10-176,10,5,no_sd,4,3,0.234063,Thank you|Yes
+bcic-10-194,10,5,no_sd,4,4,0.60342,Thank you|Yes
+bcic-10-205,10,5,no_sd,3,3,0.434851,Thank you|Yes
+bcic-10-215,10,5,no_sd,4,4,0.621593,Thank you|Yes
+bcic-10-224,10,5,no_sd,3,4,0.508753,Thank you|Yes
+bcic-10-235,10,5,no_sd,4,4,0.772913,Thank you|Yes
+bcic-10-246,10,5,no_sd,3,4,0.695513,Thank you|Yes
+bcic-10-247,10,5,no_sd,4,3,0.175191,Thank you|Yes
+bcic-10-253,10,5,no_sd,3,3,0.32461,Thank you|Yes
+bcic-10-258,10,5,no_sd,4,3,0.328596,Thank you|Yes
+bcic-10-259,10,5,no_sd,4,4,0.525724,Thank you|Yes
+bcic-10-271,10,5,no_sd,4,4,0.784878,Thank you|Yes
+bcic-10-275,10,5,no_sd,3,4,0.848081,Thank you|Yes
+bcic-10-277,10,5,no_sd,3,3,0.384735,Thank you|Yes
+bcic-10-291,10,5,no_sd,3,3,0.118119,Thank you|Yes
+bcic-10-323,10,5,no_sd,3,3,0.417511,Thank you|Yes
+bcic-10-366,10,5,no_sd,3,3,0.1186,Thank you|Yes
+bcic-10-380,10,5,no_sd,3,3,0.378113,Thank you|Yes
+bcic-10-392,10,5,no_sd,4,4,0.693503,Thank you|Yes
+bcic-10-393,10,5,no_sd,4,3,0.351176,Thank you|Yes
+bcic-10-394,10,5,no_sd,3,3,0.254454,Thank you|Yes
+bcic-10-396,10,5,no_sd,3,3,0.101536,Thank you|Yes
+bcic-10-397,10,5,no_sd,3,4,0.654047,Thank you|Yes
+bcic-10-399,10,5,no_sd,4,4,0.771518,Thank you|Yes
+bcic-11-012,11,1,no_sd,3,3,0.446086,Thank you|Yes
+bcic-11-013,11,1,no_sd,3,3,0.48106,Thank you|Yes
+bcic-11-014,11,1,no_sd,3,4,0.771939,Thank you|Yes
+bcic-11-015,11,1,no_sd,3,3,0.441718,Thank you|Yes
+bcic-11-016,11,1,no_sd,3,4,0.544314,Thank you|Yes
+bcic-11-017,11,1,no_sd,3,3,0.456854,Thank you|Yes
+bcic-11-022,11,1,no_sd,3,4,0.503407,Thank you|Yes
+bcic-11-023,11,1,no_sd,3,4,0.502457,Thank you|Yes
+bcic-11-024,11,1,no_sd,3,3,0.366648,Thank you|Yes
+bcic-11-025,11,1,no_sd,3,4,0.552991,Thank you|Yes
+bcic-11-048,11,1,no_sd,4,3,0.417478,Thank you|Yes
+bcic-11-049,11,1,no_sd,4,3,0.412467,Thank you|Yes
+bcic-11-050,11,1,no_sd,4,3,0.483022,Thank you|Yes
+bcic-11-051,11,1,no_sd,3,3,0.407717,Thank you|Yes
+bcic-11-052,11,1,no_sd,3,3,0.407567,Thank you|Yes
+bcic-11-053,11,1,no_sd,3,4,0.528803,Thank you|Yes
+bcic-11-056,11,1,no_sd,4,4,0.796,Thank you|Yes
+bcic-11-057,11,1,no_sd,4,4,0.731211,Thank you|Yes
+bcic-11-058,11,1,no_sd,4,4,0.882154,Thank you|Yes
+bcic-11-076,11,1,no_sd,4,3,0.371398,Thank you|Yes
+bcic-11-077,11,1,no_sd,4,3,0.366517,Thank you|Yes
+bcic-11-078,11,1,no_sd,4,4,0.593127,Thank you|Yes
+bcic-11-079,11,1,no_sd,4,4,0.641359,Thank you|Yes
+bcic-11-084,11,1,no_sd,4,3,0.304963,Thank you|Yes
+bcic-11-085,11,1,no_sd,4,3,0.25032,Thank you|Yes
+bcic-11-086,11,1,no_sd,4,3,0.207744,Thank you|Yes
+bcic-11-303,11,1,no_sd,3,3,0.461735,Thank you|Yes
+bcic-11-313,11,1,no_sd,4,3,0.361481,Thank you|Yes
+bcic-11-354,11,1,no_sd,3,3,0.43853,Thank you|Yes
+bcic-11-355,11,1,no_sd,3,3,0.306376,Thank you|Yes
+bcic-11-359,11,1,no_sd,4,4,0.685006,Thank you|Yes
+bcic-11-360,11,1,no_sd,4,4,0.803248,Thank you|Yes
+bcic-11-054,11,2,no_sd,3,4,0.951425,Thank you|Yes
+bcic-11-055,11,2,no_sd,3,4,0.99432,Thank you|Yes
+bcic-11-087,11,2,no_sd,3,4,0.700865,Thank you|Yes
+bcic-11-088,11,2,no_sd,3,4,0.880323,Thank you|Yes
+bcic-11-089,11,2,no_sd,3,3,0.0473274,Thank you|Yes
+bcic-11-091,11,2,no_sd,3,3,0.328921,Thank you|Yes
+bcic-11-092,11,2,no_sd,4,3,0.14151,Thank you|Yes
+bcic-11-093,11,2,no_sd,4,4,0.893672,Thank you|Yes
+bcic-11-102,11,2,no_sd,4,3,0.470421,Thank you|Yes
+bcic-11-103,11,2,no_sd,4,3,0.0170652,Thank you|Yes
+bcic-11-104,11,2,no_sd,4,3,0.455497,Thank you|Yes
+bcic-11-105,11,2,no_sd,3,4,0.900007,Thank you|Yes
+bcic-11-106,11,2,no_sd,3,4,0.533399,Thank you|Yes
+bcic-11-107,11,2,no_sd,3,4,0.729421,Thank you|Yes
+bcic-11-108,11,2,no_sd,3,4,0.65929,Thank you|Yes
+bcic-11-118,11,2,no_sd,4,4,0.928022,Thank you|Yes
+bcic-11-119,11,2,no_sd,4,4,0.97056,Thank you|Yes
+bcic-11-120,11,2,no_sd,4,4,0.998254,Thank you|Yes
+bcic-11-121,11,2,no_sd,4,4,0.962772,Thank you|Yes
+bcic-11-122,11,2,no_sd,4,4,0.982556,Thank you|Yes
+bcic-11-304,11,2,no_sd,3,4,0.999409,Thank you|Yes
+bcic-11-305,11,2,no_sd,3,3,0.331485,Thank you|Yes
+bcic-11-315,11,2,no_sd,3,3,0.0278218,Thank you|Yes
+bcic-11-316,11,2,no_sd,4,3,0.371769,Thank you|Yes
+bcic-11-317,11,2,no_sd,4,4,0.748338,Thank you|Yes
+bcic-11-320,11,2,no_sd,4,3,0.312795,Thank you|Yes
+bcic-11-365,11,2,no_sd,3,4,0.576496,Thank you|Yes
+bcic-11-368,11,2,no_sd,3,4,0.910701,Thank you|Yes
+bcic-11-369,11,2,no_sd,3,3,0.0801868,Thank you|Yes
+bcic-11-373,11,2,no_sd,4,3,0.200625,Thank you|Yes
+bcic-11-376,11,2,no_sd,4,3,0.378896,Thank you|Yes
+bcic-11-377,11,2,no_sd,4,4,0.817058,Thank you|Yes
+bcic-11-099,11,3,no_sd,2,0,0.206988,Hello|Stop
+bcic-11-100,11,3,no_sd,2,0,0.347702,Hello|Stop
+bcic-11-101,11,3,no_sd,2,0,0.495352,Hello|Stop
+bcic-11-109,11,3,no_sd,2,2,0.835867,Hello|Stop
+bcic-11-110,11,3,no_sd,2,2,0.633205,Hello|Stop
+bcic-11-111,11,3,no_sd,2,2,0.717124,Hello|Stop
+bcic-11-126,11,3,no_sd,2,0,0.364162,Hello|Stop
+bcic-11-127,11,3,no_sd,2,0,0.383935,Hello|Stop
+bcic-11-128,11,3,no_sd,2,0,0.369235,Hello|Stop
+bcic-11-129,11,3,no_sd,2,2,0.546136,Hello|Stop
+bcic-11-130,11,3,no_sd,2,2,0.527046,Hello|Stop
+bcic-11-160,11,3,no_sd,0,2,0.607293,Hello|Stop
+bcic-11-161,11,3,no_sd,0,0,0.390405,Hello|Stop
+bcic-11-162,11,3,no_sd,0,2,0.546873,Hello|Stop
+bcic-11-166,11,3,no_sd,0,2,0.53345,Hello|Stop
+bcic-11-167,11,3,no_sd,0,2,0.505089,Hello|Stop
+bcic-11-168,11,3,no_sd,0,2,0.574122,Hello|Stop
+bcic-11-169,11,3,no_sd,0,0,0.404729,Hello|Stop
+bcic-11-170,11,3,no_sd,0,2,0.603171,Hello|Stop
+bcic-11-171,11,3,no_sd,0,0,0.355056,Hello|Stop
+bcic-11-172,11,3,no_sd,0,0,0.435424,Hello|Stop
+bcic-11-173,11,3,no_sd,0,0,0.368001,Hello|Stop
+bcic-11-319,11,3,no_sd,2,2,0.666992,Hello|Stop
+bcic-11-321,11,3,no_sd,2,2,0.737948,Hello|Stop
+bcic-11-322,11,3,no_sd,2,2,0.657156,Hello|Stop
+bcic-11-331,11,3,no_sd,0,2,0.641856,Hello|Stop
+bcic-11-332,11,3,no_sd,0,0,0.461842,Hello|Stop
+bcic-11-333,11,3,no_sd,0,2,0.512921,Hello|Stop
+bcic-11-372,11,3,no_sd,2,2,0.532026,Hello|Stop
+bcic-11-379,11,3,no_sd,2,0,0.305644,Hello|Stop
+bcic-11-383,11,3,no_sd,0,0,0.423706,Hello|Stop
+bcic-11-384,11,3,no_sd,0,0,0.354811,Hello|Stop
+bcic-11-152,11,4,no_sd,4,4,0.977295,Thank you|Yes
+bcic-11-153,11,4,no_sd,4,4,0.92825,Thank you|Yes
+bcic-11-154,11,4,no_sd,4,4,0.993467,Thank you|Yes
+bcic-11-174,11,4,no_sd,4,3,0.312349,Thank you|Yes
+bcic-11-175,11,4,no_sd,4,4,0.94303,Thank you|Yes
+bcic-11-176,11,4,no_sd,4,4,0.938138,Thank you|Yes
+bcic-11-180,11,4,no_sd,4,3,0.493404,Thank you|Yes
+bcic-11-181,11,4,no_sd,4,4,0.911518,Thank you|Yes
+bcic-11-182,11,4,no_sd,4,4,0.658776,Thank you|Yes
+bcic-11-183,11,4,no_sd,4,3,0.0518085,Thank you|Yes
+bcic-11-184,11,4,no_sd,4,3,0.0647472,Thank you|Yes
+bcic-11-192,11,4,no_sd,3,3,0.00359466,Thank you|Yes
+bcic-11-193,11,4,no_sd,3,3,0.0634038,Thank you|Yes
+bcic-11-194,11,4,no_sd,3,3,0.00857252,Thank you|Yes
+bcic-11-195,11,4,no_sd,3,4,0.682158,Thank you|Yes
+bcic-11-196,11,4,no_sd,3,3,0.121215,Thank you|Yes
+bcic-11-197,11,4,no_sd,3,3,0.465414,Thank you|Yes
+bcic-11-230,11,4,no_sd,3,4,0.865382,Thank you|Yes
+bcic-11-231,11,4,no_sd,3,4,0.638009,Thank you|Yes
+bcic-11-236,11,4,no_sd,3,3,0.084314,Thank you|Yes
+bcic-11-237,11,4,no_sd,3,4,0.533903,Thank you|Yes
+bcic-11-238,11,4,no_sd,3,4,0.571289,Thank you|Yes
+bcic-11-239,11,4,no_sd,3,3,0.00814736,Thank you|Yes
+bcic-11-247,11,4,no_sd,4,4,1,Thank you|Yes
+bcic-11-248,11,4,no_sd,4,4,0.952189,Thank you|Yes
+bcic-11-249,11,4,no_sd,4,4,0.99898,Thank you|Yes
+bcic-11-250,11,4,no_sd,4,4,0.739389,Thank you|Yes
+bcic-11-334,11,4,no_sd,4,4,0.635881,Thank you|Yes
+bcic-11-336,11,4,no_sd,4,3,0.24339,Thank you|Yes
+bcic-11-337,11,4,no_sd,4,4,0.999947,Thank you|Yes
+bcic-11-342,11,4,no_sd,3,3,0.0233055,Thank you|Yes
+bcic-11-346,11,4,no_sd,3,4,0.708419,Thank you|Yes
+bcic-11-347,11,4,no_sd,3,4,0.966704,Thank you|Yes
+bcic-11-385,11,4,no_sd,4,4,0.894785,Thank you|Yes
+bcic-11-387,11,4,no_sd,3,4,0.767736,Thank you|Yes
+bcic-11-394,11,4,no_sd,4,3,0.309036,Thank you|Yes
+bcic-11-211,11,5,no_sd,2,0,0.288103,Hello|Stop
+bcic-11-212,11,5,no_sd,2,0,0.224484,Hello|Stop
+bcic-11-213,11,5,no_sd,2,0,0.342429,Hello|Stop
+bcic-11-219,11,5,no_sd,2,0,0.248647,Hello|Stop
+bcic-11-220,11,5,no_sd,2,0,0.208854,Hello|Stop
+bcic-11-221,11,5,no_sd,2,0,0.378901,Hello|Stop
+bcic-11-222,11,5,no_sd,2,0,0.249983,Hello|Stop
+bcic-11-223,11,5,no_sd,2,0,0.227667,Hello|Stop
+bcic-11-224,11,5,no_sd,2,0,0.309898,Hello|Stop
+bcic-11-225,11,5,no_sd,2,0,0.183406,Hello|Stop
+bcic-11-232,11,5,no_sd,2,0,0.132674,Hello|Stop
+bcic-11-233,11,5,no_sd,2,0,0.232367,Hello|Stop
+bcic-11-234,11,5,no_sd,2,0,0.10191,Hello|Stop
+bcic-11-235,11,5,no_sd,2,0,0.29478,Hello|Stop
+bcic-11-255,11,5,no_sd,0,0,0.477649,Hello|Stop
+bcic-11-256,11,5,no_sd,0,0,0.360933,Hello|Stop
+bcic-11-257,11,5,no_sd,0,0,0.439256,Hello|Stop
+bcic-11-264,11,5,no_sd,0,0,0.20946,Hello|Stop
+bcic-11-265,11,5,no_sd,0,0,0.212864,Hello|Stop
+bcic-11-266,11,5,no_sd,0,0,0.133589,Hello|Stop
+bcic-11-267,11,5,no_sd,0,0,0.134962,Hello|Stop
+bcic-11-275,11,5,no_sd,0,2,0.556857,Hello|Stop
+bcic-11-276,11,5,no_sd,0,0,0.437256,Hello|Stop
+bcic-11-277,11,5,no_sd,0,0,0.392487,Hello|Stop
+bcic-11-285,11,5,no_sd,0,0,0.428973,Hello|Stop
+bcic-11-286,11,5,no_sd,0,0,0.281005,Hello|Stop
+bcic-11-287,11,5,no_sd,0,0,0.272313,Hello|Stop
+bcic-11-288,11,5,no_sd,0,0,0.267768,Hello|Stop
+bcic-11-390,11,5,no_sd,2,0,0.212512,Hello|Stop
+bcic-11-392,11,5,no_sd,2,0,0.426508,Hello|Stop
+bcic-11-395,11,5,no_sd,0,0,0.492143,Hello|Stop
+bcic-11-397,11,5,no_sd,0,2,0.521185,Hello|Stop
+bcic-12-000,12,1,no_sd,3,3,0.713642,Help me|Thank you
+bcic-12-001,12,1,no_sd,3,3,0.770662,Help me|Thank you
+bcic-12-002,12,1,no_sd,3,3,0.735007,Help me|Thank you
+bcic-12-003,12,1,no_sd,3,3,0.660663,Help me|Thank you
+bcic-12-004,12,1,no_sd,3,3,0.693031,Help me|Thank you
+bcic-12-005,12,1,no_sd,3,3,0.69304,Help me|Thank you
+bcic-12-006,12,1,no_sd,1,3,0.593689,Help me|Thank you
+bcic-12-007,12,1,no_sd,1,3,0.801601,Help me|Thank you
+bcic-12-008,12,1,no_sd,1,1,0.359786,Help me|Thank you
+bcic-12-009,12,1,no_sd,3,3,0.875166,Help me|Thank you
+bcic-12-010,12,1,no_sd,3,3,0.706679,Help me|Thank you
+bcic-12-011,12,1,no_sd,3,3,0.704885,Help me|Thank you
+bcic-12-012,12,1,no_sd,3,1,0.370855,Help me|Thank you
+bcic-12-022,12,1,no_sd,1,1,0.151685,Help me|Thank you
+bcic-12-023,12,1,no_sd,1,1,0.142562,Help me|Thank you
+bcic-12-024,12,1,no_sd,1,1,0.321388,Help me|Thank you
+bcic-12-038,12,1,no_sd,3,3,0.712836,Help me|Thank you
+bcic-12-039,12,1,no_sd,3,3,0.600202,Help me|Thank you
+bcic-12-040,12,1,no_sd,3,3,0.821862,Help me|Thank you
+bcic-12-044,12,1,no_sd,1,3,0.566987,Help me|Thank you
+bcic-12-045,12,1,no_sd,1,1,0.112276,Help me|Thank you
+bcic-12-046,12,1,no_sd,1,3,0.557876,Help me|Thank you
+bcic-12-047,12,1,no_sd,1,1,0.174179,Help me|Thank you
+bcic-12-048,12,1,no_sd,1,1,0.114039,Help me|Thank you
+bcic-12-049,12,1,no_sd,1,1,0.0679023,Help me|Thank you
+bcic-12-050,12,1,no_sd,1,1,0.0888983,Help me|Thank you
+bcic-12-301,12,1,no_sd,3,3,0.631835,Help me|Thank you
+bcic-12-302,12,1,no_sd,1,1,0.0994437,Help me|Thank you
+bcic-12-350,12,1,no_sd,3,3,0.885774,Help me|Thank you
+bcic-12-351,12,1,no_sd,3,3,0.706206,Help me|Thank you
+bcic-12-352,12,1,no_sd,1,3,0.596681,Help me|Thank you
+bcic-12-356,12,1,no_sd,1,1,0.386993,Help me|Thank you
+bcic-12-051,12,2,no_sd,1,1,0.0545337,Help me|Thank you
+bcic-12-052,12,2,no_sd,1,1,0.0574192,Help me|Thank you
+bcic-12-053,12,2,no_sd,1,1,0.0831484,Help me|Thank you
+bcic-12-054,12,2,no_sd,1,1,0.0738109,Help me|Thank you
+bcic-12-055,12,2,no_sd,1,1,0.0518028,Help me|Thank you
+bcic-12-060,12,2,no_sd,1,1,0.300548,Help me|Thank you
+bcic-12-061,12,2,no_sd,3,3,0.641997,Help me|Thank you
+bcic-12-062,12,2,no_sd,3,3,0.539347,Help me|Thank you
+bcic-12-068,12,2,no_sd,1,1,0.44346,Help me|Thank you
+bcic-12-069,12,2,no_sd,1,1,0.196456,Help me|Thank you
+bcic-12-070,12,2,no_sd,1,1,0.0811039,Help me|Thank you
+bcic-12-071,12,2,no_sd,1,1,0.0684955,Help me|Thank you
+bcic-12-072,12,2,no_sd,3,3,0.570885,Help me|Thank you
+bcic-12-073,12,2,no_sd,3,3,0.535638,Help me|Thank you
+bcic-12-074,12,2,no_sd,3,1,0.496365,Help me|Thank you
+bcic-12-075,12,2,no_sd,3,1,0.424189,Help me|Thank you
+bcic-12-082,12,2,no_sd,3,3,0.832741,Help me|Thank you
+bcic-12-083,12,2,no_sd,3,1,0.331476,Help me|Thank you
+bcic-12-084,12,2,no_sd,3,3,0.678855,Help me|Thank you
+bcic-12-085,12,2,no_sd,3,3,0.633083,Help me|Thank you
+bcic-12-303,12,2,no_sd,1,1,0.0898479,Help me|Thank you
+bcic-12-304,12,2,no_sd,1,1,0.0657765,Help me|Thank you
+bcic-12-305,12,2,no_sd,1,1,0.046214,Help me|Thank you
+bcic-12-306,12,2,no_sd,3,1,0.4527,Help me|Thank you
+bcic-12-307,12,2,no_sd,3,1,0.46341,Help me|Thank you
+bcic-12-311,12,2,no_sd,3,3,0.787909,Help me|Thank you
+bcic-12-360,12,2,no_sd,1,1,0.0582962,Help me|Thank you
+bcic-12-361,12,2,no_sd,1,1,0.0613803,Help me|Thank you
+bcic-12-362,12,2,no_sd,1,1,0.190481,Help me|Thank you
+bcic-12-363,12,2,no_sd,3,3,0.63733,Help me|Thank you
+bcic-12-364,12,2,no_sd,3,3,0.726954,Help me|Thank you
+bcic-12-365,12,2,no_sd,3,1,0.29645,Help me|Thank you
+bcic-12-076,12,3,no_sd,1,1,0.129012,Help me|Thank you
+bcic-12-077,12,3,no_sd,1,1,0.0541834,Help me|Thank you
+bcic-12-078,12,3,no_sd,1,1,0.116811,Help me|Thank you
+bcic-12-086,12,3,no_sd,3,3,0.89197,Help me|Thank you
+bcic-12-087,12,3,no_sd,3,3,0.704702,Help me|Thank you
+bcic-12-088,12,3,no_sd,3,3,0.757817,Help me|Thank you
+bcic-12-089,12,3,no_sd,3,3,0.522456,Help me|Thank you
+bcic-12-090,12,3,no_sd,3,1,0.329878,Help me|Thank you
+bcic-12-091,12,3,no_sd,3,1,0.279009,Help me|Thank you
+bcic-12-102,12,3,no_sd,1,1,0.18665,Help me|Thank you
+bcic-12-103,12,3,no_sd,1,1,0.119755,Help me|Thank you
+bcic-12-104,12,3,no_sd,1,1,0.112811,Help me|Thank you
+bcic-12-105,12,3,no_sd,1,1,0.247759,Help me|Thank you
+bcic-12-106,12,3,no_sd,1,1,0.100534,Help me|Thank you
+bcic-12-107,12,3,no_sd,1,1,0.0910367,Help me|Thank you
+bcic-12-113,12,3,no_sd,3,3,0.896807,Help me|Thank you
+bcic-12-114,12,3,no_sd,3,3,0.594626,Help me|Thank you
+bcic-12-115,12,3,no_sd,3,1,0.45622,Help me|Thank you
+bcic-12-126,12,3,no_sd,3,1,0.347026,Help me|Thank you
+bcic-12-127,12,3,no_sd,3,1,0.44336,Help me|Thank you
+bcic-12-131,12,3,no_sd,1,3,0.858232,Help me|Thank you
+bcic-12-132,12,3,no_sd,1,1,0.425195,Help me|Thank you
+bcic-12-312,12,3,no_sd,3,3,0.761379,Help me|Thank you
+bcic-12-317,12,3,no_sd,1,1,0.0805262,Help me|Thank you
+bcic-12-320,12,3,no_sd,3,3,0.740937,Help me|Thank you
+bcic-12-321,12,3,no_sd,3,3,0.570603,Help me|Thank you
+bcic-12-323,12,3,no_sd,1,3,0.966991,Help me|Thank you
+bcic-12-324,12,3,no_sd,1,3,0.722045,Help me|Thank you
+bcic-12-366,12,3,no_sd,1,1,0.132936,Help me|Thank you
+bcic-12-368,12,3,no_sd,3,3,0.982372,Help me|Thank you
+bcic-12-371,12,3,no_sd,1,1,0.09842,Help me|Thank you
+bcic-12-373,12,3,no_sd,3,3,0.609118,Help me|Thank you
+bcic-12-134,12,4,no_sd,3,3,0.779379,Help me|Thank you
+bcic-12-135,12,4,no_sd,3,3,0.766438,Help me|Thank you
+bcic-12-136,12,4,no_sd,3,3,0.83808,Help me|Thank you
+bcic-12-151,12,4,no_sd,3,3,0.572847,Help me|Thank you
+bcic-12-152,12,4,no_sd,3,1,0.385945,Help me|Thank you
+bcic-12-153,12,4,no_sd,3,3,0.720948,Help me|Thank you
+bcic-12-154,12,4,no_sd,3,3,0.752609,Help me|Thank you
+bcic-12-155,12,4,no_sd,3,3,0.900104,Help me|Thank you
+bcic-12-156,12,4,no_sd,3,3,0.68376,Help me|Thank you
+bcic-12-157,12,4,no_sd,3,3,0.721537,Help me|Thank you
+bcic-12-158,12,4,no_sd,3,3,0.88219,Help me|Thank you
+bcic-12-159,12,4,no_sd,3,1,0.28108,Help me|Thank you
+bcic-12-193,12,4,no_sd,1,3,0.766317,Help me|Thank you
+bcic-12-194,12,4,no_sd,1,1,0.177678,Help me|Thank you
+bcic-12-195,12,4,no_sd,1,3,0.886288,Help me|Thank you
+bcic-12-196,12,4,no_sd,1,3,0.595254,Help me|Thank you
+bcic-12-197,12,4,no_sd,1,3,0.649005,Help me|Thank you
+bcic-12-198,12,4,no_sd,1,3,0.599207,Help me|Thank you
+bcic-12-213,12,4,no_sd,1,3,0.686313,Help me|Thank you
+bcic-12-214,12,4,no_sd,1,1,0.300195,Help me|Thank you
+bcic-12-224,12,4,no_sd,1,1,0.182663,Help me|Thank you
+bcic-12-225,12,4,no_sd,1,1,0.16553,Help me|Thank you
+bcic-12-226,12,4,no_sd,1,1,0.175051,Help me|Thank you
+bcic-12-227,12,4,no_sd,1,1,0.118586,Help me|Thank you
+bcic-12-326,12,4,no_sd,3,3,0.527548,Help me|Thank you
+bcic-12-330,12,4,no_sd,3,3,0.546627,Help me|Thank you
+bcic-12-331,12,4,no_sd,3,3,0.713141,Help me|Thank you
+bcic-12-338,12,4,no_sd,1,1,0.434155,Help me|Thank you
+bcic-12-342,12,4,no_sd,1,3,0.639985,Help me|Thank you
+bcic-12-343,12,4,no_sd,1,1,0.128021,Help me|Thank you
+bcic-12-381,12,4,no_sd,3,3,0.615084,Help me|Thank you
+bcic-12-387,12,4,no_sd,1,3,0.573196,Help me|Thank you
+bcic-12-228,12,5,no_sd,1,1,0.213547,Help me|Stop
+bcic-12-229,12,5,no_sd,1,2,0.996597,Help me|Stop
+bcic-12-230,12,5,no_sd,1,2,0.998236,Help me|Stop
+bcic-12-238,12,5,no_sd,1,2,0.931087,Help me|Stop
+bcic-12-239,12,5,no_sd,1,2,0.817628,Help me|Stop
+bcic-12-240,12,5,no_sd,1,2,0.871249,Help me|Stop
+bcic-12-241,12,5,no_sd,1,2,0.949193,Help me|Stop
+bcic-12-248,12,5,no_sd,1,2,0.999059,Help me|Stop
+bcic-12-249,12,5,no_sd,1,2,0.99888,Help me|Stop
+bcic-12-250,12,5,no_sd,1,2,0.990999,Help me|Stop
+bcic-12-267,12,5,no_sd,2,2,0.992778,Help me|Stop
+bcic-12-268,12,5,no_sd,2,2,0.977538,Help me|Stop
+bcic-12-269,12,5,no_sd,2,1,0.0947753,Help me|Stop
+bcic-12-285,12,5,no_sd,1,2,0.890802,Help me|Stop
+bcic-12-286,12,5,no_sd,1,2,0.76102,Help me|Stop
+bcic-12-287,12,5,no_sd,1,2,0.744044,Help me|Stop
+bcic-12-288,12,5,no_sd,1,1,0.0220927,Help me|Stop
+bcic-12-289,12,5,no_sd,2,2,0.602962,Help me|Stop
+bcic-12-290,12,5,no_sd,2,2,0.858977,Help me|Stop
+bcic-12-291,12,5,no_sd,2,2,0.901987,Help me|Stop
+bcic-12-292,12,5,no_sd,2,2,0.994496,Help me|Stop
+bcic-12-293,12,5,no_sd,2,2,0.644704,Help me|Stop
+bcic-12-294,12,5,no_sd,2,1,0.0896664,Help me|Stop
+bcic-12-295,12,5,no_sd,2,1,0.482312,Help me|Stop
+bcic-12-296,12,5,no_sd,2,2,0.897873,Help me|Stop
+bcic-12-297,12,5,no_sd,2,2,0.998867,Help me|Stop
+bcic-12-298,12,5,no_sd,2,2,0.998474,Help me|Stop
+bcic-12-299,12,5,no_sd,2,2,0.955946,Help me|Stop
+bcic-12-392,12,5,no_sd,1,2,0.924564,Help me|Stop
+bcic-12-394,12,5,no_sd,1,2,0.955126,Help me|Stop
+bcic-12-397,12,5,no_sd,2,2,0.992353,Help me|Stop
+bcic-12-399,12,5,no_sd,2,1,0.442334,Help me|Stop
+bcic-13-002,13,1,no_sd,1,2,0.841137,Help me|Stop
+bcic-13-003,13,1,no_sd,1,1,0.405505,Help me|Stop
+bcic-13-010,13,1,no_sd,1,1,0.368837,Help me|Stop
+bcic-13-011,13,1,no_sd,1,2,0.695126,Help me|Stop
+bcic-13-016,13,1,no_sd,2,1,0.160556,Help me|Stop
+bcic-13-017,13,1,no_sd,2,2,0.692713,Help me|Stop
+bcic-13-020,13,1,no_sd,2,1,0.336516,Help me|Stop
+bcic-13-023,13,1,no_sd,2,1,0.367962,Help me|Stop
+bcic-13-024,13,1,no_sd,2,2,0.692293,Help me|Stop
+bcic-13-040,13,1,no_sd,1,1,0.308638,Help me|Stop
+bcic-13-056,13,1,no_sd,1,2,0.734979,Help me|Stop
+bcic-13-061,13,1,no_sd,1,2,0.909481,Help me|Stop
+bcic-13-070,13,1,no_sd,2,1,0.371804,Help me|Stop
+bcic-13-082,13,1,no_sd,1,2,0.654898,Help me|Stop
+bcic-13-107,13,1,no_sd,1,1,0.200589,Help me|Stop
+bcic-13-124,13,1,no_sd,2,1,0.202462,Help me|Stop
+bcic-13-138,13,1,no_sd,2,2,0.642711,Help me|Stop
+bcic-13-163,13,1,no_sd,2,1,0.299078,Help me|Stop
+bcic-13-174,13,1,no_sd,1,2,0.697896,Help me|Stop
+bcic-13-182,13,1,no_sd,1,1,0.24359,Help me|Stop
+bcic-13-212,13,1,no_sd,2,1,0.235038,Help me|Stop
+bcic-13-214,13,1,no_sd,2,2,0.548048,Help me|Stop
+bcic-13-218,13,1,no_sd,2,1,0.126934,Help me|Stop
+bcic-13-249,13,1,no_sd,2,1,0.455853,Help me|Stop
+bcic-13-270,13,1,no_sd,1,1,0.370319,Help me|Stop
+bcic-13-293,13,1,no_sd,1,2,0.627799,Help me|Stop
+bcic-13-301,13,1,no_sd,2,1,0.343392,Help me|Stop
+bcic-13-310,13,1,no_sd,1,1,0.0859421,Help me|Stop
+bcic-13-318,13,1,no_sd,2,1,0.427786,Help me|Stop
+bcic-13-350,13,1,no_sd,2,2,0.704145,Help me|Stop
+bcic-13-368,13,1,no_sd,1,1,0.195054,Help me|Stop
+bcic-13-393,13,1,no_sd,1,2,0.577478,Help me|Stop
+bcic-13-028,13,2,no_sd,2,0,0.439598,Hello|Stop
+bcic-13-030,13,2,no_sd,2,0,0.492227,Hello|Stop
+bcic-13-033,13,2,no_sd,2,2,0.533693,Hello|Stop
+bcic-13-034,13,2,no_sd,2,0,0.458019,Hello|Stop
+bcic-13-052,13,2,no_sd,0,2,0.917771,Hello|Stop
+bcic-13-055,13,2,no_sd,0,0,0.0999106,Hello|Stop
+bcic-13-064,13,2,no_sd,0,2,0.674817,Hello|Stop
+bcic-13-067,13,2,no_sd,0,2,0.565166,Hello|Stop
+bcic-13-078,13,2,no_sd,2,2,0.513759,Hello|Stop
+bcic-13-080,13,2,no_sd,2,2,0.761771,Hello|Stop
+bcic-13-091,13,2,no_sd,2,2,0.630494,Hello|Stop
+bcic-13-110,13,2,no_sd,0,0,0.409519,Hello|Stop
+bcic-13-113,13,2,no_sd,0,0,0.242841,Hello|Stop
+bcic-13-117,13,2,no_sd,0,2,0.877152,Hello|Stop
+bcic-13-135,13,2,no_sd,2,0,0.386403,Hello|Stop
+bcic-13-161,13,2,no_sd,0,0,0.226794,Hello|Stop
+bcic-13-167,13,2,no_sd,2,2,0.689,Hello|Stop
+bcic-13-176,13,2,no_sd,0,2,0.831793,Hello|Stop
+bcic-13-178,13,2,no_sd,2,0,0.283597,Hello|Stop
+bcic-13-184,13,2,no_sd,2,0,0.416057,Hello|Stop
+bcic-13-195,13,2,no_sd,0,2,0.641665,Hello|Stop
+bcic-13-236,13,2,no_sd,2,0,0.275694,Hello|Stop
+bcic-13-282,13,2,no_sd,0,0,0.452676,Hello|Stop
+bcic-13-300,13,2,no_sd,0,0,0.451143,Hello|Stop
+bcic-13-316,13,2,no_sd,0,2,0.836679,Hello|Stop
+bcic-13-320,13,2,no_sd,0,0,0.187298,Hello|Stop
+bcic-13-323,13,2,no_sd,0,0,0.292192,Hello|Stop
+bcic-13-358,13,2,no_sd,2,0,0.300831,Hello|Stop
+bcic-13-371,13,2,no_sd,2,2,0.628095,Hello|Stop
+bcic-13-379,13,2,no_sd,2,0,0.495722,Hello|Stop
+bcic-13-387,13,2,no_sd,2,2,0.668828,Hello|Stop
+bcic-13-388,13,2,no_sd,0,2,0.619914,Hello|Stop
+bcic-13-035,13,3,no_sd,4,3,0.0324341,Thank you|Yes
+bcic-13-048,13,3,no_sd,4,4,0.670563,Thank you|Yes
+bcic-13-049,13,3,no_sd,4,4,0.898087,Thank you|Yes
+bcic-13-057,13,3,no_sd,4,4,0.771556,Thank you|Yes
+bcic-13-063,13,3,no_sd,4,3,0.114469,Thank you|Yes
+bcic-13-065,13,3,no_sd,3,3,0.381019,Thank you|Yes
+bcic-13-069,13,3,no_sd,3,4,0.678853,Thank you|Yes
+bcic-13-072,13,3,no_sd,3,3,0.163612,Thank you|Yes
+bcic-13-073,13,3,no_sd,4,3,0.138922,Thank you|Yes
+bcic-13-088,13,3,no_sd,3,3,0.328128,Thank you|Yes
+bcic-13-109,13,3,no_sd,3,4,0.521817,Thank you|Yes
+bcic-13-152,13,3,no_sd,3,4,0.777374,Thank you|Yes
+bcic-13-156,13,3,no_sd,3,3,0.269652,Thank you|Yes
+bcic-13-172,13,3,no_sd,3,4,0.816752,Thank you|Yes
+bcic-13-191,13,3,no_sd,3,3,0.141727,Thank you|Yes
+bcic-13-220,13,3,no_sd,4,4,0.500135,Thank you|Yes
+bcic-13-228,13,3,no_sd,4,3,0.221808,Thank you|Yes
+bcic-13-237,13,3,no_sd,3,4,0.652632,Thank you|Yes
+bcic-13-248,13,3,no_sd,4,3,0.0945662,Thank you|Yes
+bcic-13-255,13,3,no_sd,4,4,0.793004,Thank you|Yes
+bcic-13-264,13,3,no_sd,3,4,0.883509,Thank you|Yes
+bcic-13-266,13,3,no_sd,4,3,0.137152,Thank you|Yes
+bcic-13-272,13,3,no_sd,3,3,0.203528,Thank you|Yes
+bcic-13-288,13,3,no_sd,3,3,0.393145,Thank you|Yes
+bcic-13-298,13,3,no_sd,3,4,0.535708,Thank you|Yes
+bcic-13-314,13,3,no_sd,3,3,0.414833,Thank you|Yes
+bcic-13-315,13,3,no_sd,4,4,0.77183,Thank you|Yes
+bcic-13-324,13,3,no_sd,4,3,0.309364,Thank you|Yes
+bcic-13-334,13,3,no_sd,4,4,0.715197,Thank you|Yes
+bcic-13-366,13,3,no_sd,3,4,0.722056,Thank you|Yes
+bcic-13-373,13,3,no_sd,4,3,0.284468,Thank you|Yes
+bcic-13-381,13,3,no_sd,4,4,0.537835,Thank you|Yes
+bcic-13-079,13,4,no_sd,4,4,0.746046,Thank you|Yes
+bcic-13-085,13,4,no_sd,4,4,0.723448,Thank you|Yes
+bcic-13-094,13,4,no_sd,3,3,0.140768,Thank you|Yes
+bcic-13-095,13,4,no_sd,4,4,0.812811,Thank you|Yes
+bcic-13-096,13,4,no_sd,4,4,0.809115,Thank you|Yes
+bcic-13-102,13,4,no_sd,3,4,0.661877,Thank you|Yes
+bcic-13-103,13,4,no_sd,3,3,0.442531,Thank you|Yes
+bcic-13-104,13,4,no_sd,4,4,0.87071,Thank you|Yes
+bcic-13-125,13,4,no_sd,3,4,0.578898,Thank you|Yes
+bcic-13-126,13,4,no_sd,3,3,0.466074,Thank you|Yes
+bcic-13-127,13,4,no_sd,3,4,0.763609,Thank you|Yes
+bcic-13-130,13,4,no_sd,3,3,0.451784,Thank you|Yes
+bcic-13-131,13,4,no_sd,3,4,0.781956,Thank you|Yes
+bcic-13-154,13,4,no_sd,4,4,0.519181,Thank you|Yes
+bcic-13-169,13,4,no_sd,4,4,0.850404,Thank you|Yes
+bcic-13-192,13,4,no_sd,4,4,0.700543,Thank you|Yes
+bcic-13-206,13,4,no_sd,4,4,0.580963,Thank you|Yes
+bcic-13-209,13,4,no_sd,3,4,0.68873,Thank you|Yes
+bcic-13-223,13,4,no_sd,3,4,0.640112,Thank you|Yes
+bcic-13-234,13,4,no_sd,4,4,0.821858,Thank you|Yes
+bcic-13-235,13,4,no_sd,3,3,0.411822,Thank you|Yes
+bcic-13-256,13,4,no_sd,4,4,0.812296,Thank you|Yes
+bcic-13-267,13,4,no_sd,3,3,0.489645,Thank you|Yes
+bcic-13-275,13,4,no_sd,4,4,0.903555,Thank you|Yes
+bcic-13-284,13,4,no_sd,4,4,0.863699,Thank you|Yes
+bcic-13-294,13,4,no_sd,4,4,0.802904,Thank you|Yes
+bcic-13-295,13,4,no_sd,4,4,0.767035,Thank you|Yes
+bcic-13-312,13,4,no_sd,4,4,0.847402,Thank you|Yes
+bcic-13-326,13,4,no_sd,3,3,0.417713,Thank you|Yes
+bcic-13-328,13,4,no_sd,3,4,0.714467,Thank you|Yes
+bcic-13-359,13,4,no_sd,3,4,0.686095,Thank you|Yes
+bcic-13-378,13,4,no_sd,3,3,0.370144,Thank you|Yes
+bcic-13-089,13,5,no_sd,1,1,0.313289,Help me|Stop
+bcic-13-118,13,5,no_sd,1,1,0.065458,Help me|Stop
+bcic-13-141,13,5,no_sd,2,1,0.2799,Help me|Stop
+bcic-13-153,13,5,no_sd,2,1,0.133721,Help me|Stop
+bcic-13-165,13,5,no_sd,2,1,0.211856,Help me|Stop
+bcic-13-173,13,5,no_sd,1,1,0.214813,Help me|Stop
+bcic-13-189,13,5,no_sd,1,1,0.356244,Help me|Stop
+bcic-13-197,13,5,no_sd,2,1,0.10052,Help me|Stop
+bcic-13-200,13,5,no_sd,2,2,0.862775,Help me|Stop
+bcic-13-213,13,5,no_sd,2,1,0.179288,Help me|Stop
+bcic-13-230,13,5,no_sd,2,1,0.0349719,Help me|Stop
+bcic-13-231,13,5,no_sd,1,2,0.688776,Help me|Stop
+bcic-13-246,13,5,no_sd,2,2,0.586799,Help me|Stop
+bcic-13-257,13,5,no_sd,2,2,0.555889,Help me|Stop
+bcic-13-263,13,5,no_sd,1,1,0.125623,Help me|Stop
+bcic-13-265,13,5,no_sd,1,2,0.612653,Help me|Stop
+bcic-13-277,13,5,no_sd,1,1,0.396801,Help me|Stop
+bcic-13-280,13,5,no_sd,1,2,0.859888,Help me|Stop
+bcic-13-291,13,5,no_sd,2,1,0.179179,Help me|Stop
+bcic-13-299,13,5,no_sd,2,1,0.312164,Help me|Stop
+bcic-13-303,13,5,no_sd,1,2,0.579898,Help me|Stop
+bcic-13-304,13,5,no_sd,1,1,0.0243023,Help me|Stop
+bcic-13-305,13,5,no_sd,2,2,0.70584,Help me|Stop
+bcic-13-311,13,5,no_sd,1,1,0.259,Help me|Stop
+bcic-13-332,13,5,no_sd,2,2,0.867025,Help me|Stop
+bcic-13-347,13,5,no_sd,2,1,0.427561,Help me|Stop
+bcic-13-348,13,5,no_sd,1,1,0.404895,Help me|Stop
+bcic-13-369,13,5,no_sd,1,1,0.287774,Help me|Stop
+bcic-13-370,13,5,no_sd,1,1,0.329693,Help me|Stop
+bcic-13-380,13,5,no_sd,2,2,0.618574,Help me|Stop
+bcic-13-392,13,5,no_sd,1,1,0.302069,Help me|Stop
+bcic-13-397,13,5,no_sd,2,2,0.702956,Help me|Stop
+bcic-14-005,14,1,no_sd,1,3,0.905723,Help me|Thank you
+bcic-14-006,14,1,no_sd,3,1,0.235104,Help me|Thank you
+bcic-14-009,14,1,no_sd,1,3,0.912488,Help me|Thank you
+bcic-14-010,14,1,no_sd,1,1,0.0445781,Help me|Thank you
+bcic-14-012,14,1,no_sd,3,1,0.132995,Help me|Thank you
+bcic-14-016,14,1,no_sd,3,1,0.465764,Help me|Thank you
+bcic-14-017,14,1,no_sd,1,1,0.48979,Help me|Thank you
+bcic-14-024,14,1,no_sd,3,3,0.902409,Help me|Thank you
+bcic-14-025,14,1,no_sd,1,3,0.798077,Help me|Thank you
+bcic-14-028,14,1,no_sd,3,3,0.815073,Help me|Thank you
+bcic-14-060,14,1,no_sd,3,1,0.109083,Help me|Thank you
+bcic-14-097,14,1,no_sd,1,1,0.0527414,Help me|Thank you
+bcic-14-118,14,1,no_sd,1,3,0.942902,Help me|Thank you
+bcic-14-128,14,1,no_sd,3,3,0.940935,Help me|Thank you
+bcic-14-139,14,1,no_sd,3,3,0.635954,Help me|Thank you
+bcic-14-149,14,1,no_sd,3,3,0.756774,Help me|Thank you
+bcic-14-159,14,1,no_sd,3,3,0.74019,Help me|Thank you
+bcic-14-176,14,1,no_sd,1,1,0.420216,Help me|Thank you
+bcic-14-205,14,1,no_sd,3,3,0.78275,Help me|Thank you
+bcic-14-210,14,1,no_sd,1,3,0.874345,Help me|Thank you
+bcic-14-213,14,1,no_sd,1,1,0.0684054,Help me|Thank you
+bcic-14-216,14,1,no_sd,3,3,0.578373,Help me|Thank you
+bcic-14-238,14,1,no_sd,1,1,0.441129,Help me|Thank you
+bcic-14-268,14,1,no_sd,1,3,0.688867,Help me|Thank you
+bcic-14-292,14,1,no_sd,1,3,0.618952,Help me|Thank you
+bcic-14-304,14,1,no_sd,3,3,0.868191,Help me|Thank you
+bcic-14-335,14,1,no_sd,3,1,0.229924,Help me|Thank you
+bcic-14-342,14,1,no_sd,1,3,0.742138,Help me|Thank you
+bcic-14-347,14,1,no_sd,3,3,0.623038,Help me|Thank you
+bcic-14-349,14,1,no_sd,1,3,0.744723,Help me|Thank you
+bcic-14-384,14,1,no_sd,1,1,0.236571,Help me|Thank you
+bcic-14-388,14,1,no_sd,3,3,0.591674,Help me|Thank you
+bcic-14-019,14,2,no_sd,1,2,0.546569,Help me|Stop
+bcic-14-020,14,2,no_sd,1,1,0.118495,Help me|Stop
+bcic-14-027,14,2,no_sd,1,2,0.878366,Help me|Stop
+bcic-14-030,14,2,no_sd,2,1,0.147255,Help me|Stop
+bcic-14-033,14,2,no_sd,2,1,0.377925,Help me|Stop
+bcic-14-036,14,2,no_sd,2,2,0.633628,Help me|Stop
+bcic-14-037,14,2,no_sd,1,2,0.625163,Help me|Stop
+bcic-14-041,14,2,no_sd,2,1,0.428554,Help me|Stop
+bcic-14-066,14,2,no_sd,2,1,0.450125,Help me|Stop
+bcic-14-071,14,2,no_sd,1,2,0.553319,Help me|Stop
+bcic-14-083,14,2,no_sd,1,1,0.486002,Help me|Stop
+bcic-14-094,14,2,no_sd,2,1,0.102072,Help me|Stop
+bcic-14-114,14,2,no_sd,1,2,0.862734,Help me|Stop
+bcic-14-119,14,2,no_sd,1,1,0.151449,Help me|Stop
+bcic-14-134,14,2,no_sd,1,2,0.764138,Help me|Stop
+bcic-14-138,14,2,no_sd,2,1,0.43524,Help me|Stop
+bcic-14-200,14,2,no_sd,2,1,0.430003,Help me|Stop
+bcic-14-215,14,2,no_sd,2,1,0.248312,Help me|Stop
+bcic-14-218,14,2,no_sd,1,2,0.553361,Help me|Stop
+bcic-14-222,14,2,no_sd,2,2,0.646874,Help me|Stop
+bcic-14-231,14,2,no_sd,1,1,0.166373,Help me|Stop
+bcic-14-236,14,2,no_sd,2,1,0.487999,Help me|Stop
+bcic-14-248,14,2,no_sd,2,1,0.41437,Help me|Stop
+bcic-14-274,14,2,no_sd,1,1,0.187117,Help me|Stop
+bcic-14-279,14,2,no_sd,1,1,0.424356,Help me|Stop
+bcic-14-286,14,2,no_sd,2,2,0.588835,Help me|Stop
+bcic-14-293,14,2,no_sd,1,2,0.615345,Help me|Stop
+bcic-14-298,14,2,no_sd,2,2,0.501589,Help me|Stop
+bcic-14-332,14,2,no_sd,1,2,0.736616,Help me|Stop
+bcic-14-357,14,2,no_sd,2,1,0.40696,Help me|Stop
+bcic-14-367,14,2,no_sd,2,1,0.0740061,Help me|Stop
+bcic-14-369,14,2,no_sd,1,1,0.17054,Help me|Stop
+bcic-14-035,14,3,no_sd,0,0,0.442095,Hello|Yes
+bcic-14-040,14,3,no_sd,0,0,0.463499,Hello|Yes
+bcic-14-042,14,3,no_sd,0,4,0.842571,Hello|Yes
+bcic-14-047,14,3,no_sd,4,4,0.609982,Hello|Yes
+bcic-14-050,14,3,no_sd,0,0,0.479176,Hello|Yes
+bcic-14-056,14,3,no_sd,4,4,0.592359,Hello|Yes
+bcic-14-058,14,3,no_sd,4,0,0.400635,Hello|Yes
+bcic-14-061,14,3,no_sd,0,0,0.254833,Hello|Yes
+bcic-14-063,14,3,no_sd,4,0,0.189777,Hello|Yes
+bcic-14-068,14,3,no_sd,4,4,0.548584,Hello|Yes
+bcic-14-075,14,3,no_sd,4,0,0.237322,Hello|Yes
+bcic-14-095,14,3,no_sd,4,4,0.521752,Hello|Yes
+bcic-14-107,14,3,no_sd,0,4,0.756983,Hello|Yes
+bcic-14-129,14,3,no_sd,4,4,0.689127,Hello|Yes
+bcic-14-130,14,3,no_sd,0,0,0.488275,Hello|Yes
+bcic-14-166,14,3,no_sd,0,4,0.830101,Hello|Yes
+bcic-14-170,14,3,no_sd,4,4,0.610072,Hello|Yes
+bcic-14-193,14,3,no_sd,0,4,0.588735,Hello|Yes
+bcic-14-199,14,3,no_sd,4,0,0.374697,Hello|Yes
+bcic-14-212,14,3,no_sd,0,0,0.167717,Hello|Yes
+bcic-14-233,14,3,no_sd,4,0,0.299093,Hello|Yes
+bcic-14-242,14,3,no_sd,0,0,0.369417,Hello|Yes
+bcic-14-259,14,3,no_sd,0,4,0.699723,Hello|Yes
+bcic-14-263,14,3,no_sd,0,4,0.55887,Hello|Yes
+bcic-14-265,14,3,no_sd,4,0,0.308506,Hello|Yes
+bcic-14-301,14,3,no_sd,0,4,0.586378,Hello|Yes
+bcic-14-316,14,3,no_sd,0,0,0.461457,Hello|Yes
+bcic-14-323,14,3,no_sd,0,4,0.865249,Hello|Yes
+bcic-14-348,14,3,no_sd,4,4,0.660173,Hello|Yes
+bcic-14-387,14,3,no_sd,4,4,0.590631,Hello|Yes
+bcic-14-389,14,3,no_sd,4,0,0.21764,Hello|Yes
+bcic-14-393,14,3,no_sd,4,0,0.27296,Hello|Yes
+bcic-14-073,14,4,no_sd,0,0,0.370228,Hello|Thank you
+bcic-14-074,14,4,no_sd,0,0,0.449897,Hello|Thank you
+bcic-14-082,14,4,no_sd,0,3,0.853231,Hello|Thank you
+bcic-14-084,14,4,no_sd,0,3,0.801163,Hello|Thank you
+bcic-14-096,14,4,no_sd,0,3,0.65329,Hello|Thank you
+bcic-14-100,14,4,no_sd,3,3,0.882671,Hello|Thank you
+bcic-14-112,14,4,no_sd,3,3,0.670667,Hello|Thank you
+bcic-14-122,14,4,no_sd,3,0,0.230864,Hello|Thank you
+bcic-14-124,14,4,no_sd,3,3,0.683381,Hello|Thank you
+bcic-14-136,14,4,no_sd,0,3,0.505682,Hello|Thank you
+bcic-14-148,14,4,no_sd,3,3,0.685803,Hello|Thank you
+bcic-14-152,14,4,no_sd,3,3,0.595411,Hello|Thank you
+bcic-14-156,14,4,no_sd,3,3,0.763643,Hello|Thank you
+bcic-14-160,14,4,no_sd,0,3,0.793056,Hello|Thank you
+bcic-14-172,14,4,no_sd,3,3,0.832242,Hello|Thank you
+bcic-14-179,14,4,no_sd,0,0,0.151042,Hello|Thank you
+bcic-14-207,14,4,no_sd,0,0,0.311725,Hello|Thank you
+bcic-14-224,14,4,no_sd,0,3,0.669786,Hello|Thank you
+bcic-14-240,14,4,no_sd,0,3,0.568725,Hello|Thank you
+bcic-14-246,14,4,no_sd,3,0,0.348221,Hello|Thank you
+bcic-14-251,14,4,no_sd,0,3,0.684094,Hello|Thank you
+bcic-14-261,14,4,no_sd,3,3,0.791377,Hello|Thank you
+bcic-14-267,14,4,no_sd,3,0,0.280343,Hello|Thank you
+bcic-14-271,14,4,no_sd,3,0,0.250079,Hello|Thank you
+bcic-14-277,14,4,no_sd,3,3,0.669746,Hello|Thank you
+bcic-14-282,14,4,no_sd,0,0,0.267822,Hello|Thank you
+bcic-14-283,14,4,no_sd,0,3,0.806062,Hello|Thank you
+bcic-14-314,14,4,no_sd,3,0,0.374506,Hello|Thank you
+bcic-14-331,14,4,no_sd,3,0,0.365051,Hello|Thank you
+bcic-14-354,14,4,no_sd,3,0,0.486497,Hello|Thank you
+bcic-14-355,14,4,no_sd,0,3,0.677726,Hello|Thank you
+bcic-14-370,14,4,no_sd,0,0,0.22136,Hello|Thank you
+bcic-14-111,14,5,no_sd,0,0,0.312031,Hello|Stop
+bcic-14-123,14,5,no_sd,0,2,0.54643,Hello|Stop
+bcic-14-165,14,5,no_sd,2,0,0.466377,Hello|Stop
+bcic-14-167,14,5,no_sd,2,0,0.178835,Hello|Stop
+bcic-14-175,14,5,no_sd,0,0,0.247703,Hello|Stop
+bcic-14-178,14,5,no_sd,2,0,0.243046,Hello|Stop
+bcic-14-188,14,5,no_sd,2,0,0.209056,Hello|Stop
+bcic-14-191,14,5,no_sd,0,0,0.378343,Hello|Stop
+bcic-14-192,14,5,no_sd,0,0,0.309715,Hello|Stop
+bcic-14-198,14,5,no_sd,0,0,0.205463,Hello|Stop
+bcic-14-208,14,5,no_sd,2,0,0.49845,Hello|Stop
+bcic-14-217,14,5,no_sd,2,0,0.227629,Hello|Stop
+bcic-14-226,14,5,no_sd,0,0,0.170636,Hello|Stop
+bcic-14-229,14,5,no_sd,0,0,0.197677,Hello|Stop
+bcic-14-250,14,5,no_sd,2,2,0.623886,Hello|Stop
+bcic-14-262,14,5,no_sd,2,2,0.617886,Hello|Stop
+bcic-14-270,14,5,no_sd,2,0,0.475787,Hello|Stop
+bcic-14-273,14,5,no_sd,2,0,0.251375,Hello|Stop
+bcic-14-284,14,5,no_sd,2,2,0.60985,Hello|Stop
+bcic-14-299,14,5,no_sd,0,0,0.283466,Hello|Stop
+bcic-14-308,14,5,no_sd,0,0,0.293487,Hello|Stop
+bcic-14-326,14,5,no_sd,2,2,0.537105,Hello|Stop
+bcic-14-333,14,5,no_sd,0,0,0.233264,Hello|Stop
+bcic-14-334,14,5,no_sd,2,0,0.358582,Hello|Stop
+bcic-14-341,14,5,no_sd,2,0,0.205424,Hello|Stop
+bcic-14-344,14,5,no_sd,0,0,0.167017,Hello|Stop
+bcic-14-346,14,5,no_sd,2,2,0.527416,Hello|Stop
+bcic-14-366,14,5,no_sd,0,0,0.395752,Hello|Stop
+bcic-14-374,14,5,no_sd,0,2,0.618693,Hello|Stop
+bcic-14-377,14,5,no_sd,2,0,0.18218,Hello|Stop
+bcic-14-385,14,5,no_sd,0,2,0.735165,Hello|Stop
+bcic-14-392,14,5,no_sd,0,0,0.281403,Hello|Stop
+bcic-15-000,15,1,no_sd,2,0,0.0842414,Hello|Stop
+bcic-15-002,15,1,no_sd,2,2,0.558611,Hello|Stop
+bcic-15-003,15,1,no_sd,2,0,0.0662273,Hello|Stop
+bcic-15-006,15,1,no_sd,0,2,0.594657,Hello|Stop
+bcic-15-007,15,1,no_sd,2,2,0.54477,Hello|Stop
+bcic-15-020,15,1,no_sd,0,2,0.821432,Hello|Stop
+bcic-15-023,15,1,no_sd,0,0,0.144251,Hello|Stop
+bcic-15-025,15,1,no_sd,2,0,0.409887,Hello|Stop
+bcic-15-029,15,1,no_sd,0,2,0.931018,Hello|Stop
+bcic-15-041,15,1,no_sd,2,2,0.639598,Hello|Stop
+bcic-15-044,15,1,no_sd,2,0,0.030666,Hello|Stop
+bcic-15-062,15,1,no_sd,0,2,0.897768,Hello|Stop
+bcic-15-068,15,1,no_sd,2,0,0.495234,Hello|Stop
+bcic-15-098,15,1,no_sd,2,0,0.274667,Hello|Stop
+bcic-15-107,15,1,no_sd,2,0,0.131526,Hello|Stop
+bcic-15-112,15,1,no_sd,0,2,0.601315,Hello|Stop
+bcic-15-118,15,1,no_sd,2,0,0.169801,Hello|Stop
+bcic-15-123,15,1,no_sd,0,2,0.757327,Hello|Stop
+bcic-15-137,15,1,no_sd,0,0,0.195371,Hello|Stop
+bcic-15-157,15,1,no_sd,0,0,0.389593,Hello|Stop
+bcic-15-172,15,1,no_sd,0,2,0.749471,Hello|Stop
+bcic-15-178,15,1,no_sd,2,2,0.529927,Hello|Stop
+bcic-15-185,15,1,no_sd,2,2,0.665077,Hello|Stop
+bcic-15-193,15,1,no_sd,0,0,0.293033,Hello|Stop
+bcic-15-203,15,1,no_sd,2,2,0.676815,Hello|Stop
+bcic-15-235,15,1,no_sd,0,2,0.516684,Hello|Stop
+bcic-15-274,15,1,no_sd,0,0,0.38102,Hello|Stop
+bcic-15-348,15,1,no_sd,2,2,0.866652,Hello|Stop
+bcic-15-350,15,1,no_sd,2,0,0.170305,Hello|Stop
+bcic-15-354,15,1,no_sd,0,0,0.340875,Hello|Stop
+bcic-15-361,15,1,no_sd,0,2,0.923584,Hello|Stop
+bcic-15-379,15,1,no_sd,0,2,0.747485,Hello|Stop
+bcic-15-021,15,2,no_sd,1,1,0.639951,Hello|Help me
+bcic-15-027,15,2,no_sd,1,0,0.147217,Hello|Help me
+bcic-15-032,15,2,no_sd,0,0,0.46609,Hello|Help me
+bcic-15-033,15,2,no_sd,1,0,0.496915,Hello|Help me
+bcic-15-034,15,2,no_sd,0,0,0.367478,Hello|Help me
+bcic-15-037,15,2,no_sd,1,1,0.637491,Hello|Help me
+bcic-15-043,15,2,no_sd,1,0,0.495108,Hello|Help me
+bcic-15-046,15,2,no_sd,0,1,0.73058,Hello|Help me
+bcic-15-056,15,2,no_sd,0,0,0.220103,Hello|Help me
+bcic-15-136,15,2,no_sd,0,0,0.239234,Hello|Help me
+bcic-15-156,15,2,no_sd,1,0,0.22361,Hello|Help me
+bcic-15-160,15,2,no_sd,0,0,0.404065,Hello|Help me
+bcic-15-161,15,2,no_sd,1,1,0.76244,Hello|Help me
+bcic-15-162,15,2,no_sd,0,1,0.693674,Hello|Help me
+bcic-15-163,15,2,no_sd,0,0,0.200778,Hello|Help me
+bcic-15-177,15,2,no_sd,0,1,0.552599,Hello|Help me
+bcic-15-179,15,2,no_sd,1,0,0.336579,Hello|Help me
+bcic-15-181,15,2,no_sd,1,1,0.603431,Hello|Help me
+bcic-15-189,15,2,no_sd,0,1,0.56819,Hello|Help me
+bcic-15-197,15,2,no_sd,1,0,0.430849,Hello|Help me
+bcic-15-211,15,2,no_sd,0,0,0.35818,Hello|Help me
+bcic-15-226,15,2,no_sd,0,1,0.768646,Hello|Help me
+bcic-15-228,15,2,no_sd,1,0,0.456602,Hello|Help me
+bcic-15-231,15,2,no_sd,0,1,0.591248,Hello|Help me
+bcic-15-248,15,2,no_sd,1,0,0.46835,Hello|Help me
+bcic-15-298,15,2,no_sd,0,0,0.398111,Hello|Help me
+bcic-15-310,15,2,no_sd,1,0,0.302662,Hello|Help me
+bcic-15-311,15,2,no_sd,1,1,0.68385,Hello|Help me
+bcic-15-344,15,2,no_sd,0,0,0.349469,Hello|Help me
+bcic-15-388,15,2,no_sd,1,1,0.561276,Hello|Help me
+bcic-15-390,15,2,no_sd,0,0,0.316585,Hello|Help me
+bcic-15-399,15,2,no_sd,1,1,0.65394,Hello|Help me
+bcic-15-045,15,3,no_sd,2,2,0.531072,Help me|Stop
+bcic-15-047,15,3,no_sd,1,2,0.671043,Help me|Stop
+bcic-15-048,15,3,no_sd,1,1,0.208092,Help me|Stop
+bcic-15-058,15,3,no_sd,2,2,0.938875,Help me|Stop
+bcic-15-067,15,3,no_sd,1,2,0.952355,Help me|Stop
+bcic-15-069,15,3,no_sd,2,2,0.621208,Help me|Stop
+bcic-15-071,15,3,no_sd,2,2,0.547786,Help me|Stop
+bcic-15-073,15,3,no_sd,1,2,0.592414,Help me|Stop
+bcic-15-077,15,3,no_sd,1,1,0.0988669,Help me|Stop
+bcic-15-086,15,3,no_sd,1,1,0.082672,Help me|Stop
+bcic-15-090,15,3,no_sd,2,1,0.217373,Help me|Stop
+bcic-15-092,15,3,no_sd,1,2,0.835026,Help me|Stop
+bcic-15-109,15,3,no_sd,1,1,0.12765,Help me|Stop
+bcic-15-110,15,3,no_sd,2,2,0.627342,Help me|Stop
+bcic-15-117,15,3,no_sd,1,1,0.00789573,Help me|Stop
+bcic-15-125,15,3,no_sd,1,2,0.63558,Help me|Stop
+bcic-15-130,15,3,no_sd,1,1,0.0356576,Help me|Stop
+bcic-15-131,15,3,no_sd,2,2,0.795048,Help me|Stop
+bcic-15-147,15,3,no_sd,2,2,0.744494,Help me|Stop
+bcic-15-174,15,3,no_sd,1,1,0.440526,Help me|Stop
+bcic-15-190,15,3,no_sd,2,2,0.689437,Help me|Stop
+bcic-15-195,15,3,no_sd,1,2,0.817858,Help me|Stop
+bcic-15-201,15,3,no_sd,2,2,0.688459,Help me|Stop
+bcic-15-202,15,3,no_sd,1,1,0.192018,Help me|Stop
+bcic-15-204,15,3,no_sd,2,2,0.779426,Help me|Stop
+bcic-15-215,15,3,no_sd,2,2,0.705992,Help me|Stop
+bcic-15-222,15,3,no_sd,1,1,0.02,Help me|Stop
+bcic-15-234,15,3,no_sd,2,1,0.433019,Help me|Stop
+bcic-15-306,15,3,no_sd,2,2,0.939883,Help me|Stop
+bcic-15-312,15,3,no_sd,2,2,0.734319,Help me|Stop
+bcic-15-362,15,3,no_sd,2,2,0.777366,Help me|Stop
+bcic-15-381,15,3,no_sd,1,2,0.889444,Help me|Stop
+bcic-15-094,15,4,no_sd,1,1,0.148042,Help me|Yes
+bcic-15-100,15,4,no_sd,1,1,0.424614,Help me|Yes
+bcic-15-111,15,4,no_sd,1,1,0.390957,Help me|Yes
+bcic-15-114,15,4,no_sd,1,4,0.503237,Help me|Yes
+bcic-15-129,15,4,no_sd,1,1,0.463008,Help me|Yes
+bcic-15-138,15,4,no_sd,1,4,0.513699,Help me|Yes
+bcic-15-150,15,4,no_sd,4,1,0.331108,Help me|Yes
+bcic-15-159,15,4,no_sd,4,1,0.167879,Help me|Yes
+bcic-15-164,15,4,no_sd,4,1,0.289494,Help me|Yes
+bcic-15-171,15,4,no_sd,4,1,0.0982158,Help me|Yes
+bcic-15-176,15,4,no_sd,4,1,0.446131,Help me|Yes
+bcic-15-186,15,4,no_sd,4,1,0.219986,Help me|Yes
+bcic-15-192,15,4,no_sd,4,1,0.413423,Help me|Yes
+bcic-15-198,15,4,no_sd,4,1,0.355324,Help me|Yes
+bcic-15-200,15,4,no_sd,4,1,0.452969,Help me|Yes
+bcic-15-205,15,4,no_sd,1,4,0.846649,Help me|Yes
+bcic-15-212,15,4,no_sd,4,1,0.224903,Help me|Yes
+bcic-15-237,15,4,no_sd,1,4,0.648409,Help me|Yes
+bcic-15-252,15,4,no_sd,1,4,0.67009,Help me|Yes
+bcic-15-253,15,4,no_sd,1,1,0.428822,Help me|Yes
+bcic-15-257,15,4,no_sd,4,4,0.589323,Help me|Yes
+bcic-15-258,15,4,no_sd,4,1,0.278599,Help me|Yes
+bcic-15-272,15,4,no_sd,1,4,0.630678,Help me|Yes
+bcic-15-277,15,4,no_sd,1,1,0.425669,Help me|Yes
+bcic-15-340,15,4,no_sd,1,4,0.70968,Help me|Yes
+bcic-15-355,15,4,no_sd,4,1,0.229935,Help me|Yes
+bcic-15-365,15,4,no_sd,1,1,0.286287,Help me|Yes
+bcic-15-368,15,4,no_sd,4,4,0.554911,Help me|Yes
+bcic-15-371,15,4,no_sd,1,1,0.35874,Help me|Yes
+bcic-15-382,15,4,no_sd,4,1,0.132332,Help me|Yes
+bcic-15-383,15,4,no_sd,4,4,0.637137,Help me|Yes
+bcic-15-386,15,4,no_sd,1,4,0.828999,Help me|Yes
+bcic-15-108,15,5,no_sd,2,2,0.590679,Help me|Stop
+bcic-15-116,15,5,no_sd,2,2,0.690705,Help me|Stop
+bcic-15-132,15,5,no_sd,2,1,0.367562,Help me|Stop
+bcic-15-134,15,5,no_sd,2,2,0.541454,Help me|Stop
+bcic-15-139,15,5,no_sd,1,1,0.464124,Help me|Stop
+bcic-15-140,15,5,no_sd,2,2,0.522918,Help me|Stop
+bcic-15-143,15,5,no_sd,1,2,0.670755,Help me|Stop
+bcic-15-158,15,5,no_sd,2,2,0.775137,Help me|Stop
+bcic-15-173,15,5,no_sd,1,1,0.314151,Help me|Stop
+bcic-15-219,15,5,no_sd,1,1,0.214873,Help me|Stop
+bcic-15-223,15,5,no_sd,1,2,0.511315,Help me|Stop
+bcic-15-225,15,5,no_sd,1,1,0.47266,Help me|Stop
+bcic-15-230,15,5,no_sd,1,2,0.756255,Help me|Stop
+bcic-15-249,15,5,no_sd,2,2,0.936999,Help me|Stop
+bcic-15-268,15,5,no_sd,2,1,0.44112,Help me|Stop
+bcic-15-278,15,5,no_sd,1,1,0.321246,Help me|Stop
+bcic-15-279,15,5,no_sd,2,1,0.421521,Help me|Stop
+bcic-15-282,15,5,no_sd,1,1,0.226798,Help me|Stop
+bcic-15-286,15,5,no_sd,2,2,0.707897,Help me|Stop
+bcic-15-289,15,5,no_sd,1,1,0.215106,Help me|Stop
+bcic-15-300,15,5,no_sd,2,2,0.708428,Help me|Stop
+bcic-15-308,15,5,no_sd,1,2,0.769825,Help me|Stop
+bcic-15-314,15,5,no_sd,2,2,0.562337,Help me|Stop
+bcic-15-324,15,5,no_sd,1,1,0.31861,Help me|Stop
+bcic-15-328,15,5,no_sd,1,2,0.950773,Help me|Stop
+bcic-15-329,15,5,no_sd,1,2,0.918043,Help me|Stop
+bcic-15-335,15,5,no_sd,2,1,0.285495,Help me|Stop
+bcic-15-341,15,5,no_sd,2,1,0.372633,Help me|Stop
+bcic-15-356,15,5,no_sd,1,1,0.152186,Help me|Stop
+bcic-15-359,15,5,no_sd,2,2,0.566624,Help me|Stop
+bcic-15-370,15,5,no_sd,2,1,0.351818,Help me|Stop
+bcic-15-397,15,5,no_sd,1,1,0.224426,Help me|Stop

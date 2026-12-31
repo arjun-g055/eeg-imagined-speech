@@ -1,0 +1,296 @@
+condition,subject,score,input,n_channels
+agu_game,1,0.483333,main,
+agu_game,2,0.516667,main,
+agu_game,3,0.550000,main,
+agu_game,4,0.550000,main,
+agu_game,5,0.483333,main,
+agu_game,6,0.550000,main,
+agu_game,7,0.633333,main,
+agu_game,8,0.516667,main,
+agu_game,9,0.600000,main,
+agu_game,10,0.500000,main,
+agu_game,11,0.416667,main,
+agu_game,12,0.416667,main,
+agu_game,13,0.483333,main,
+agu_game,14,0.566667,main,
+agu_game,15,0.450000,main,
+agu_trad,1,0.500000,main,
+agu_trad,2,0.650000,main,
+agu_trad,3,0.800000,main,
+agu_trad,4,0.700000,main,
+agu_trad,5,0.350000,main,
+agu_trad,6,0.400000,main,
+agu_trad,7,0.650000,main,
+agu_trad,8,0.400000,main,
+agu_trad,9,0.750000,main,
+agu_trad,10,0.700000,main,
+agu_trad,11,0.750000,main,
+agu_trad,12,0.550000,main,
+agu_trad,13,0.650000,main,
+agu_trad,14,0.550000,main,
+agu_trad,15,0.500000,main,
+bcic,1,0.550000,main,
+bcic,2,0.475000,main,
+bcic,3,0.600000,main,
+bcic,4,0.500000,main,
+bcic,5,0.650000,main,
+bcic,6,0.625000,main,
+bcic,7,0.425000,main,
+bcic,8,0.500000,main,
+bcic,9,0.475000,main,
+bcic,10,0.525000,main,
+bcic,11,0.500000,main,
+bcic,12,0.725000,main,
+bcic,13,0.525000,main,
+bcic,14,0.475000,main,
+bcic,15,0.650000,main,
+ds_inner,1,0.550000,main,
+ds_inner,2,0.608333,main,
+ds_inner,3,0.533333,main,
+ds_inner,4,0.533333,main,
+ds_inner,5,0.533333,main,
+ds_inner,6,0.573810,main,
+ds_inner,7,0.558333,main,
+ds_inner,8,0.508333,main,
+ds_inner,9,0.550000,main,
+ds_inner,10,0.575000,main,
+bcic,1,0.575000,frontal,8.000000
+bcic,2,0.400000,frontal,8.000000
+bcic,3,0.450000,frontal,8.000000
+bcic,4,0.500000,frontal,8.000000
+bcic,5,0.500000,frontal,8.000000
+bcic,6,0.550000,frontal,8.000000
+bcic,7,0.450000,frontal,8.000000
+bcic,8,0.525000,frontal,8.000000
+bcic,9,0.575000,frontal,8.000000
+bcic,10,0.600000,frontal,8.000000
+bcic,11,0.525000,frontal,8.000000
+bcic,12,0.400000,frontal,8.000000
+bcic,13,0.450000,frontal,8.000000
+bcic,14,0.650000,frontal,8.000000
+bcic,15,0.450000,frontal,8.000000
+bcic,1,0.550000,temporal,12.000000
+bcic,2,0.500000,temporal,12.000000
+bcic,3,0.550000,temporal,12.000000
+bcic,4,0.375000,temporal,12.000000
+bcic,5,0.550000,temporal,12.000000
+bcic,6,0.650000,temporal,12.000000
+bcic,7,0.625000,temporal,12.000000
+bcic,8,0.350000,temporal,12.000000
+bcic,9,0.525000,temporal,12.000000
+bcic,10,0.525000,temporal,12.000000
+bcic,11,0.425000,temporal,12.000000
+bcic,12,0.750000,temporal,12.000000
+bcic,13,0.450000,temporal,12.000000
+bcic,14,0.475000,temporal,12.000000
+bcic,15,0.450000,temporal,12.000000
+ds_inner,1,0.366667,frontal,10.000000
+ds_inner,2,0.491667,frontal,10.000000
+ds_inner,3,0.491667,frontal,10.000000
+ds_inner,4,0.450000,frontal,10.000000
+ds_inner,5,0.583333,frontal,10.000000
+ds_inner,6,0.542857,frontal,10.000000
+ds_inner,7,0.458333,frontal,10.000000
+ds_inner,8,0.441667,frontal,10.000000
+ds_inner,9,0.533333,frontal,10.000000
+ds_inner,10,0.566667,frontal,10.000000
+ds_inner,1,0.458333,temporal,8.000000
+ds_inner,2,0.533333,temporal,8.000000
+ds_inner,3,0.530556,temporal,8.000000
+ds_inner,4,0.500000,temporal,8.000000
+ds_inner,5,0.500000,temporal,8.000000
+ds_inner,6,0.459524,temporal,8.000000
+ds_inner,7,0.516667,temporal,8.000000
+ds_inner,8,0.491667,temporal,8.000000
+ds_inner,9,0.550000,temporal,8.000000
+ds_inner,10,0.458333,temporal,8.000000
+ds_inner,1,0.458333,eog,4.000000
+ds_inner,2,0.483333,eog,4.000000
+ds_inner,3,0.516667,eog,4.000000
+ds_inner,4,0.458333,eog,4.000000
+ds_inner,5,0.541667,eog,4.000000
+ds_inner,6,0.485714,eog,4.000000
+ds_inner,7,0.458333,eog,4.000000
+ds_inner,8,0.525000,eog,4.000000
+ds_inner,9,0.491667,eog,4.000000
+ds_inner,10,0.533333,eog,4.000000
+ds_inner,1,0.466667,emg,2.000000
+ds_inner,2,0.491667,emg,2.000000
+ds_inner,3,0.508333,emg,2.000000
+ds_inner,4,0.433333,emg,2.000000
+ds_inner,5,0.508333,emg,2.000000
+ds_inner,6,0.561905,emg,2.000000
+ds_inner,7,0.575000,emg,2.000000
+ds_inner,8,0.475000,emg,2.000000
+ds_inner,9,0.625000,emg,2.000000
+ds_inner,10,0.508333,emg,2.000000
+ds_inner,1,0.433333,before the word,128.000000
+ds_inner,2,0.525000,before the word,128.000000
+ds_inner,3,0.436111,before the word,128.000000
+ds_inner,4,0.533333,before the word,128.000000
+ds_inner,5,0.500000,before the word,128.000000
+ds_inner,6,0.545238,before the word,128.000000
+ds_inner,7,0.408333,before the word,128.000000
+ds_inner,8,0.475000,before the word,128.000000
+ds_inner,9,0.491667,before the word,128.000000
+ds_inner,10,0.483333,before the word,128.000000
+ds_inner,1,0.500000,"main, same data as before the word",128.000000
+ds_inner,2,0.541667,"main, same data as before the word",128.000000
+ds_inner,3,0.494444,"main, same data as before the word",128.000000
+ds_inner,4,0.525000,"main, same data as before the word",128.000000
+ds_inner,5,0.583333,"main, same data as before the word",128.000000
+ds_inner,6,0.508333,"main, same data as before the word",128.000000
+ds_inner,7,0.533333,"main, same data as before the word",128.000000
+ds_inner,8,0.400000,"main, same data as before the word",128.000000
+ds_inner,9,0.541667,"main, same data as before the word",128.000000
+ds_inner,10,0.475000,"main, same data as before the word",128.000000
+agu_trad,1,0.500000,frontal,5.000000
+agu_trad,2,0.400000,frontal,5.000000
+agu_trad,3,0.650000,frontal,5.000000
+agu_trad,4,0.700000,frontal,5.000000
+agu_trad,5,0.350000,frontal,5.000000
+agu_trad,6,0.600000,frontal,5.000000
+agu_trad,7,0.350000,frontal,5.000000
+agu_trad,8,0.450000,frontal,5.000000
+agu_trad,9,0.600000,frontal,5.000000
+agu_trad,10,0.700000,frontal,5.000000
+agu_trad,11,0.700000,frontal,5.000000
+agu_trad,12,0.600000,frontal,5.000000
+agu_trad,13,0.500000,frontal,5.000000
+agu_trad,14,0.450000,frontal,5.000000
+agu_trad,15,0.550000,frontal,5.000000
+agu_trad,1,0.600000,temporal,4.000000
+agu_trad,2,0.450000,temporal,4.000000
+agu_trad,3,0.450000,temporal,4.000000
+agu_trad,4,0.750000,temporal,4.000000
+agu_trad,5,0.550000,temporal,4.000000
+agu_trad,6,0.500000,temporal,4.000000
+agu_trad,7,0.300000,temporal,4.000000
+agu_trad,8,0.400000,temporal,4.000000
+agu_trad,9,0.650000,temporal,4.000000
+agu_trad,10,0.400000,temporal,4.000000
+agu_trad,11,0.600000,temporal,4.000000
+agu_trad,12,0.750000,temporal,4.000000
+agu_trad,13,0.500000,temporal,4.000000
+agu_trad,14,0.550000,temporal,4.000000
+agu_trad,15,0.500000,temporal,4.000000
+agu_trad,1,0.500000,position,9.000000
+agu_trad,2,0.500000,position,9.000000
+agu_trad,3,0.500000,position,9.000000
+agu_trad,4,0.500000,position,9.000000
+agu_trad,5,0.500000,position,9.000000
+agu_trad,6,0.500000,position,9.000000
+agu_trad,7,0.500000,position,9.000000
+agu_trad,8,0.500000,position,9.000000
+agu_trad,9,0.500000,position,9.000000
+agu_trad,10,0.500000,position,9.000000
+agu_trad,11,0.500000,position,9.000000
+agu_trad,12,0.500000,position,9.000000
+agu_trad,13,0.500000,position,9.000000
+agu_trad,14,0.500000,position,9.000000
+agu_trad,15,0.500000,position,9.000000
+agu_trad,1,0.550000,before the word,22.000000
+agu_trad,2,0.700000,before the word,22.000000
+agu_trad,3,0.550000,before the word,22.000000
+agu_trad,4,0.450000,before the word,22.000000
+agu_trad,5,0.500000,before the word,22.000000
+agu_trad,6,0.400000,before the word,22.000000
+agu_trad,7,0.600000,before the word,22.000000
+agu_trad,8,0.600000,before the word,22.000000
+agu_trad,9,0.450000,before the word,22.000000
+agu_trad,10,0.500000,before the word,22.000000
+agu_trad,11,0.600000,before the word,22.000000
+agu_trad,12,0.550000,before the word,22.000000
+agu_trad,13,0.500000,before the word,22.000000
+agu_trad,14,0.200000,before the word,22.000000
+agu_trad,15,0.350000,before the word,22.000000
+agu_trad,1,0.550000,"main, same data as before the word",22.000000
+agu_trad,2,0.616667,"main, same data as before the word",22.000000
+agu_trad,3,0.600000,"main, same data as before the word",22.000000
+agu_trad,4,0.533333,"main, same data as before the word",22.000000
+agu_trad,5,0.433333,"main, same data as before the word",22.000000
+agu_trad,6,0.566667,"main, same data as before the word",22.000000
+agu_trad,7,0.516667,"main, same data as before the word",22.000000
+agu_trad,8,0.433333,"main, same data as before the word",22.000000
+agu_trad,9,0.616667,"main, same data as before the word",22.000000
+agu_trad,10,0.583333,"main, same data as before the word",22.000000
+agu_trad,11,0.450000,"main, same data as before the word",22.000000
+agu_trad,12,0.633333,"main, same data as before the word",22.000000
+agu_trad,13,0.616667,"main, same data as before the word",22.000000
+agu_trad,14,0.450000,"main, same data as before the word",22.000000
+agu_trad,15,0.616667,"main, same data as before the word",22.000000
+agu_game,1,0.466667,frontal,5.000000
+agu_game,2,0.566667,frontal,5.000000
+agu_game,3,0.650000,frontal,5.000000
+agu_game,4,0.400000,frontal,5.000000
+agu_game,5,0.416667,frontal,5.000000
+agu_game,6,0.500000,frontal,5.000000
+agu_game,7,0.450000,frontal,5.000000
+agu_game,8,0.500000,frontal,5.000000
+agu_game,9,0.566667,frontal,5.000000
+agu_game,10,0.433333,frontal,5.000000
+agu_game,11,0.533333,frontal,5.000000
+agu_game,12,0.550000,frontal,5.000000
+agu_game,13,0.483333,frontal,5.000000
+agu_game,14,0.483333,frontal,5.000000
+agu_game,15,0.533333,frontal,5.000000
+agu_game,1,0.450000,temporal,4.000000
+agu_game,2,0.566667,temporal,4.000000
+agu_game,3,0.500000,temporal,4.000000
+agu_game,4,0.516667,temporal,4.000000
+agu_game,5,0.416667,temporal,4.000000
+agu_game,6,0.550000,temporal,4.000000
+agu_game,7,0.433333,temporal,4.000000
+agu_game,8,0.566667,temporal,4.000000
+agu_game,9,0.500000,temporal,4.000000
+agu_game,10,0.516667,temporal,4.000000
+agu_game,11,0.516667,temporal,4.000000
+agu_game,12,0.566667,temporal,4.000000
+agu_game,13,0.650000,temporal,4.000000
+agu_game,14,0.683333,temporal,4.000000
+agu_game,15,0.483333,temporal,4.000000
+agu_game,1,0.416667,position,9.000000
+agu_game,2,0.416667,position,9.000000
+agu_game,3,0.416667,position,9.000000
+agu_game,4,0.416667,position,9.000000
+agu_game,5,0.416667,position,9.000000
+agu_game,6,0.416667,position,9.000000
+agu_game,7,0.416667,position,9.000000
+agu_game,8,0.416667,position,9.000000
+agu_game,9,0.416667,position,9.000000
+agu_game,10,0.416667,position,9.000000
+agu_game,11,0.416667,position,9.000000
+agu_game,12,0.416667,position,9.000000
+agu_game,13,0.416667,position,9.000000
+agu_game,14,0.416667,position,9.000000
+agu_game,15,0.416667,position,9.000000
+agu_game,1,0.516667,before the word,22.000000
+agu_game,2,0.516667,before the word,22.000000
+agu_game,3,0.483333,before the word,22.000000
+agu_game,4,0.450000,before the word,22.000000
+agu_game,5,0.450000,before the word,22.000000
+agu_game,6,0.416667,before the word,22.000000
+agu_game,7,0.400000,before the word,22.000000
+agu_game,8,0.616667,before the word,22.000000
+agu_game,9,0.416667,before the word,22.000000
+agu_game,10,0.466667,before the word,22.000000
+agu_game,11,0.483333,before the word,22.000000
+agu_game,12,0.583333,before the word,22.000000
+agu_game,13,0.466667,before the word,22.000000
+agu_game,14,0.600000,before the word,22.000000
+agu_game,15,0.566667,before the word,22.000000
+agu_game,1,0.500000,"main, same data as before the word",22.000000
+agu_game,2,0.516667,"main, same data as before the word",22.000000
+agu_game,3,0.383333,"main, same data as before the word",22.000000
+agu_game,4,0.500000,"main, same data as before the word",22.000000
+agu_game,5,0.566667,"main, same data as before the word",22.000000
+agu_game,6,0.433333,"main, same data as before the word",22.000000
+agu_game,7,0.616667,"main, same data as before the word",22.000000
+agu_game,8,0.483333,"main, same data as before the word",22.000000
+agu_game,9,0.666667,"main, same data as before the word",22.000000
+agu_game,10,0.483333,"main, same data as before the word",22.000000
+agu_game,11,0.400000,"main, same data as before the word",22.000000
+agu_game,12,0.533333,"main, same data as before the word",22.000000
+agu_game,13,0.550000,"main, same data as before the word",22.000000
+agu_game,14,0.583333,"main, same data as before the word",22.000000
+agu_game,15,0.466667,"main, same data as before the word",22.000000

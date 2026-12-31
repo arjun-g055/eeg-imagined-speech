@@ -1,0 +1,19 @@
+condition,control,statistic,real_mean,null_mean,null_95,null_max,null_at_or_above_real,n_draws,p_one_sided
+agu_game,shifted,personalised_single,0.49778,0.49839,0.52378,0.53222,12,20,0.61905
+agu_game,shifted,personalised_adaptive,0.51444,0.49861,0.52717,0.53667,3,20,0.19048
+agu_game,shifted,personalised_adaptive_matched - personalised_fixed_matched,0.00731,0.00013,0.01203,0.01437,4,20,0.23810
+agu_game,shuffled,personalised_single,0.49778,0.49911,0.52000,0.52000,10,20,0.52381
+agu_game,shuffled,personalised_adaptive,0.51444,0.49950,0.52678,0.52889,3,20,0.19048
+agu_game,shuffled,personalised_adaptive_matched - personalised_fixed_matched,0.00731,0.00105,0.00746,0.00848,2,20,0.14286
+agu_trad,shifted,personalised_single,0.55667,0.49833,0.53000,0.53000,0,20,0.04762
+agu_trad,shifted,personalised_adaptive,0.59333,0.49900,0.53767,0.55667,0,20,0.04762
+agu_trad,shifted,personalised_adaptive_matched - personalised_fixed_matched,0.04000,0.00665,0.03744,0.05533,1,20,0.09524
+agu_trad,shuffled,personalised_single,0.55667,0.50217,0.52683,0.53000,0,20,0.04762
+agu_trad,shuffled,personalised_adaptive,0.59333,0.50500,0.54033,0.54667,0,20,0.04762
+agu_trad,shuffled,personalised_adaptive_matched - personalised_fixed_matched,0.04000,0.00148,0.02332,0.02617,0,20,0.04762
+bcic,shuffled,personalised_single,0.53444,0.49553,0.52700,0.53333,0,20,0.04762
+bcic,shuffled,personalised_adaptive,0.54667,0.49583,0.51561,0.51667,0,20,0.04762
+bcic,shuffled,personalised_adaptive_matched - personalised_fixed_matched,0.02186,-0.00237,0.01466,0.01698,0,20,0.04762
+ds_inner,shuffled,personalised_single,0.51310,0.50224,0.52092,0.53766,4,20,0.23810
+ds_inner,shuffled,personalised_adaptive,0.55238,0.50133,0.52226,0.52893,0,20,0.04762
+ds_inner,shuffled,personalised_adaptive_matched - personalised_fixed_matched,0.01551,0.00191,0.01172,0.01698,1,20,0.09524

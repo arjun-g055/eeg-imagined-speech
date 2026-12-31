@@ -423,6 +423,11 @@ def summarise(table, by, extra=()):
     return pd.DataFrame(rows)
 
 
+LIMITS = {"ds_inner": "each word had one arrow direction", "bcic": "time order of cues unknown: slow drift not excluded (amendment 2)",
+          "agu_trad": "one word order for all people: cross_subject is not evidence (amendment 1)",
+          "agu_game": "one word order for all people: cross_subject is not evidence (amendment 1)"}  # fmt: skip
+
+
 def run_summary():
     parts = OUT / "parts"
     main = pd.concat(map(pd.read_csv, sorted(parts.glob("main__*.csv"))))
@@ -438,6 +443,7 @@ def run_summary():
             if len(g):
                 summary.loc[i, ["shuffled_mean", "shuffled_95", "p_shuffle"]] = (g.mean(), g.quantile(0.95), (1 + (g >= r["mean"]).sum()) / (1 + len(g)))
         null.groupby(["condition", "arm", "subject"])[["score", "inner_score"]].agg(["mean", "std"]).round(5).to_csv(OUT / "shuffled.csv")
+    summary["limit"] = summary.condition.map(LIMITS)
     summary.to_csv(OUT / "summary.csv", index=False, float_format="%.5f")
     controls = sorted(parts.glob("controls__*.csv"))
     if controls:

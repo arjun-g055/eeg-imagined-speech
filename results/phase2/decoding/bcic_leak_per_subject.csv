@@ -1,0 +1,136 @@
+split,decoder,subject,score,n_train,test_with_cue_in_train,chance
+official,"lda, five words",1,0.360000,350.000000,1.000000,0.200000
+official,"lda, five words",2,0.200000,350.000000,1.000000,0.200000
+official,"lda, five words",3,0.360000,350.000000,1.000000,0.200000
+official,"lda, five words",4,0.380000,350.000000,1.000000,0.200000
+official,"lda, five words",5,0.380000,350.000000,1.000000,0.200000
+official,"lda, five words",6,0.220000,350.000000,1.000000,0.200000
+official,"lda, five words",7,0.380000,350.000000,1.000000,0.200000
+official,"lda, five words",8,0.220000,350.000000,1.000000,0.200000
+official,"lda, five words",9,0.300000,350.000000,1.000000,0.200000
+official,"lda, five words",10,0.260000,350.000000,1.000000,0.200000
+official,"lda, five words",11,0.260000,350.000000,1.000000,0.200000
+official,"lda, five words",12,0.360000,350.000000,1.000000,0.200000
+official,"lda, five words",13,0.400000,350.000000,1.000000,0.200000
+official,"lda, five words",14,0.300000,350.000000,1.000000,0.200000
+official,"lda, five words",15,0.360000,350.000000,1.000000,0.200000
+official,"lda, mean of all pairs",1,0.590000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",2,0.565000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",3,0.675000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",4,0.645000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",5,0.555000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",6,0.565000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",7,0.625000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",8,0.610000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",9,0.620000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",10,0.560000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",11,0.565000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",12,0.645000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",13,0.585000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",14,0.625000,350.000000,1.000000,0.500000
+official,"lda, mean of all pairs",15,0.670000,350.000000,1.000000,0.500000
+official,"riemann, five words",1,0.420000,350.000000,1.000000,0.200000
+official,"riemann, five words",2,0.300000,350.000000,1.000000,0.200000
+official,"riemann, five words",3,0.260000,350.000000,1.000000,0.200000
+official,"riemann, five words",4,0.340000,350.000000,1.000000,0.200000
+official,"riemann, five words",5,0.260000,350.000000,1.000000,0.200000
+official,"riemann, five words",6,0.340000,350.000000,1.000000,0.200000
+official,"riemann, five words",7,0.420000,350.000000,1.000000,0.200000
+official,"riemann, five words",8,0.240000,350.000000,1.000000,0.200000
+official,"riemann, five words",9,0.340000,350.000000,1.000000,0.200000
+official,"riemann, five words",10,0.300000,350.000000,1.000000,0.200000
+official,"riemann, five words",11,0.180000,350.000000,1.000000,0.200000
+official,"riemann, five words",12,0.460000,350.000000,1.000000,0.200000
+official,"riemann, five words",13,0.320000,350.000000,1.000000,0.200000
+official,"riemann, five words",14,0.260000,350.000000,1.000000,0.200000
+official,"riemann, five words",15,0.300000,350.000000,1.000000,0.200000
+random,"lda, five words",1,0.335000,320.000000,1.000000,0.200000
+random,"lda, five words",2,0.237500,320.000000,0.990000,0.200000
+random,"lda, five words",3,0.297500,320.000000,1.000000,0.200000
+random,"lda, five words",4,0.280000,320.000000,1.000000,0.200000
+random,"lda, five words",5,0.285000,320.000000,1.000000,0.200000
+random,"lda, five words",6,0.255000,320.000000,0.990000,0.200000
+random,"lda, five words",7,0.292500,320.000000,1.000000,0.200000
+random,"lda, five words",8,0.337500,320.000000,1.000000,0.200000
+random,"lda, five words",9,0.307500,320.000000,1.000000,0.200000
+random,"lda, five words",10,0.265000,320.000000,1.000000,0.200000
+random,"lda, five words",11,0.250000,320.000000,0.990000,0.200000
+random,"lda, five words",12,0.355000,320.000000,0.990000,0.200000
+random,"lda, five words",13,0.305000,320.000000,0.990000,0.200000
+random,"lda, five words",14,0.305000,320.000000,0.990000,0.200000
+random,"lda, five words",15,0.317500,320.000000,0.990000,0.200000
+random,"lda, mean of all pairs",1,0.623125,320.000000,1.000000,0.500000
+random,"lda, mean of all pairs",2,0.498750,320.000000,0.990000,0.500000
+random,"lda, mean of all pairs",3,0.621250,320.000000,1.000000,0.500000
+random,"lda, mean of all pairs",4,0.607500,320.000000,1.000000,0.500000
+random,"lda, mean of all pairs",5,0.546250,320.000000,1.000000,0.500000
+random,"lda, mean of all pairs",6,0.560625,320.000000,0.990000,0.500000
+random,"lda, mean of all pairs",7,0.591875,320.000000,1.000000,0.500000
+random,"lda, mean of all pairs",8,0.621875,320.000000,1.000000,0.500000
+random,"lda, mean of all pairs",9,0.613750,320.000000,1.000000,0.500000
+random,"lda, mean of all pairs",10,0.583750,320.000000,1.000000,0.500000
+random,"lda, mean of all pairs",11,0.563750,320.000000,0.990000,0.500000
+random,"lda, mean of all pairs",12,0.612500,320.000000,0.990000,0.500000
+random,"lda, mean of all pairs",13,0.570625,320.000000,0.990000,0.500000
+random,"lda, mean of all pairs",14,0.610000,320.000000,0.990000,0.500000
+random,"lda, mean of all pairs",15,0.602500,320.000000,0.990000,0.500000
+random,"riemann, five words",1,0.372500,320.000000,1.000000,0.200000
+random,"riemann, five words",2,0.220000,320.000000,0.990000,0.200000
+random,"riemann, five words",3,0.280000,320.000000,1.000000,0.200000
+random,"riemann, five words",4,0.330000,320.000000,1.000000,0.200000
+random,"riemann, five words",5,0.307500,320.000000,1.000000,0.200000
+random,"riemann, five words",6,0.297500,320.000000,0.990000,0.200000
+random,"riemann, five words",7,0.267500,320.000000,1.000000,0.200000
+random,"riemann, five words",8,0.212500,320.000000,1.000000,0.200000
+random,"riemann, five words",9,0.275000,320.000000,1.000000,0.200000
+random,"riemann, five words",10,0.272500,320.000000,1.000000,0.200000
+random,"riemann, five words",11,0.212500,320.000000,0.990000,0.200000
+random,"riemann, five words",12,0.377500,320.000000,0.990000,0.200000
+random,"riemann, five words",13,0.252500,320.000000,0.990000,0.200000
+random,"riemann, five words",14,0.245000,320.000000,0.990000,0.200000
+random,"riemann, five words",15,0.282500,320.000000,0.990000,0.200000
+whole_cues,"lda, five words",1,0.242500,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",2,0.167500,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",3,0.240000,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",4,0.210000,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",5,0.235000,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",6,0.200000,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",7,0.230000,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",8,0.225000,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",9,0.222500,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",10,0.212500,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",11,0.200333,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",12,0.260000,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",13,0.202500,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",14,0.252500,320.000000,0.000000,0.200000
+whole_cues,"lda, five words",15,0.215000,320.000000,0.000000,0.200000
+whole_cues,"lda, mean of all pairs",1,0.556250,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",2,0.472500,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",3,0.521250,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",4,0.535000,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",5,0.493125,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",6,0.465625,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",7,0.546875,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",8,0.484375,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",9,0.504375,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",10,0.529375,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",11,0.457167,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",12,0.483750,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",13,0.536250,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",14,0.560000,320.000000,0.000000,0.500000
+whole_cues,"lda, mean of all pairs",15,0.513125,320.000000,0.000000,0.500000
+whole_cues,"riemann, five words",1,0.310000,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",2,0.217500,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",3,0.217500,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",4,0.250000,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",5,0.185000,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",6,0.242500,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",7,0.177500,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",8,0.157500,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",9,0.200000,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",10,0.240000,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",11,0.148167,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",12,0.270000,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",13,0.207500,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",14,0.212500,320.000000,0.000000,0.200000
+whole_cues,"riemann, five words",15,0.202500,320.000000,0.000000,0.200000

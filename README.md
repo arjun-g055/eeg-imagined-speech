@@ -27,7 +27,36 @@ It does **not** restore speech, decode free speech, or record live EEG. The boar
 Start with `documentation/technical_report.md`, then `documentation/system_overview.md`. `documentation/figures/end_to_end.png` shows what runs and what is only
 proposed.
 
-## Reproduce the analysis
+## Phase 2: personal decoding and evidence accumulation
+
+Phase 2 (2026-12-31) adds two public data sets, personal selection of words and electrodes, evidence accumulation, a replay
+application and neurofeedback software. **None of the 14 planned tests is significant. The result is inconclusive.**
+
+| Part | State | Where |
+|---|---|---|
+| Short report for the application | done | `MIT_THINK_PRELIMINARY_PROGRESS.md` |
+| Plan, amendments, corrections | fixed before the scores, with dated changes | `documentation/phase2/plan.md` |
+| Findings and limits | done | `documentation/phase2/findings.md`, `documentation/phase2/limitations.md` |
+| Data sets nm000113 and nm000174 | downloaded and checked. nm000113: the official split leaks | `documentation/phase2/datasets.md` |
+| Decoding and evidence accumulation | done | `src/decoding/`, `src/evidence/`, `results/phase2/` |
+| Replay application | works with recorded data only | `app/`, `src/streaming/` |
+| Neurofeedback software | works with artificial signals only | `src/neurofeedback/`, `documentation/phase2/neurofeedback_protocol.md` |
+| Audit by a separate AI agent | no leak and no wrong score found | `verification/phase2/audit.md` |
+
+```sh
+uv run python -m src.preprocessing.nemar        # downloads 3 GB and compares the checksums
+uv run python -m src.preprocessing.cue_groups   # finds the repetitions of each cue in nm000113
+uv run python -m src.preprocessing.unified      # builds the cache
+zsh experiments/phase2/run_decoding.sh          # all decoding results
+uv run python -m src.evidence.run default       # evidence accumulation
+uv run python -m src.evidence.run personalised  # the same with the personal configuration
+uv run python -m src.evaluation.confirm_phase2  # the 14 planned tests
+uv run python -m app                            # replay application on http://127.0.0.1:8765
+```
+
+nm000174 has the licence CC-BY-NC-ND. Its signals, and models trained on it, stay out of Git.
+
+## Reproduce the analysis (phase 1)
 
 Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), about 25 GB of disk and an internet connection. Training was
 run on an Apple M4 GPU (MPS).
@@ -67,7 +96,7 @@ Running `gen_schematic.py` can rewrite the project file; run `gen_pcb.py` after 
 This repository was produced with Claude Code (Anthropic) at the direction of Arjun Gulati, who set the goal, the
 requirements and the constraints. The AI system, working as several agents, selected the dataset, wrote the analysis
 plan, the code, the schematic, the board layout, the figures and these documents, and ran the experiments. A separate
-AI agent audited the schematic, the circuit board, the data pipeline and the results; its reports are in `verification/`. No human
+AI agent audited the schematic, the circuit board, the data pipelines and the results of both phases; its reports are in `verification/`. No human
 expert has reviewed the work. The literature review, the research question of the proposal and the proposal itself are
 not part of this repository and are left to the student. Anyone submitting material based on it should describe this
 assistance as the rules of the competition require.
