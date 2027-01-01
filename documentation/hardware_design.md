@@ -214,7 +214,7 @@ solder at the toe, and J3 is for bench use.
   assembler's zero angle can differ. Check every polarised part and every IC in the assembler's preview.
 - 22 small parts have no printed reference. Use the assembly drawing in `hardware/renders/`.
 - The lever of S1 ends 1.2 mm inside the board edge, so an enclosure needs a cut-out or another switch.
-- No enclosure is specified, and battery voltage is exposed on test point TP1.
+- Battery voltage is exposed on test point TP1. A proposed enclosure covers it: `hardware/mechanical/mechanical_design.md`. Nobody built it.
 - The Gerber job file gives the revision as "rev?", the silkscreen as rev A.
 - The 2.0 mm rule does not see overlaps between different layers outside the guarded electrode area. The present board
   has none; check again after any change.

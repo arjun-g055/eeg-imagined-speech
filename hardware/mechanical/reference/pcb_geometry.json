@@ -1,0 +1,101 @@
+{
+ "source": "hardware/kicad/eeg_afe8.kicad_pcb",
+ "sha256": "b327d046c4128c20426aea6df7602ee0ca096802d95baa8c590ec3a891540a96",
+ "size": [
+  62.0,
+  47.0
+ ],
+ "thickness": 1.6,
+ "kicad_origin": [
+  100.0,
+  97.0
+ ],
+ "holes": {
+  "H2": [
+   54.0,
+   44.0,
+   2.2
+  ],
+  "H1": [
+   3.0,
+   44.0,
+   2.2
+  ],
+  "H3": [
+   3.0,
+   3.0,
+   2.2
+  ],
+  "H4": [
+   59.0,
+   3.0,
+   2.2
+  ]
+ },
+ "parts": {
+  "S1": {
+   "pos": [
+    30.0,
+    5.0
+   ],
+   "rotation": 0.0,
+   "value": "POWER"
+  },
+  "J1": {
+   "pos": [
+    51.5,
+    7.0
+   ],
+   "rotation": 0.0,
+   "value": "1S LiPo"
+  },
+  "U1": {
+   "pos": [
+    29.0,
+    32.0
+   ],
+   "rotation": 0.0,
+   "value": "ADS1299IPAGR"
+  },
+  "J2": {
+   "pos": [
+    3.2,
+    32.0
+   ],
+   "rotation": -90.0,
+   "value": "ELECTRODES"
+  },
+  "U4": {
+   "pos": [
+    53.75,
+    32.0
+   ],
+   "rotation": -90.0,
+   "value": "MDBT50Q-1MV2"
+  },
+  "J3": {
+   "pos": [
+    49.0,
+    20.4
+   ],
+   "rotation": 0.0,
+   "value": "SWD"
+  },
+  "D4": {
+   "pos": [
+    56.5,
+    18.8
+   ],
+   "rotation": 180.0,
+   "value": "STATUS"
+  },
+  "TP1": {
+   "pos": [
+    23.2,
+    7.6
+   ],
+   "rotation": 0.0,
+   "value": "+BATT"
+  }
+ }
+}

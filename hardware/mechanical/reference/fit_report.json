@@ -1,0 +1,113 @@
+{
+ "enclosure_overlaps_mm3": {},
+ "enclosure": {
+  "outside_mm": [
+   77.0,
+   61.5,
+   21.6
+  ],
+  "inside_mm": [
+   73.0,
+   57.5,
+   17.2
+  ],
+  "board_size_kicad_mm": [
+   62.0,
+   47.0
+  ],
+  "tallest_part_above_underside_mm": 6.45,
+  "deepest_pin_below_underside_mm": 1.8,
+  "gap_board_to_tray_mm": 0.75,
+  "gap_board_to_lid_mm": 3.35,
+  "gap_pins_to_floor_mm": 1.2,
+  "gap_cell_to_lid_mm": 1.05,
+  "gap_cell_to_board_mm": 4.11,
+  "gap_slider_to_board_mm": 1.08,
+  "gap_slider_to_switch_mm": 0.15,
+  "lever_engagement_mm": 1.3
+ },
+ "lid_path": {
+  "1 deg": {
+   "overlap_mm3": 0.0,
+   "shift_y": 0,
+   "shift_z": 0.3
+  },
+  "2 deg": {
+   "overlap_mm3": 0.0,
+   "shift_y": 0,
+   "shift_z": 0.3
+  },
+  "4 deg": {
+   "overlap_mm3": 0.0,
+   "shift_y": -0.3,
+   "shift_z": 0.3
+  },
+  "6 deg": {
+   "overlap_mm3": 0.0,
+   "shift_y": -0.3,
+   "shift_z": 0.3
+  },
+  "8 deg": {
+   "overlap_mm3": 0.0,
+   "shift_y": -0.9,
+   "shift_z": 0.6
+  },
+  "10 deg": {
+   "overlap_mm3": 0.0,
+   "shift_y": -0.9,
+   "shift_z": 0.6
+  },
+  "12 deg": {
+   "overlap_mm3": 0.0,
+   "shift_y": -0.9,
+   "shift_z": 0.6
+  },
+  "15 deg": {
+   "overlap_mm3": 0.0,
+   "shift_y": -0.9,
+   "shift_z": 0.6
+  }
+ },
+ "electrode_spacing_mm": {
+  "F7-FC5": 40.4,
+  "FC5-T7": 42.2
+ },
+ "holder_depth_into_skin_mm": {
+  "F7": -0.81,
+  "FC5": -0.89,
+  "T7": -0.47,
+  "CP5": -0.93,
+  "Fz": -1.11,
+  "Cz": -0.9,
+  "FC6": -0.89,
+  "CP6": -0.92,
+  "Fpz": -0.93
+ },
+ "lead_gaps_mm": {
+  "Fz lead past Cz": 5.4,
+  "F7 lead past FC5": 5.7,
+  "Fpz lead past Fz": 3.2,
+  "Fpz lead past Cz": 5.1
+ },
+ "worn_overlaps_mm3": {
+  "enclosure / saddle_pad": 0.0,
+  "enclosure / clip_left": 0.0,
+  "enclosure / clip_right": 0.0,
+  "enclosure / cap": 0.0,
+  "saddle_pad / clip_left": 0.0,
+  "saddle_pad / clip_right": 0.0,
+  "saddle_pad / cap": 0.0,
+  "clip_left / clip_right": 0.0,
+  "clip_left / cap": 0.0,
+  "clip_right / cap": 0.0
+ },
+ "mass_g": {
+  "printed enclosure (PETG, solid)": 50.8,
+  "nine electrode holders (PETG, solid)": 26.1,
+  "two lead clips and ear clip (PETG, solid)": 8.1,
+  "cell (listed)": 10.5,
+  "bare board (FR-4, 1.85 g/cm3)": 8.6
+ },
+ "cap_area_cm2": 607.0,
+ "faults": []
+}

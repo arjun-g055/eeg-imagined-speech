@@ -17,6 +17,7 @@ Project by Arjun Gulati. Built and checked with AI coding tools under the author
 | Random-cue software of phase 2 | Works with artificial signals only |
 | Connection for live signals (Lab Streaming Layer) | Shows a test stream. Not tested with an amplifier |
 | 8-channel EEG board | Design only, from phase 1. Not built |
+| Wearable cap and enclosure for the board | CAD design and renders only. Not built (`hardware/mechanical/`) |
 
 The repository has 251 automatic tests, and all pass. A separate audit found no data leak and no
 wrong score.

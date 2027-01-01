@@ -24,6 +24,7 @@ It does **not** restore speech, decode free speech, or record live EEG. The boar
 | Schematic | audited separately, corrected | `documentation/hardware_design.md`, `verification/schematic_audit.md` |
 | Circuit board | passes DRC and parity; reviewed separately, open points listed | `hardware/kicad/`, `hardware/renders/`, `verification/board_audit.md` |
 | Fritzing wiring picture | matches the schematic netlist | `hardware/fritzing/` |
+| Wearable cap, electrode holders and enclosure | CAD design and renders only; nothing built | `hardware/mechanical/mechanical_design.md` |
 | Limits of all of this | | `documentation/limitations.md` |
 
 Start with `documentation/technical_report.md`, then `documentation/system_overview.md`. `documentation/figures/end_to_end.png` shows what runs and what is only
