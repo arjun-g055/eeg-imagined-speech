@@ -1,0 +1,1621 @@
+{
+ "dataset": "OpenNeuro ds003626 v2.1.2",
+ "note": "Differences from the proposal that no software can remove: the imagery interval has 2.5 s, the cue is an arrow, the three\nsessions are on one day, there are no cue-only trials and no training sessions. Session 3 is the evaluation session.\nEarlier phases of this project used these data, so the scores are exploratory. Research prototype. Not a medical device.\n",
+ "seed": 0,
+ "device": "cpu",
+ "torch": "2.16.0",
+ "real_words": {
+  "n": 10,
+  "people": [
+   {
+    "participant": "sub-01",
+    "group": null,
+    "version": 0,
+    "words": [
+     "arriba",
+     "derecha"
+    ]
+   },
+   {
+    "participant": "sub-02",
+    "group": null,
+    "version": 0,
+    "words": [
+     "abajo",
+     "izquierda"
+    ]
+   },
+   {
+    "participant": "sub-03",
+    "group": null,
+    "version": 0,
+    "words": [
+     "abajo",
+     "izquierda"
+    ]
+   },
+   {
+    "participant": "sub-04",
+    "group": null,
+    "version": 0,
+    "words": [
+     "arriba",
+     "abajo"
+    ]
+   },
+   {
+    "participant": "sub-05",
+    "group": null,
+    "version": 0,
+    "words": [
+     "derecha",
+     "izquierda"
+    ]
+   },
+   {
+    "participant": "sub-06",
+    "group": null,
+    "version": 0,
+    "words": [
+     "derecha",
+     "izquierda"
+    ]
+   },
+   {
+    "participant": "sub-07",
+    "group": null,
+    "version": 0,
+    "words": [
+     "arriba",
+     "derecha"
+    ]
+   },
+   {
+    "participant": "sub-08",
+    "group": null,
+    "version": 0,
+    "words": [
+     "arriba",
+     "izquierda"
+    ]
+   },
+   {
+    "participant": "sub-09",
+    "group": null,
+    "version": 0,
+    "words": [
+     "arriba",
+     "derecha"
+    ]
+   },
+   {
+    "participant": "sub-10",
+    "group": null,
+    "version": 0,
+    "words": [
+     "abajo",
+     "izquierda"
+    ]
+   }
+  ],
+  "methods": {
+   "current": {
+    "label": "Personalized EEGNet, latest accepted version, adaptive stopping",
+    "interval_accuracy": {
+     "people": [
+      0.5,
+      0.5,
+      0.4666666666666667,
+      0.425,
+      0.7,
+      0.4285714285714286,
+      0.5,
+      0.30000000000000004,
+      0.5,
+      0.55
+     ],
+     "mean": 0.4870238095238095,
+     "ci": [
+      0.4295178571428572,
+      0.5473809523809524
+     ]
+    },
+    "decision_accuracy": {
+     "people": [
+      0.5,
+      0.5,
+      0.4666666666666667,
+      0.425,
+      0.7,
+      0.4285714285714286,
+      0.5,
+      0.30000000000000004,
+      0.5,
+      0.55
+     ],
+     "mean": 0.4870238095238095,
+     "ci": [
+      0.4295178571428572,
+      0.5473809523809524
+     ]
+    },
+    "latency_s": {
+     "people": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "mean": null,
+     "ci": null
+    },
+    "rejection_rate": {
+     "people": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "correct_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "rest_activations_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "fixed_network": {
+    "label": "Personalized EEGNet, no updates, adaptive stopping",
+    "interval_accuracy": {
+     "people": [
+      0.5,
+      0.5,
+      0.4666666666666667,
+      0.425,
+      0.7,
+      0.4285714285714286,
+      0.5,
+      0.30000000000000004,
+      0.5,
+      0.55
+     ],
+     "mean": 0.4870238095238095,
+     "ci": [
+      0.4295178571428572,
+      0.5473809523809524
+     ]
+    },
+    "decision_accuracy": {
+     "people": [
+      0.5,
+      0.5,
+      0.4666666666666667,
+      0.425,
+      0.7,
+      0.4285714285714286,
+      0.5,
+      0.30000000000000004,
+      0.5,
+      0.55
+     ],
+     "mean": 0.4870238095238095,
+     "ci": [
+      0.4295178571428572,
+      0.5473809523809524
+     ]
+    },
+    "latency_s": {
+     "people": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "mean": null,
+     "ci": null
+    },
+    "rejection_rate": {
+     "people": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "correct_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "rest_activations_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "fixed_duration": {
+    "label": "Personalized EEGNet, latest accepted version, decision at the end of the interval",
+    "interval_accuracy": {
+     "people": [
+      0.5,
+      0.5,
+      0.4666666666666667,
+      0.425,
+      0.7,
+      0.4285714285714286,
+      0.5,
+      0.30000000000000004,
+      0.5,
+      0.55
+     ],
+     "mean": 0.4870238095238095,
+     "ci": [
+      0.4295178571428572,
+      0.5473809523809524
+     ]
+    },
+    "decision_accuracy": {
+     "people": [
+      0.5,
+      0.5,
+      0.4666666666666667,
+      0.425,
+      0.7,
+      0.4285714285714286,
+      0.5,
+      0.30000000000000004,
+      0.5,
+      0.55
+     ],
+     "mean": 0.4870238095238095,
+     "ci": [
+      0.4295178571428572,
+      0.5473809523809524
+     ]
+    },
+    "latency_s": {
+     "people": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "mean": null,
+     "ci": null
+    },
+    "rejection_rate": {
+     "people": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "correct_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "rest_activations_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "standard": {
+    "label": "Standard EEGNet: all 8 electrodes, 1-45 Hz, no updates",
+    "interval_accuracy": {
+     "people": [
+      0.5,
+      0.475,
+      0.5,
+      0.6000000000000001,
+      0.6,
+      0.5714285714285714,
+      0.45,
+      0.5,
+      0.5,
+      0.6
+     ],
+     "mean": 0.5296428571428571,
+     "ci": [
+      0.49714285714285716,
+      0.5642857142857143
+     ]
+    },
+    "decision_accuracy": {
+     "people": [
+      0.5,
+      0.475,
+      0.5,
+      0.6000000000000001,
+      0.6,
+      0.5714285714285714,
+      0.45,
+      0.5,
+      0.5,
+      0.6
+     ],
+     "mean": 0.5296428571428571,
+     "ci": [
+      0.49714285714285716,
+      0.5642857142857143
+     ]
+    },
+    "latency_s": {
+     "people": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "mean": null,
+     "ci": null
+    },
+    "rejection_rate": {
+     "people": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "correct_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "rest_activations_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "fbcsp": {
+    "label": "FBCSP: all 8 electrodes, nine bands from 4 to 40 Hz, no updates",
+    "interval_accuracy": {
+     "people": [
+      0.5,
+      0.44999999999999996,
+      0.6000000000000001,
+      0.475,
+      0.6,
+      0.5714285714285714,
+      0.55,
+      0.55,
+      0.625,
+      0.5
+     ],
+     "mean": 0.5421428571428571,
+     "ci": [
+      0.5071428571428571,
+      0.5767857142857142
+     ]
+    },
+    "decision_accuracy": {
+     "people": [
+      0.5,
+      0.44999999999999996,
+      0.6000000000000001,
+      0.475,
+      0.6,
+      0.5714285714285714,
+      0.55,
+      0.55,
+      0.625,
+      0.5
+     ],
+     "mean": 0.5421428571428571,
+     "ci": [
+      0.5071428571428571,
+      0.5767857142857142
+     ]
+    },
+    "latency_s": {
+     "people": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "mean": null,
+     "ci": null
+    },
+    "rejection_rate": {
+     "people": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "correct_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "rest_activations_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "comparisons": [
+   {
+    "title": "Personalized and standard EEGNet",
+    "first": "fixed_network",
+    "second": "standard",
+    "score": "interval_accuracy",
+    "difference": -0.04261904761904761,
+    "ci": [
+     -0.10262202380952383,
+     0.014166666666666671
+    ],
+    "p": 0.265625
+   },
+   {
+    "title": "Personalized EEGNet and FBCSP",
+    "first": "fixed_network",
+    "second": "fbcsp",
+    "score": "interval_accuracy",
+    "difference": -0.05511904761904762,
+    "ci": [
+     -0.1192857142857143,
+     0.007500000000000007
+    ],
+    "p": 0.15234375
+   },
+   {
+    "title": "Updated and fixed network",
+    "first": "current",
+    "second": "fixed_network",
+    "score": "interval_accuracy",
+    "difference": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": null
+   },
+   {
+    "title": "Adaptive and fixed-duration decoding",
+    "first": "current",
+    "second": "fixed_duration",
+    "score": "decision_accuracy",
+    "difference": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": null
+   }
+  ],
+  "artifact_only_accuracy": {
+   "people": [
+    0.6,
+    0.6,
+    0.4666666666666667,
+    0.475,
+    0.5249999999999999,
+    0.39285714285714285,
+    0.5,
+    0.25,
+    0.425,
+    0.575
+   ],
+   "mean": 0.4809523809523809
+  },
+  "cue_only_accuracy": {
+   "people": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "mean": null
+  },
+  "cue_only_speech": {
+   "people": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "mean": null
+  },
+  "intention_accuracy": {
+   "people": [
+    0.5,
+    0.6312500000000001,
+    0.6333333333333333,
+    0.48125,
+    0.55625,
+    0.6160714285714286,
+    0.70625,
+    0.6282051282051282,
+    0.5375,
+    0.55625
+   ],
+   "mean": 0.584635989010989
+  },
+  "artifact_only_intention": {
+   "people": [
+    0.55,
+    0.5562499999999999,
+    0.8416666666666667,
+    0.975,
+    0.83125,
+    0.5982142857142857,
+    0.925,
+    0.5641025641025641,
+    0.75,
+    0.95625
+   ],
+   "mean": 0.7547733516483517
+  },
+  "rejected_windows": {
+   "people": [
+    0.0125,
+    0.06375,
+    0.215,
+    0.28125,
+    0.1775,
+    0.17857142857142858,
+    0.29125,
+    0.10256410256410256,
+    0.175,
+    0.31375
+   ],
+   "mean": 0.18111355311355312
+  }
+ },
+ "shuffled_words": {
+  "n": 10,
+  "people": [
+   {
+    "participant": "sub-01",
+    "group": null,
+    "version": 0,
+    "words": [
+     "arriba",
+     "izquierda"
+    ]
+   },
+   {
+    "participant": "sub-02",
+    "group": null,
+    "version": 0,
+    "words": [
+     "abajo",
+     "derecha"
+    ]
+   },
+   {
+    "participant": "sub-03",
+    "group": null,
+    "version": 0,
+    "words": [
+     "abajo",
+     "derecha"
+    ]
+   },
+   {
+    "participant": "sub-04",
+    "group": null,
+    "version": 0,
+    "words": [
+     "abajo",
+     "derecha"
+    ]
+   },
+   {
+    "participant": "sub-05",
+    "group": null,
+    "version": 0,
+    "words": [
+     "arriba",
+     "abajo"
+    ]
+   },
+   {
+    "participant": "sub-06",
+    "group": null,
+    "version": 0,
+    "words": [
+     "abajo",
+     "izquierda"
+    ]
+   },
+   {
+    "participant": "sub-07",
+    "group": null,
+    "version": 0,
+    "words": [
+     "abajo",
+     "izquierda"
+    ]
+   },
+   {
+    "participant": "sub-08",
+    "group": null,
+    "version": 0,
+    "words": [
+     "arriba",
+     "derecha"
+    ]
+   },
+   {
+    "participant": "sub-09",
+    "group": null,
+    "version": 0,
+    "words": [
+     "arriba",
+     "abajo"
+    ]
+   },
+   {
+    "participant": "sub-10",
+    "group": null,
+    "version": 0,
+    "words": [
+     "derecha",
+     "izquierda"
+    ]
+   }
+  ],
+  "methods": {
+   "current": {
+    "label": "Personalized EEGNet, latest accepted version, adaptive stopping",
+    "interval_accuracy": {
+     "people": [
+      0.35,
+      0.5,
+      0.4666666666666667,
+      0.5,
+      0.5,
+      0.5357142857142857,
+      0.5,
+      0.5,
+      0.45,
+      0.45
+     ],
+     "mean": 0.47523809523809524,
+     "ci": [
+      0.44023809523809526,
+      0.5021428571428571
+     ]
+    },
+    "decision_accuracy": {
+     "people": [
+      0.35,
+      0.5,
+      0.4666666666666667,
+      0.5,
+      0.5,
+      0.5357142857142857,
+      0.5,
+      0.5,
+      0.45,
+      0.45
+     ],
+     "mean": 0.47523809523809524,
+     "ci": [
+      0.44023809523809526,
+      0.5021428571428571
+     ]
+    },
+    "latency_s": {
+     "people": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "mean": null,
+     "ci": null
+    },
+    "rejection_rate": {
+     "people": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "correct_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "rest_activations_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "fixed_network": {
+    "label": "Personalized EEGNet, no updates, adaptive stopping",
+    "interval_accuracy": {
+     "people": [
+      0.35,
+      0.5,
+      0.4666666666666667,
+      0.5,
+      0.5,
+      0.5357142857142857,
+      0.5,
+      0.5,
+      0.45,
+      0.45
+     ],
+     "mean": 0.47523809523809524,
+     "ci": [
+      0.44023809523809526,
+      0.5021428571428571
+     ]
+    },
+    "decision_accuracy": {
+     "people": [
+      0.35,
+      0.5,
+      0.4666666666666667,
+      0.5,
+      0.5,
+      0.5357142857142857,
+      0.5,
+      0.5,
+      0.45,
+      0.45
+     ],
+     "mean": 0.47523809523809524,
+     "ci": [
+      0.44023809523809526,
+      0.5021428571428571
+     ]
+    },
+    "latency_s": {
+     "people": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "mean": null,
+     "ci": null
+    },
+    "rejection_rate": {
+     "people": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "correct_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "rest_activations_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "fixed_duration": {
+    "label": "Personalized EEGNet, latest accepted version, decision at the end of the interval",
+    "interval_accuracy": {
+     "people": [
+      0.35,
+      0.5,
+      0.4666666666666667,
+      0.5,
+      0.5,
+      0.5357142857142857,
+      0.5,
+      0.5,
+      0.45,
+      0.45
+     ],
+     "mean": 0.47523809523809524,
+     "ci": [
+      0.44023809523809526,
+      0.5021428571428571
+     ]
+    },
+    "decision_accuracy": {
+     "people": [
+      0.35,
+      0.5,
+      0.4666666666666667,
+      0.5,
+      0.5,
+      0.5357142857142857,
+      0.5,
+      0.5,
+      0.45,
+      0.45
+     ],
+     "mean": 0.47523809523809524,
+     "ci": [
+      0.44023809523809526,
+      0.5021428571428571
+     ]
+    },
+    "latency_s": {
+     "people": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "mean": null,
+     "ci": null
+    },
+    "rejection_rate": {
+     "people": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "correct_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "rest_activations_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "standard": {
+    "label": "Standard EEGNet: all 8 electrodes, 1-45 Hz, no updates",
+    "interval_accuracy": {
+     "people": [
+      0.44999999999999996,
+      0.475,
+      0.4666666666666667,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.625
+     ],
+     "mean": 0.5016666666666667,
+     "ci": [
+      0.47916666666666663,
+      0.5325
+     ]
+    },
+    "decision_accuracy": {
+     "people": [
+      0.44999999999999996,
+      0.475,
+      0.4666666666666667,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.625
+     ],
+     "mean": 0.5016666666666667,
+     "ci": [
+      0.47916666666666663,
+      0.5325
+     ]
+    },
+    "latency_s": {
+     "people": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "mean": null,
+     "ci": null
+    },
+    "rejection_rate": {
+     "people": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "correct_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "rest_activations_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "fbcsp": {
+    "label": "FBCSP: all 8 electrodes, nine bands from 4 to 40 Hz, no updates",
+    "interval_accuracy": {
+     "people": [
+      0.65,
+      0.4,
+      0.4666666666666667,
+      0.475,
+      0.475,
+      0.5,
+      0.475,
+      0.4666666666666667,
+      0.5,
+      0.55
+     ],
+     "mean": 0.4958333333333333,
+     "ci": [
+      0.4608333333333333,
+      0.5391666666666667
+     ]
+    },
+    "decision_accuracy": {
+     "people": [
+      0.65,
+      0.4,
+      0.4666666666666667,
+      0.475,
+      0.475,
+      0.5,
+      0.475,
+      0.4666666666666667,
+      0.5,
+      0.55
+     ],
+     "mean": 0.4958333333333333,
+     "ci": [
+      0.4608333333333333,
+      0.5391666666666667
+     ]
+    },
+    "latency_s": {
+     "people": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "mean": null,
+     "ci": null
+    },
+    "rejection_rate": {
+     "people": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "correct_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "rest_activations_per_min": {
+     "people": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "comparisons": [
+   {
+    "title": "Personalized and standard EEGNet",
+    "first": "fixed_network",
+    "second": "standard",
+    "score": "interval_accuracy",
+    "difference": -0.026428571428571423,
+    "ci": [
+     -0.06892857142857142,
+     0.007142857142857145
+    ],
+    "p": 0.3125
+   },
+   {
+    "title": "Personalized EEGNet and FBCSP",
+    "first": "fixed_network",
+    "second": "fbcsp",
+    "score": "interval_accuracy",
+    "difference": -0.0205952380952381,
+    "ci": [
+     -0.09642857142857145,
+     0.03464880952380944
+    ],
+    "p": 1.0
+   },
+   {
+    "title": "Updated and fixed network",
+    "first": "current",
+    "second": "fixed_network",
+    "score": "interval_accuracy",
+    "difference": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": null
+   },
+   {
+    "title": "Adaptive and fixed-duration decoding",
+    "first": "current",
+    "second": "fixed_duration",
+    "score": "decision_accuracy",
+    "difference": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": null
+   }
+  ],
+  "artifact_only_accuracy": {
+   "people": [
+    0.7,
+    0.4,
+    0.6666666666666666,
+    0.5,
+    0.575,
+    0.5357142857142857,
+    0.45,
+    0.6277777777777778,
+    0.47500000000000003,
+    0.55
+   ],
+   "mean": 0.548015873015873
+  },
+  "cue_only_accuracy": {
+   "people": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "mean": null
+  },
+  "cue_only_speech": {
+   "people": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "mean": null
+  },
+  "intention_accuracy": {
+   "people": [
+    0.5,
+    0.6312500000000001,
+    0.6333333333333333,
+    0.48125,
+    0.55625,
+    0.6160714285714286,
+    0.70625,
+    0.6282051282051282,
+    0.5375,
+    0.55625
+   ],
+   "mean": 0.584635989010989
+  },
+  "artifact_only_intention": {
+   "people": [
+    0.55,
+    0.5562499999999999,
+    0.8416666666666667,
+    0.975,
+    0.83125,
+    0.5982142857142857,
+    0.925,
+    0.5641025641025641,
+    0.75,
+    0.95625
+   ],
+   "mean": 0.7547733516483517
+  },
+  "rejected_windows": {
+   "people": [
+    0.0125,
+    0.06375,
+    0.215,
+    0.28125,
+    0.1775,
+    0.17857142857142858,
+    0.29125,
+    0.10256410256410256,
+    0.175,
+    0.31375
+   ],
+   "mean": 0.18111355311355312
+  }
+ }
+}

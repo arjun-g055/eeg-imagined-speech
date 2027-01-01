@@ -17,15 +17,13 @@ function fail(text) { $("error").textContent = text; $("error").hidden = !text; 
 
 /* ---------- connection ---------- */
 async function start() {
-  options = await (await fetch("/api/options")).json();
+  options = await (await fetch("/api/archive")).json();
   $("banner").textContent = options.banner;
   $("condition").append(...Object.entries(options.conditions).map(([v, t]) => new Option(t, v)), new Option("Live LSL stream (signal only)", "lsl"));
   $("setup").append(...Object.entries(options.setups).map(([v, t]) => new Option(t, v)));
   $("speed").append(...options.speeds.map((s) => new Option(`${s}×`, s)));
-  $("nf-condition").append(...Object.entries(options.nf_conditions).map(([v, t]) => new Option(t, v)));
-  $("sham-note").textContent = options.sham_note;
   fillSubjects();
-  ws = new WebSocket(`ws://${location.host}/ws`);
+  ws = new WebSocket(`ws://${location.host}/ws/archive`);
   ws.onopen = open;
   ws.onmessage = (e) => { const m = JSON.parse(e.data); (handlers[m.type] || (() => {}))(m); };
   ws.onclose = () => { setPlaying(false); $("play").disabled = true; fail("The local server has stopped. Start it with “uv run python -m app”, then reload this page."); };
@@ -324,53 +322,9 @@ function drawScores() {
   g.textAlign = "left"; g.fillText("inner score", left + 20, 14); g.fillStyle = PEN_A; g.beginPath(); g.arc(left + 116, 14, 6, 0, 7); g.fill(); g.fillStyle = INK; g.fillText("held-out score", left + 130, 14);
 }
 
-/* ---------- practice view ---------- */
-const poly = (n, turn = -90, r = 40) => Array.from({ length: n }, (_, i) => { const a = (turn + 360 * i / n) * Math.PI / 180; return `${50 + r * Math.cos(a)},${50 + r * Math.sin(a)}`; }).join(" ");
-const star = Array.from({ length: 10 }, (_, i) => { const a = (-90 + 36 * i) * Math.PI / 180, r = i % 2 ? 18 : 42; return `${50 + r * Math.cos(a)},${50 + r * Math.sin(a)}`; }).join(" ");
-const SHAPES = {
-  circle: `<circle cx="50" cy="50" r="36"/>`, square: `<rect x="18" y="18" width="64" height="64"/>`, triangle: `<polygon points="${poly(3, -90, 46)}"/>`,
-  diamond: `<polygon points="${poly(4, -90, 45)}"/>`, star: `<polygon points="${star}"/>`, cross: `<path d="M38 12h24v26h26v24H62v26H38V62H12V38h26z"/>`,
-  pentagon: `<polygon points="${poly(5)}"/>`, hexagon: `<polygon points="${poly(6)}"/>`, ring: `<circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="14"/>`,
-};
-const svg = (inside) => `<svg viewBox="0 0 100 100" fill="#fff" aria-hidden="true">${inside}</svg>`;
-const goRing = (v) => svg(`<circle cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="3"/>` + (v == null ? "" :
-  `<circle cx="50" cy="50" r="${(38 * v).toFixed(1)}" fill="#f3c64b"/><circle cx="50" cy="50" r="19" fill="none" stroke="#14222b" stroke-width="1.5" stroke-dasharray="3 3"/>`));
-let blocks = [];
-Object.assign(handlers, {
-  nf_ready(m) {
-    blocks = []; for (const r of m.schedule) { (blocks[r.block - 1] ??= { phase: r.phase, right: 0, n: 0 }); }
-    $("nf-file").textContent = `Decoder channels: ${m.decoder_channels.join(", ")}. Recorded as controls only: ${m.channels.filter((c) => !m.decoder_channels.includes(c)).join(", ")}.`;
-    fillList($("nf-totals"), [["Symbol predicts word", `${pct(m.balance.symbol)} above chance`], ["Delay predicts word", `${pct(m.balance.delay_s)} above chance`]]);
-    drawBlocks(0);
-  },
-  nf_block(m) {
-    drawBlocks(m.block); $("nf-status").textContent = `Simulation. Block ${m.block} of ${m.of}, ${m.phase}, ${m.trials} trials.`;
-    $("stage").innerHTML = `<div><p>In this block</p><div class="map">${m.mapping.split(" ").map((p) => { const [s, word] = p.split("="); return `<div>${svg(SHAPES[s])}${word}</div>`; }).join("")}</div></div>`;
-  },
-  nf_cue(m) { $("stage").innerHTML = svg(SHAPES[m.symbol]); },
-  nf_wait() { $("stage").innerHTML = svg(`<path d="M50 42v16M42 50h16" stroke="#fff" stroke-width="2"/>`); },
-  nf_go() { $("stage").innerHTML = goRing(null); },
-  nf_feedback(m) { $("stage").innerHTML = goRing(m.value); },
-  nf_trial(m) {
-    const r = m.row, b = blocks[r.block - 1]; $("stage").innerHTML = "";
-    if (r.kind === "imagery" && r.correct != null) { b.n++; b.right += r.correct; }
-    drawBlocks(r.block);
-  },
-  nf_end(m) {
-    const s = m.summary, line = (v) => v.accuracy == null ? "none" : `${pct(v.accuracy)} of ${v.n}`;
-    $("stage").innerHTML = "<p>End of the simulated session.</p>"; $("nf-status").textContent = "Simulation. The session has ended.";
-    fillList($("nf-totals"), [["Training trials", line(s.training)], ["New symbols (test)", line(s.held_out_mapping)], ["Cue only, no imagery", line(s.cue_only)],
-      ["Eye and muscle channels only", line(s.eye_and_muscle_only)], ["Chance", pct(s.chance)], ["Classifier updates", s.updates]]);
-  },
-  nf_saved(m) { $("nf-file").textContent = `Log saved: data/derived/neurofeedback/${m.file}`; },
-});
-function drawBlocks(now) {
-  $("blocks").replaceChildren(...blocks.map((b, i) => { const li = el("li", {}, el("strong", { textContent: b.n ? `${b.right} of ${b.n}` : `Block ${i + 1}` }), b.phase); if (i + 1 === now) li.setAttribute("aria-current", "true"); return li; }));
-}
-
 /* ---------- controls ---------- */
 function view(name) {
-  for (const v of ["replay", "calibration", "practice"]) {
+  for (const v of ["replay", "calibration"]) {
     const on = v === name; $(`view-${v}`).hidden = !on;
     $(`tab-${v}`).setAttribute("aria-selected", on); $(`tab-${v}`).tabIndex = on ? 0 : -1;
   }
@@ -403,14 +357,6 @@ $("speak").onclick = () => { voice = !voice; $("speak").textContent = voice ? "V
 document.querySelectorAll("[data-export]").forEach((b) => { b.onclick = () => send("export", { kind: b.dataset.export, what: b.dataset.what }); });
 document.addEventListener("keydown", (e) => { if (e.key === " " && e.target === document.body && !$("view-replay").hidden) { e.preventDefault(); togglePlay(); } });
 $("controls").onsubmit = (e) => e.preventDefault();
-$("nf-condition").onchange = () => { const sham = $("nf-condition").value === "sham"; $("sham-note").hidden = $("sham-check").hidden = !sham; };
-$("nf-form").onsubmit = (e) => {
-  e.preventDefault(); fail("");
-  const data = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v !== "").map(([k, v]) => [k, v === "on" ? true : isNaN(v) ? v : +v]));
-  $("play").disabled = true; ready = null; // the practice session replaces the replay on this connection
-  send("practice", data);
-};
-$("nf-stop").onclick = () => { send("stop"); $("nf-status").textContent = "Stopped."; };
 $("tab-replay").addEventListener("click", () => { if (!ready && !live) open(); });
 addEventListener("resize", drawScores);
 start().catch((e) => fail(`The page could not start: ${e.message}`));

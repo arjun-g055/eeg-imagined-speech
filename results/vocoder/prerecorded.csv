@@ -1,0 +1,101 @@
+participant,words,band,electrodes,shuffled_words,method,interval_accuracy,decision_accuracy,latency_s,rejection_rate,correct_per_min,rest_activations_per_min,cue_only_activation_rate,spoken,spoken_correct,trials,threshold,artifact_only_accuracy,intention_accuracy,artifact_only_intention,selection_score
+sub-01,arriba/derecha,1-45 Hz,FC5 CP5 Fz Cz FC6 CP6,False,current,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,20,,0.6000,0.5000,0.5500,0.6786
+sub-01,arriba/derecha,1-45 Hz,FC5 CP5 Fz Cz FC6 CP6,False,fixed_network,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,20,,0.6000,0.5000,0.5500,0.6786
+sub-01,arriba/derecha,1-45 Hz,FC5 CP5 Fz Cz FC6 CP6,False,fixed_duration,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,20,,0.6000,0.5000,0.5500,0.6786
+sub-01,arriba/derecha,1-45 Hz,FC5 CP5 Fz Cz FC6 CP6,False,standard,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,20,,0.6000,0.5000,0.5500,0.6786
+sub-01,arriba/derecha,1-45 Hz,FC5 CP5 Fz Cz FC6 CP6,False,fbcsp,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,20,,0.6000,0.5000,0.5500,0.6786
+sub-02,abajo/izquierda,13-30 Hz,F7 T7 Cz FC6 CP6,False,current,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.6000,0.6313,0.5562,0.7143
+sub-02,abajo/izquierda,13-30 Hz,F7 T7 Cz FC6 CP6,False,fixed_network,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.6000,0.6313,0.5562,0.7143
+sub-02,abajo/izquierda,13-30 Hz,F7 T7 Cz FC6 CP6,False,fixed_duration,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.6000,0.6313,0.5562,0.7143
+sub-02,abajo/izquierda,13-30 Hz,F7 T7 Cz FC6 CP6,False,standard,0.4750,0.4750,,1.0000,0.0000,0.0000,,0,0,40,,0.6000,0.6313,0.5562,0.7143
+sub-02,abajo/izquierda,13-30 Hz,F7 T7 Cz FC6 CP6,False,fbcsp,0.4500,0.4500,,1.0000,0.0000,0.0000,,0,0,40,,0.6000,0.6313,0.5562,0.7143
+sub-03,abajo/izquierda,4-8 Hz,F7 FC5 Fz CP6,False,current,0.4667,0.4667,,1.0000,0.0000,0.0000,,0,0,30,,0.4667,0.6333,0.8417,0.7579
+sub-03,abajo/izquierda,4-8 Hz,F7 FC5 Fz CP6,False,fixed_network,0.4667,0.4667,,1.0000,0.0000,0.0000,,0,0,30,,0.4667,0.6333,0.8417,0.7579
+sub-03,abajo/izquierda,4-8 Hz,F7 FC5 Fz CP6,False,fixed_duration,0.4667,0.4667,,1.0000,0.0000,0.0000,,0,0,30,,0.4667,0.6333,0.8417,0.7579
+sub-03,abajo/izquierda,4-8 Hz,F7 FC5 Fz CP6,False,standard,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,30,,0.4667,0.6333,0.8417,0.7579
+sub-03,abajo/izquierda,4-8 Hz,F7 FC5 Fz CP6,False,fbcsp,0.6000,0.6000,,1.0000,0.0000,0.0000,,0,0,30,,0.4667,0.6333,0.8417,0.7579
+sub-04,arriba/abajo,13-30 Hz,F7 FC5 Cz CP6,False,current,0.4250,0.4250,,1.0000,0.0000,0.0000,,0,0,40,,0.4750,0.4813,0.9750,0.6985
+sub-04,arriba/abajo,13-30 Hz,F7 FC5 Cz CP6,False,fixed_network,0.4250,0.4250,,1.0000,0.0000,0.0000,,0,0,40,,0.4750,0.4813,0.9750,0.6985
+sub-04,arriba/abajo,13-30 Hz,F7 FC5 Cz CP6,False,fixed_duration,0.4250,0.4250,,1.0000,0.0000,0.0000,,0,0,40,,0.4750,0.4813,0.9750,0.6985
+sub-04,arriba/abajo,13-30 Hz,F7 FC5 Cz CP6,False,standard,0.6000,0.6000,,1.0000,0.0000,0.0000,,0,0,40,,0.4750,0.4813,0.9750,0.6985
+sub-04,arriba/abajo,13-30 Hz,F7 FC5 Cz CP6,False,fbcsp,0.4750,0.4750,,1.0000,0.0000,0.0000,,0,0,40,,0.4750,0.4813,0.9750,0.6985
+sub-05,derecha/izquierda,13-30 Hz,T7 CP5 Fz Cz,False,current,0.7000,0.7000,,1.0000,0.0000,0.0000,,0,0,40,,0.5250,0.5563,0.8313,0.6146
+sub-05,derecha/izquierda,13-30 Hz,T7 CP5 Fz Cz,False,fixed_network,0.7000,0.7000,,1.0000,0.0000,0.0000,,0,0,40,,0.5250,0.5563,0.8313,0.6146
+sub-05,derecha/izquierda,13-30 Hz,T7 CP5 Fz Cz,False,fixed_duration,0.7000,0.7000,,1.0000,0.0000,0.0000,,0,0,40,,0.5250,0.5563,0.8313,0.6146
+sub-05,derecha/izquierda,13-30 Hz,T7 CP5 Fz Cz,False,standard,0.6000,0.6000,,1.0000,0.0000,0.0000,,0,0,40,,0.5250,0.5563,0.8313,0.6146
+sub-05,derecha/izquierda,13-30 Hz,T7 CP5 Fz Cz,False,fbcsp,0.6000,0.6000,,1.0000,0.0000,0.0000,,0,0,40,,0.5250,0.5563,0.8313,0.6146
+sub-06,derecha/izquierda,1-45 Hz,F7 FC5 T7 CP5 Fz CP6,False,current,0.4286,0.4286,,1.0000,0.0000,0.0000,,0,0,28,,0.3929,0.6161,0.5982,0.7500
+sub-06,derecha/izquierda,1-45 Hz,F7 FC5 T7 CP5 Fz CP6,False,fixed_network,0.4286,0.4286,,1.0000,0.0000,0.0000,,0,0,28,,0.3929,0.6161,0.5982,0.7500
+sub-06,derecha/izquierda,1-45 Hz,F7 FC5 T7 CP5 Fz CP6,False,fixed_duration,0.4286,0.4286,,1.0000,0.0000,0.0000,,0,0,28,,0.3929,0.6161,0.5982,0.7500
+sub-06,derecha/izquierda,1-45 Hz,F7 FC5 T7 CP5 Fz CP6,False,standard,0.5714,0.5714,,1.0000,0.0000,0.0000,,0,0,28,,0.3929,0.6161,0.5982,0.7500
+sub-06,derecha/izquierda,1-45 Hz,F7 FC5 T7 CP5 Fz CP6,False,fbcsp,0.5714,0.5714,,1.0000,0.0000,0.0000,,0,0,28,,0.3929,0.6161,0.5982,0.7500
+sub-07,arriba/derecha,1-45 Hz,F7 FC5 T7 CP5 FC6,False,current,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5000,0.7063,0.9250,0.6952
+sub-07,arriba/derecha,1-45 Hz,F7 FC5 T7 CP5 FC6,False,fixed_network,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5000,0.7063,0.9250,0.6952
+sub-07,arriba/derecha,1-45 Hz,F7 FC5 T7 CP5 FC6,False,fixed_duration,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5000,0.7063,0.9250,0.6952
+sub-07,arriba/derecha,1-45 Hz,F7 FC5 T7 CP5 FC6,False,standard,0.4500,0.4500,,1.0000,0.0000,0.0000,,0,0,40,,0.5000,0.7063,0.9250,0.6952
+sub-07,arriba/derecha,1-45 Hz,F7 FC5 T7 CP5 FC6,False,fbcsp,0.5500,0.5500,,1.0000,0.0000,0.0000,,0,0,40,,0.5000,0.7063,0.9250,0.6952
+sub-08,arriba/izquierda,1-45 Hz,FC5 Fz Cz CP6,False,current,0.3000,0.3000,,1.0000,0.0000,0.0000,,0,0,20,,0.2500,0.6282,0.5641,0.6476
+sub-08,arriba/izquierda,1-45 Hz,FC5 Fz Cz CP6,False,fixed_network,0.3000,0.3000,,1.0000,0.0000,0.0000,,0,0,20,,0.2500,0.6282,0.5641,0.6476
+sub-08,arriba/izquierda,1-45 Hz,FC5 Fz Cz CP6,False,fixed_duration,0.3000,0.3000,,1.0000,0.0000,0.0000,,0,0,20,,0.2500,0.6282,0.5641,0.6476
+sub-08,arriba/izquierda,1-45 Hz,FC5 Fz Cz CP6,False,standard,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,20,,0.2500,0.6282,0.5641,0.6476
+sub-08,arriba/izquierda,1-45 Hz,FC5 Fz Cz CP6,False,fbcsp,0.5500,0.5500,,1.0000,0.0000,0.0000,,0,0,20,,0.2500,0.6282,0.5641,0.6476
+sub-09,arriba/derecha,1-45 Hz,F7 FC5 CP5 Fz Cz,False,current,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4250,0.5375,0.7500,0.6881
+sub-09,arriba/derecha,1-45 Hz,F7 FC5 CP5 Fz Cz,False,fixed_network,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4250,0.5375,0.7500,0.6881
+sub-09,arriba/derecha,1-45 Hz,F7 FC5 CP5 Fz Cz,False,fixed_duration,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4250,0.5375,0.7500,0.6881
+sub-09,arriba/derecha,1-45 Hz,F7 FC5 CP5 Fz Cz,False,standard,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4250,0.5375,0.7500,0.6881
+sub-09,arriba/derecha,1-45 Hz,F7 FC5 CP5 Fz Cz,False,fbcsp,0.6250,0.6250,,1.0000,0.0000,0.0000,,0,0,40,,0.4250,0.5375,0.7500,0.6881
+sub-10,abajo/izquierda,13-30 Hz,FC5 T7 CP5 Cz FC6,False,current,0.5500,0.5500,,1.0000,0.0000,0.0000,,0,0,40,,0.5750,0.5563,0.9563,0.7098
+sub-10,abajo/izquierda,13-30 Hz,FC5 T7 CP5 Cz FC6,False,fixed_network,0.5500,0.5500,,1.0000,0.0000,0.0000,,0,0,40,,0.5750,0.5563,0.9563,0.7098
+sub-10,abajo/izquierda,13-30 Hz,FC5 T7 CP5 Cz FC6,False,fixed_duration,0.5500,0.5500,,1.0000,0.0000,0.0000,,0,0,40,,0.5750,0.5563,0.9563,0.7098
+sub-10,abajo/izquierda,13-30 Hz,FC5 T7 CP5 Cz FC6,False,standard,0.6000,0.6000,,1.0000,0.0000,0.0000,,0,0,40,,0.5750,0.5563,0.9563,0.7098
+sub-10,abajo/izquierda,13-30 Hz,FC5 T7 CP5 Cz FC6,False,fbcsp,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5750,0.5563,0.9563,0.7098
+sub-01,arriba/izquierda,1-45 Hz,F7 FC5 Fz FC6,True,current,0.3500,0.3500,,1.0000,0.0000,0.0000,,0,0,20,,0.7000,0.5000,0.5500,0.6500
+sub-01,arriba/izquierda,1-45 Hz,F7 FC5 Fz FC6,True,fixed_network,0.3500,0.3500,,1.0000,0.0000,0.0000,,0,0,20,,0.7000,0.5000,0.5500,0.6500
+sub-01,arriba/izquierda,1-45 Hz,F7 FC5 Fz FC6,True,fixed_duration,0.3500,0.3500,,1.0000,0.0000,0.0000,,0,0,20,,0.7000,0.5000,0.5500,0.6500
+sub-01,arriba/izquierda,1-45 Hz,F7 FC5 Fz FC6,True,standard,0.4500,0.4500,,1.0000,0.0000,0.0000,,0,0,20,,0.7000,0.5000,0.5500,0.6500
+sub-01,arriba/izquierda,1-45 Hz,F7 FC5 Fz FC6,True,fbcsp,0.6500,0.6500,,1.0000,0.0000,0.0000,,0,0,20,,0.7000,0.5000,0.5500,0.6500
+sub-02,abajo/derecha,30-45 Hz,F7 Fz Cz FC6 CP6,True,current,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4000,0.6313,0.5562,0.6295
+sub-02,abajo/derecha,30-45 Hz,F7 Fz Cz FC6 CP6,True,fixed_network,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4000,0.6313,0.5562,0.6295
+sub-02,abajo/derecha,30-45 Hz,F7 Fz Cz FC6 CP6,True,fixed_duration,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4000,0.6313,0.5562,0.6295
+sub-02,abajo/derecha,30-45 Hz,F7 Fz Cz FC6 CP6,True,standard,0.4750,0.4750,,1.0000,0.0000,0.0000,,0,0,40,,0.4000,0.6313,0.5562,0.6295
+sub-02,abajo/derecha,30-45 Hz,F7 Fz Cz FC6 CP6,True,fbcsp,0.4000,0.4000,,1.0000,0.0000,0.0000,,0,0,40,,0.4000,0.6313,0.5562,0.6295
+sub-03,abajo/derecha,1-45 Hz,T7 CP5 Fz FC6,True,current,0.4667,0.4667,,1.0000,0.0000,0.0000,,0,0,30,,0.6667,0.6333,0.8417,0.7104
+sub-03,abajo/derecha,1-45 Hz,T7 CP5 Fz FC6,True,fixed_network,0.4667,0.4667,,1.0000,0.0000,0.0000,,0,0,30,,0.6667,0.6333,0.8417,0.7104
+sub-03,abajo/derecha,1-45 Hz,T7 CP5 Fz FC6,True,fixed_duration,0.4667,0.4667,,1.0000,0.0000,0.0000,,0,0,30,,0.6667,0.6333,0.8417,0.7104
+sub-03,abajo/derecha,1-45 Hz,T7 CP5 Fz FC6,True,standard,0.4667,0.4667,,1.0000,0.0000,0.0000,,0,0,30,,0.6667,0.6333,0.8417,0.7104
+sub-03,abajo/derecha,1-45 Hz,T7 CP5 Fz FC6,True,fbcsp,0.4667,0.4667,,1.0000,0.0000,0.0000,,0,0,30,,0.6667,0.6333,0.8417,0.7104
+sub-04,abajo/derecha,30-45 Hz,Fz Cz FC6 CP6,True,current,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5000,0.4813,0.9750,0.6562
+sub-04,abajo/derecha,30-45 Hz,Fz Cz FC6 CP6,True,fixed_network,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5000,0.4813,0.9750,0.6562
+sub-04,abajo/derecha,30-45 Hz,Fz Cz FC6 CP6,True,fixed_duration,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5000,0.4813,0.9750,0.6562
+sub-04,abajo/derecha,30-45 Hz,Fz Cz FC6 CP6,True,standard,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5000,0.4813,0.9750,0.6562
+sub-04,abajo/derecha,30-45 Hz,Fz Cz FC6 CP6,True,fbcsp,0.4750,0.4750,,1.0000,0.0000,0.0000,,0,0,40,,0.5000,0.4813,0.9750,0.6562
+sub-05,arriba/abajo,4-8 Hz,F7 FC5 T7 CP5,True,current,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5750,0.5563,0.8313,0.6786
+sub-05,arriba/abajo,4-8 Hz,F7 FC5 T7 CP5,True,fixed_network,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5750,0.5563,0.8313,0.6786
+sub-05,arriba/abajo,4-8 Hz,F7 FC5 T7 CP5,True,fixed_duration,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5750,0.5563,0.8313,0.6786
+sub-05,arriba/abajo,4-8 Hz,F7 FC5 T7 CP5,True,standard,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.5750,0.5563,0.8313,0.6786
+sub-05,arriba/abajo,4-8 Hz,F7 FC5 T7 CP5,True,fbcsp,0.4750,0.4750,,1.0000,0.0000,0.0000,,0,0,40,,0.5750,0.5563,0.8313,0.6786
+sub-06,abajo/izquierda,1-45 Hz,T7 CP5 FC6 CP6,True,current,0.5357,0.5357,,1.0000,0.0000,0.0000,,0,0,28,,0.5357,0.6161,0.5982,0.7143
+sub-06,abajo/izquierda,1-45 Hz,T7 CP5 FC6 CP6,True,fixed_network,0.5357,0.5357,,1.0000,0.0000,0.0000,,0,0,28,,0.5357,0.6161,0.5982,0.7143
+sub-06,abajo/izquierda,1-45 Hz,T7 CP5 FC6 CP6,True,fixed_duration,0.5357,0.5357,,1.0000,0.0000,0.0000,,0,0,28,,0.5357,0.6161,0.5982,0.7143
+sub-06,abajo/izquierda,1-45 Hz,T7 CP5 FC6 CP6,True,standard,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,28,,0.5357,0.6161,0.5982,0.7143
+sub-06,abajo/izquierda,1-45 Hz,T7 CP5 FC6 CP6,True,fbcsp,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,28,,0.5357,0.6161,0.5982,0.7143
+sub-07,abajo/izquierda,8-13 Hz,F7 FC5 T7 CP6,True,current,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4500,0.7063,0.9250,0.6833
+sub-07,abajo/izquierda,8-13 Hz,F7 FC5 T7 CP6,True,fixed_network,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4500,0.7063,0.9250,0.6833
+sub-07,abajo/izquierda,8-13 Hz,F7 FC5 T7 CP6,True,fixed_duration,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4500,0.7063,0.9250,0.6833
+sub-07,abajo/izquierda,8-13 Hz,F7 FC5 T7 CP6,True,standard,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4500,0.7063,0.9250,0.6833
+sub-07,abajo/izquierda,8-13 Hz,F7 FC5 T7 CP6,True,fbcsp,0.4750,0.4750,,1.0000,0.0000,0.0000,,0,0,40,,0.4500,0.7063,0.9250,0.6833
+sub-08,arriba/derecha,4-8 Hz,F7 FC5 T7 Cz FC6,True,current,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,19,,0.6278,0.6282,0.5641,0.7128
+sub-08,arriba/derecha,4-8 Hz,F7 FC5 T7 Cz FC6,True,fixed_network,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,19,,0.6278,0.6282,0.5641,0.7128
+sub-08,arriba/derecha,4-8 Hz,F7 FC5 T7 Cz FC6,True,fixed_duration,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,19,,0.6278,0.6282,0.5641,0.7128
+sub-08,arriba/derecha,4-8 Hz,F7 FC5 T7 Cz FC6,True,standard,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,19,,0.6278,0.6282,0.5641,0.7128
+sub-08,arriba/derecha,4-8 Hz,F7 FC5 T7 Cz FC6,True,fbcsp,0.4667,0.4667,,1.0000,0.0000,0.0000,,0,0,19,,0.6278,0.6282,0.5641,0.7128
+sub-09,arriba/abajo,13-30 Hz,FC5 T7 CP5 Fz Cz,True,current,0.4500,0.4500,,1.0000,0.0000,0.0000,,0,0,40,,0.4750,0.5375,0.7500,0.7143
+sub-09,arriba/abajo,13-30 Hz,FC5 T7 CP5 Fz Cz,True,fixed_network,0.4500,0.4500,,1.0000,0.0000,0.0000,,0,0,40,,0.4750,0.5375,0.7500,0.7143
+sub-09,arriba/abajo,13-30 Hz,FC5 T7 CP5 Fz Cz,True,fixed_duration,0.4500,0.4500,,1.0000,0.0000,0.0000,,0,0,40,,0.4750,0.5375,0.7500,0.7143
+sub-09,arriba/abajo,13-30 Hz,FC5 T7 CP5 Fz Cz,True,standard,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4750,0.5375,0.7500,0.7143
+sub-09,arriba/abajo,13-30 Hz,FC5 T7 CP5 Fz Cz,True,fbcsp,0.5000,0.5000,,1.0000,0.0000,0.0000,,0,0,40,,0.4750,0.5375,0.7500,0.7143
+sub-10,derecha/izquierda,1-45 Hz,FC5 T7 CP5 Fz CP6,True,current,0.4500,0.4500,,1.0000,0.0000,0.0000,,0,0,40,,0.5500,0.5563,0.9563,0.6905
+sub-10,derecha/izquierda,1-45 Hz,FC5 T7 CP5 Fz CP6,True,fixed_network,0.4500,0.4500,,1.0000,0.0000,0.0000,,0,0,40,,0.5500,0.5563,0.9563,0.6905
+sub-10,derecha/izquierda,1-45 Hz,FC5 T7 CP5 Fz CP6,True,fixed_duration,0.4500,0.4500,,1.0000,0.0000,0.0000,,0,0,40,,0.5500,0.5563,0.9563,0.6905
+sub-10,derecha/izquierda,1-45 Hz,FC5 T7 CP5 Fz CP6,True,standard,0.6250,0.6250,,1.0000,0.0000,0.0000,,0,0,40,,0.5500,0.5563,0.9563,0.6905
+sub-10,derecha/izquierda,1-45 Hz,FC5 T7 CP5 Fz CP6,True,fbcsp,0.5500,0.5500,,1.0000,0.0000,0.0000,,0,0,40,,0.5500,0.5563,0.9563,0.6905

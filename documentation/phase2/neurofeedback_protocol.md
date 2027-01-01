@@ -2,6 +2,8 @@
 
 Research prototype. Not a medical device. Not evaluated for safety on people.
 
+**A newer protocol exists (2027-01-01): `documentation/vocoder.md`. It uses written words and not shapes. This draft stays for the record.**
+
 Status on 2026-12-31: this is a draft. No person did this protocol. No ethics committee examined it.
 The software runs only with synthetic signals. A simulated session shows that the software runs. It shows nothing about
 people. We do not claim that neurofeedback works.

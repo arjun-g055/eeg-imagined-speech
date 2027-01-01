@@ -1,0 +1,14 @@
+/* One calm grey for every screen, so that a change of the screen is not a flash of light. */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: #2c3439; color: #f2f4f4; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; cursor: none; }
+main { height: 100%; display: grid; place-content: center; justify-items: center; text-align: center; padding: 4vmin; }
+.word { font-size: 17vmin; font-weight: 600; line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
+.cross { font-size: 20vmin; font-weight: 300; line-height: 1; margin: 0; }
+.quiet { font-size: 5vmin; margin: 0; color: #c5ced1; }
+.text { font-size: 6.4vmin; line-height: 1.35; margin: 0; max-width: 22ch; }
+.text + .quiet { margin-top: 5vmin; }
+.bar { position: absolute; left: 20%; right: 20%; bottom: 20%; height: 4.5vmin; border: 2px solid #c5ced1; }
+.bar i { position: absolute; inset: 0 auto 0 0; width: 50%; background: #e6ebec; transition: width .2s linear; }
+#source { position: fixed; right: 2vmin; bottom: 1.5vmin; margin: 0; font-size: max(2.2vmin, 9px); color: #a9b5b9; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }

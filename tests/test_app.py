@@ -10,7 +10,7 @@ import pytest
 from starlette.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
-from app import server
+from app import archive, server
 from src.streaming import replay
 from src.streaming.recordings import RAW, Participant, StreamFilter, load_participant
 from src.streaming.sources import LSLSource, ReplaySource
@@ -189,9 +189,8 @@ def test_lsl_loopback():
 
 
 @pytest.fixture
-def client(person, monkeypatch, tmp_path):
-    monkeypatch.setattr(server, "load_participant", lambda condition, subject: person)
-    monkeypatch.setattr(server.nf, "LOGS", tmp_path)
+def client(person, monkeypatch):
+    monkeypatch.setattr(archive, "load_participant", lambda condition, subject: person)
     return TestClient(server.app, base_url="http://127.0.0.1")
 
 
@@ -204,21 +203,21 @@ def receive(ws, kind):
 
 
 def test_page_has_the_permanent_banner(client):
-    assert server.BANNER in client.get("/").text
-    assert client.get("/api/options").json()["banner"] == server.BANNER
+    assert archive.BANNER in client.get("/archive").text
+    assert client.get("/api/archive").json()["banner"] == archive.BANNER
     assert client.get("/", headers={"host": "evil.example"}).status_code == 400
 
 
 def test_another_site_cannot_connect(client):
     with pytest.raises(WebSocketDisconnect):
-        with client.websocket_connect("/ws", headers={"host": "127.0.0.1", "origin": "http://evil.example"}):
+        with client.websocket_connect("/ws/archive", headers={"host": "127.0.0.1", "origin": "http://evil.example"}):
             pass
 
 
 def test_replay_session_and_exports(client, monkeypatch):
-    monkeypatch.setattr(server, "TICK_S", 0)
-    monkeypatch.setattr(server, "SPEEDS", (1, 5000))
-    with client.websocket_connect("/ws", headers={"host": "127.0.0.1"}) as ws:
+    monkeypatch.setattr(archive, "TICK_S", 0)
+    monkeypatch.setattr(archive, "SPEEDS", (1, 5000))
+    with client.websocket_connect("/ws/archive", headers={"host": "127.0.0.1"}) as ws:
         ws.send_json(dict(command="open", condition="agu_trad", subject=1, speed=5000))
         ready = receive(ws, "ready")
         assert len(ready["parts"]) == 5 and ready["total"]["chance"] == 0.5
@@ -229,23 +228,14 @@ def test_replay_session_and_exports(client, monkeypatch):
         receive(ws, "finished")
         ws.send_json(dict(command="export", kind="csv"))
         text = receive(ws, "export")["text"].splitlines()
-        assert len(text) == 21 and all(line.startswith(server.BANNER) for line in text[1:])
+        assert len(text) == 21 and all(line.startswith(archive.BANNER) for line in text[1:])
         ws.send_json(dict(command="export", kind="json"))
         saved = json.loads(receive(ws, "export")["text"])
-        assert len(saved["rows"]) == 20 and saved["note"] == server.BANNER
+        assert len(saved["rows"]) == 20 and saved["note"] == archive.BANNER
         # predictions only: no list of samples anywhere in the rows
         assert all(isinstance(v, str | int | float | bool | None) for r in saved["rows"] for v in r.values())
         ws.send_json(dict(command="open", condition="agu_trad", subject=1, setup="wrong"))
         assert "unknown decoder setup" in receive(ws, "error")["text"]
-
-
-def test_practice_is_labelled_simulation(client, tmp_path):
-    with client.websocket_connect("/ws", headers={"host": "127.0.0.1"}) as ws:
-        ws.send_json(dict(command="practice", condition="sham", speed=60))
-        assert "ethics" in receive(ws, "error")["text"]
-        ws.send_json(dict(command="practice", condition="feedback", speed=60))
-        assert receive(ws, "nf_ready")["balance"] == {"symbol": 0.0, "delay_s": 0.0}
-        assert receive(ws, "nf_block")["label"] == "simulation"
 
 
 @pytest.mark.skipif(not HAVE_DATA, reason="raw data not downloaded")

@@ -1,6 +1,6 @@
 # MIT THINK: preliminary progress
 
-Research prototype. Not a medical device. Not evaluated for safety on people. Date: 2026-12-31.
+Research prototype. Not a medical device. Not evaluated for safety on people. Date: 2027-01-01.
 
 Project by Arjun Gulati. Built and checked with AI coding tools under the author's direction.
 
@@ -13,11 +13,12 @@ Project by Arjun Gulati. Built and checked with AI coding tools under the author
 | Stability score for the selection | Works. Tested on recorded data |
 | Evidence accumulation, calibration, adaptive stop, "not sure" state | Works. Tested on recorded data and in simulation |
 | Application that replays recorded EEG with real model predictions | Works. Tested in a browser |
-| Neurofeedback and random-cue software | Works with artificial signals only |
+| Vocoder: the proposed protocol from calibration to speech output | Works with simulated and prerecorded EEG. No person and no amplifier was tested |
+| Random-cue software of phase 2 | Works with artificial signals only |
 | Connection for live signals (Lab Streaming Layer) | Shows a test stream. Not tested with an amplifier |
 | 8-channel EEG board | Design only, from phase 1. Not built |
 
-The repository has 219 automatic tests, and all pass. A separate audit found no data leak and no
+The repository has 251 automatic tests, and all pass. A separate audit found no data leak and no
 wrong score.
 
 ## 2. Preliminary findings
@@ -132,4 +133,4 @@ The study was too small to find small effects. "Not shown" does not mean "does n
 - Limits: `documentation/phase2/limitations.md`
 - Plan and amendments: `documentation/phase2/plan.md`
 - Audits: `verification/phase2/audit.md`, `verification/phase3/audit.md`, `verification/phase4/audit.md`
-- Application: `uv run python -m app`, then open <http://127.0.0.1:8765>
+- Application: `uv run python -m app`, then open <http://127.0.0.1:8765>. Description: `documentation/vocoder.md`

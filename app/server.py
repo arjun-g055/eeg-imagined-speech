@@ -1,278 +1,417 @@
-"""Local web application: replay of recorded EEG, calibration view, and simulated neurofeedback practice.
+"""Vocoder: the local web application for the experiment of the proposal.
 
-One WebSocket is one session. The server sends filtered samples for display, and real decoder outputs. Exports hold
-predictions and settings, never signals, because nm000174 does not allow derivatives (CC BY-NC-ND).
+One ``Lab`` holds the work that runs now. The researcher page sends commands and gets every event. The participant page
+(/participant) gets only what the participant may see: the word, the empty screen, "+", the rest, and the bar if the trial
+has feedback. It cannot send commands, except to continue after an instruction.
 """
 
 import asyncio
-import csv
-import io
 import json
+import secrets
 import time
-from dataclasses import asdict
 from pathlib import Path
 from urllib.parse import urlsplit
 
-import numpy as np
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware import Middleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
-from starlette.responses import FileResponse, JSONResponse
+from starlette.responses import FileResponse
 from starlette.routing import Mount, Route, WebSocketRoute
 from starlette.staticfiles import StaticFiles
 from starlette.websockets import WebSocketDisconnect
 
-from src.neurofeedback import session as nf
-from src.streaming import replay
-from src.streaming.recordings import CONDITIONS, SUBJECTS, load_participant
-from src.streaming.sources import LSLSource
+from app import archive
+from src.vocoder import decoder as dec
+from src.vocoder.evaluate import COMPARISONS, METHODS, evaluate, summarise
+from src.vocoder.pipeline import BANDS, SIZE_NAMES
+from src.vocoder.protocol import AUX, CHANNELS, MODES, PHASES, SFREQ, STRATEGIES, Protocol
+from src.vocoder.session import Communicator, Recorder, check_approval
+from src.vocoder.simulate_study import seed_of, session_number
+from src.vocoder.sources import Live, Script, Simulated, Stored
+from src.vocoder.speech import ALPHA, FALSE_ALARMS, MIN_WINDOWS, PRECISION
+from src.vocoder.store import Study, replace
 
 STATIC = Path(__file__).with_name("static")
-BANNER = "Replay of recorded EEG. Not live brain decoding. Research prototype. Not a medical device."
+NOTICE = "Research prototype. Not a medical device. Not evaluated for safety on people."
 HOSTS = ["127.0.0.1", "localhost"]
-SPEEDS = (1, 2, 4, 8)
-TICK_S = 0.05
-MAX_SHOWN = 16
+SPEEDS = (1, 2, 4, 10)
+BATCH_S, SEND_S = 0.05, 1.0
 
 
-def export(kind, rows, details):
-    """The session as text. Rows are predictions; ``details`` are settings and totals. No signal is included."""
-    if kind == "json":
-        return json.dumps(dict(note=BANNER, **details, rows=rows), indent=1)
-    if kind != "csv":
-        raise ValueError("the export is csv or json")
-    out = io.StringIO()
-    columns = list(dict.fromkeys(k for r in rows for k in r))
-    writer = csv.DictWriter(out, ["note", *columns], lineterminator="\n")
-    writer.writeheader()
-    writer.writerows({"note": BANNER, **r} for r in rows)
-    return out.getvalue()
+def for_participant(m):
+    """The part of an event that the participant may see, or None. No word during the imagery, and no score."""
+    if m["type"] == "screen":
+        keep = {"instruction": ("text", "strategy", "waiting", "block", "of"), "word": ("word",), "cross": ("feedback",)}.get(m["screen"], ())
+        return dict(type="screen", screen=m["screen"], **{k: m[k] for k in keep})
+    if m["type"] == "communicating":
+        return dict(type="screen", screen="open", words=m["words"])
+    if m["type"] == "window" and m.get("feedback"):
+        return dict(type="feedback", value=m["target"])
+    return None
 
 
-def calibration(p, decoders, total, setup):
-    keep = ("words", "band", "channels", "decoder", "origin")
-    parts = [{k: d.config[k] for k in keep} | d.scores | {"threshold": d.evidence["threshold"]} for d in decoders]
-    return dict(type="ready", condition=p.condition, subject=p.subject, setup=setup, sfreq=p.sfreq,
-                recorded_hz=p.sfreq_in, epochs=bool(p.boundaries), channels=p.ch_names, parts=parts, total=total,
-                positions=p.positions.round(3).tolist(), sessions=[int(s) for s in p.n_samples])  # fmt: skip
+class Lab:
+    def __init__(self):
+        self.sockets, self.mode, self.participant, self.halted, self.closing = {}, "simulated", None, False, set()
+        self.task = self.work = self.busy = self.decoder = None
+        self.screen = dict(type="screen", screen="idle")
 
+    # ---------- messages ----------
 
-class Client:
-    """One browser session: a replay, an LSL view or a practice session."""
+    async def broadcast(self, m):
+        text, limited = json.dumps(m, allow_nan=False), for_participant(m)
+        if limited:
+            if limited["type"] == "screen":
+                self.screen = limited
+            limited = json.dumps(limited | {"mode": self.mode})
+        for ws, role in list(self.sockets.items()):
+            part = text if role == "researcher" else limited
+            if part:
+                try:
+                    await asyncio.wait_for(ws.send_text(part), SEND_S)
+                except (WebSocketDisconnect, RuntimeError, TimeoutError):  # the page has closed, or it hangs and would stop all other pages
+                    self.sockets.pop(ws, None)
+                    self.closing.add(t := asyncio.create_task(ws.close()))
+                    t.add_done_callback(lambda t: (self.closing.discard(t), t.cancelled() or t.exception()))
+                    continue
+                if m["type"] == "speak":  # one page speaks, or each word sounds twice
+                    break
 
-    def __init__(self, ws):
-        self.ws, self.engine, self.task, self.shown = ws, None, None, []
-        self.participant = self.decoders = self.ready = self.nf = None
+    def progress(self, loop):
+        return lambda text: asyncio.run_coroutine_threadsafe(self.broadcast(dict(type="progress", text=text)), loop)
 
-    async def send(self, **message):
-        await self.ws.send_text(json.dumps(message, allow_nan=False))
+    # ---------- state ----------
 
-    async def stop(self):
-        if self.task:
-            self.task.cancel()
-            await asyncio.gather(self.task, return_exceptions=True)
-        self.task = None
-        if self.engine and hasattr(self.engine.source, "close"):
-            self.engine.source.close()
-        self.engine = None
+    @property
+    def study(self):
+        return Study(self.mode)
 
-    def show(self, channels):
-        """Set the electrodes on the screen, in the order of the recording."""
-        names = self.engine.source.info["ch_names"] if self.engine else self.ready["channels"]
-        self.shown = [c for c in names if c in set(channels)][:MAX_SHOWN]
+    def load_decoder(self, study, participant):
+        file = study.folder / participant / "decoder.pt"
+        stamp = (self.mode, participant, file.stat().st_mtime_ns) if file.exists() else None
+        if stamp is None:
+            return None
+        if self.decoder is None or self.decoder[0] != stamp:
+            self.decoder = (stamp, dec.Decoder.load(file, self.mode))
+        return self.decoder[1]
 
-    async def open(self, m):
-        await self.stop()
-        self.nf = None
-        setup = m.get("setup", "personal")
-        if setup not in replay.SETUPS:
-            raise ValueError("unknown decoder setup")
-        p = await run_in_threadpool(load_participant, str(m["condition"]), int(m["subject"]))
-        self.decoders, total = await run_in_threadpool(replay.calibrate, p, setup, [str(c) for c in m.get("shown", [])])
-        self.participant, self.ready = p, calibration(p, self.decoders, total, setup)
-        self.show(m.get("shown") or self.ready["parts"][0]["channels"])
-        await self.send(**self.ready, shown=self.shown)
-        await self.start(m)
+    def describe(self):
+        """All that the pages show about the selected study. Runs in a thread, because it reads files."""
+        study = self.study
+        out = dict(type="state", mode=self.mode, modes=MODES, protocol=study.protocol.to_dict(), exists=bool(study.data), busy=self.busy, participant=None,
+                   participants=[], decoder=None, evaluation=None, result=None)  # fmt: skip
+        if not study.data:
+            self.participant = None
+            return out
+        if self.participant not in study.data["participants"]:
+            self.participant = next(iter(study.data["participants"]))
+        out["participant"], results = self.participant, []
+        for p, d in study.data["participants"].items():
+            sessions = study.sessions(p)
+            file = study.folder / p / "evaluation.json"
+            if file.exists():
+                results.append(json.loads(file.read_text()))
+            out["participants"].append(dict(id=p, group=d["group"], decoder=(study.folder / p / "decoder.pt").exists(), evaluated=file.exists(),
+                                            done={k: sum(s.info["phase"] == k for s in sessions) for k in PHASES}))  # fmt: skip
+            if p == self.participant:
+                out["sessions"] = [dict(phase=s.info["phase"], index=s.info["index"], date=s.info["date"], trials=len(s.info["trials"]),
+                                        version=s.info["decoder_version"], missing=s.info["missing_channels"],
+                                        targets=[dict(strategy=t["strategy"], value=t["target_probability"], split=t["split"]) for t in s.info["trials"]
+                                                 if t.get("target_probability") is not None]) for s in sessions]  # fmt: skip
+                out["result"] = results[-1] if file.exists() else None
+        try:
+            decoder = self.load_decoder(study, self.participant)
+        except Exception as error:  # an unreadable file must not take the page away
+            decoder, out["decoder_error"] = None, f"The decoder file of {self.participant} cannot be read ({type(error).__name__}). Restore it from a copy."
+        if decoder:
+            out["decoder"] = {k: v for k, v in decoder.info.items() if k not in ("train_ids", "validation_ids", "eog_weights")}
+            out["decoder"]["n_train"], out["decoder"]["n_validation"] = len(decoder.info["train_ids"]), len(decoder.info["validation_ids"])
+        out["evaluation"] = summarise(results) if results else None
+        return out
 
-    async def start(self, m):
-        await self.stop()
-        session = int(m.get("session") or self.ready["sessions"][0])
-        if session not in self.participant.n_samples:
-            session = self.ready["sessions"][0]
-        speed = float(m.get("speed", 1))
-        self.engine = await run_in_threadpool(replay.open_replay, self.participant, self.decoders, session,
-                                              speed if speed in SPEEDS else 1.0,
-                                              threshold=self.threshold(m.get("threshold")))  # fmt: skip
-        self.session = session
-        self.engine.source.pause(True)
-        await self.send(type="started", session=session, trials=[
-            dict(index=self.engine.output_index(t["onset"]) if not self.participant.boundaries else None, id=t["trial_id"])
-            for t in self.engine.trials], start=self.engine.first, produced=self.engine.produced,
-            rows_expected=len({t["sequence"] for t in self.engine.trials}))  # fmt: skip
-        await self.send_history()
-        self.task = asyncio.create_task(self.pump())
+    async def send_state(self):
+        await self.broadcast(await run_in_threadpool(self.describe))
+
+    # ---------- activities ----------
+
+    def free(self):
+        if self.task and not self.task.done():
+            raise ValueError(f"Stop the current activity first: {self.busy}.")
+
+    def begin(self, name, coroutine):
+        self.free()
+        self.busy, self.halted = name, False
+
+        async def guarded():
+            try:
+                await self.send_state()
+                await coroutine
+            except asyncio.CancelledError:
+                raise
+            except Exception as error:  # the page must show why the activity ended
+                await self.broadcast(dict(type="error", text=str(error) if isinstance(error, ValueError | PermissionError | ConnectionError) else f"{type(error).__name__}: {error}"))
+            finally:
+                self.busy = self.work = None
+                if self.screen["screen"] != "end":
+                    await self.broadcast(dict(type="screen", screen="idle"))
+                await self.send_state()
+
+        self.task = asyncio.create_task(guarded())
+
+    async def compute(self, function, *args):
+        return await run_in_threadpool(function, *args, self.progress(asyncio.get_running_loop()))
+
+    async def pump(self, work, source, fast):
+        """Advance the generator in a thread and send its events."""
+        self.work, events = work, work.run()
+        work.stopped = self.halted  # a stop can arrive while the source opens
+
+        def advance():
+            out, began = [], time.monotonic()
+            while time.monotonic() - began < BATCH_S:
+                try:
+                    e = next(events)
+                except StopIteration:
+                    return out, True
+                if e is None:
+                    break
+                if not (fast and e["type"] == "samples"):
+                    out.append(e)
+                if not fast and e["type"] != "samples":
+                    break  # a change of the screen leaves at once
+            return out, False
+
+        try:
+            finished = False
+            while not finished:
+                batch, finished = await run_in_threadpool(advance)
+                for e in batch:
+                    await self.broadcast(e)
+                if not batch:
+                    await asyncio.sleep(0.008)
+        except Exception:
+            work.stopped = True
+            await run_in_threadpool(lambda: [None for _ in events])  # let the session store what it has
+            raise
+        finally:
+            await run_in_threadpool(source.close)
+
+    def source(self, m, phase, index):
+        speed = m.get("speed", 1)
+        if self.mode == "live":
+            return Live(str(m.get("stream") or ""))
+        if speed != "max" and speed not in SPEEDS:
+            raise ValueError("unknown speed")
+        study = self.study
+        number, words = study.person(self.participant)["number"], study.protocol.words
+        return Simulated(number, words, session_number(study.protocol, phase, index), speed=None if speed == "max" else float(speed))
+
+    async def record(self, m):
+        phase, study = str(m["phase"]), self.study
+        if phase not in PHASES:
+            raise ValueError("unknown phase")
+        index = study.next_session(self.participant, phase)
+        decoder = await run_in_threadpool(self.load_decoder, study, self.participant)
+        source = await run_in_threadpool(self.source, m, phase, index)
+        number = study.person(self.participant)["number"]
+        # A live session gets a fresh random order. A simulated one can be repeated exactly.
+        seed = secrets.randbits(31) if self.mode == "live" else seed_of(number, study.protocol, phase, index)
+        try:
+            r = Recorder(study, self.participant, phase, source, seed, decoder, m.get("approval"), wait=self.mode == "live")
+        except Exception:
+            source.close()
+            raise
+        r.strategy = self.strategy(m.get("strategy", "Natural"))
+        await self.broadcast(dict(type="recording", phase=phase, index=index, trials=len(r.schedule), group=r.group, words=r.words, missing=getattr(source, "missing", []),
+                                  blocks=[dict(block=b, kind=k, split=s, trials=n) for (b, k, s), n in _blocks(r.schedule)]))  # fmt: skip
+        await self.pump(r, source, m.get("speed") == "max")
+
+    async def communicate(self, m):
+        study = self.study
+        decoder = await run_in_threadpool(self.load_decoder, study, self.participant)
+        if not decoder:
+            raise ValueError("calibrate the decoder of this participant first")
+        speed = m.get("speed", 1)
+        if speed not in SPEEDS:
+            raise ValueError("unknown speed")
+        check_approval(self.mode, m.get("approval"))
+        if self.mode == "live":
+            source = await run_in_threadpool(Live, str(m.get("stream") or ""))
+        elif self.mode == "prerecorded":
+            s = study.sessions(self.participant, "evaluation")[-1]
+            first = next(t["onset"] for t in s.info["trials"] if t["word"] in decoder.words)
+            source = Stored(s.raw, s.info["trials"], decoder.words, float(speed), start=max(0, first - 8 * SFREQ))
+        else:
+            person = Simulated(study.person(self.participant)["number"], study.protocol.words, 99, speed=float(speed))
+            source = Script(person, decoder.words, secrets.randbits(31))
+        work = Communicator(source, decoder, study.protocol.imagery_s)
+        await self.broadcast(dict(type="communicating", words=decoder.words, threshold=decoder.info["threshold"], intent_threshold=decoder.info["intent_threshold"],
+                                  limits=decoder.info["limits"], imagery_s=study.protocol.imagery_s, missing=getattr(source, "missing", [])))  # fmt: skip
+        await self.pump(work, source, False)
+
+    def run_calibrate(self, progress):
+        study, p = self.study, self.participant
+        if study.sessions(p, "training") or study.sessions(p, "evaluation"):
+            raise ValueError("later sessions used this decoder, so it cannot be calibrated again")
+        sessions = study.sessions(p, "calibration")
+        if len(sessions) < study.protocol.calibration_sessions:
+            raise ValueError("complete the calibration sessions first")
+        dec.calibrate(sessions, study.protocol.words, self.mode, progress=progress).save(study.path(p, "decoder.pt"))
+
+    def run_update(self, progress):
+        study, p = self.study, self.participant
+        decoder = self.load_decoder(study, p)
+        if not decoder:
+            raise ValueError("calibrate the decoder first")
+        if study.sessions(p, "evaluation"):
+            raise ValueError("the evaluation has started, so the decoder is fixed")
+        dec.update(decoder, study.sessions(p), progress)
+        decoder.save(study.path(p, "decoder.pt"))
+
+    def run_evaluate(self, progress):
+        study, p = self.study, self.participant
+        decoder, file = self.load_decoder(study, p), study.path(p, "evaluation.json")
+        if file.exists():
+            raise ValueError("this participant has an evaluation result, and the evaluation runs once")
+        if not decoder:
+            raise ValueError("calibrate the decoder first")
+        if len(study.sessions(p, "evaluation")) < study.protocol.evaluation_sessions:
+            raise ValueError("complete the evaluation session first")
+        result = json.dumps(evaluate(decoder, study.sessions(p), progress))
+        replace(file, lambda part: part.write_text(result))
 
     @staticmethod
-    def threshold(value):
-        if value in (None, "", "trained"):
-            return None
-        value = float(value)
-        if not 0.5 < value < 1:
-            raise ValueError("the certainty must be between 50 and 100 %")
+    def strategy(value):
+        if value not in STRATEGIES:
+            raise ValueError("unknown strategy")
         return value
 
-    async def send_history(self):
-        """The filtered signal already in memory, after the electrodes on the screen changed."""
-        await self.send_eeg(self.engine.first, self.engine.buffer, reset=True)
+    # ---------- commands ----------
 
-    async def send_eeg(self, first, x, **extra):
-        names = self.engine.source.info["ch_names"]
-        picks = [names.index(c) for c in self.shown]
-        await self.send(type="eeg", first=first, x=np.round(x[picks], 1).tolist(), sent_ms=time.time() * 1000, **extra)
-
-    async def pump(self):
-        """Read, process and send until the source ends."""
-        try:
-            while True:
-                messages = await run_in_threadpool(self.engine.step)
-                for m in messages:
-                    if m["type"] == "eeg":
-                        await self.send_eeg(m["first"], m["x"])
-                    else:
-                        await self.send(**m)
-                await self.send(type="status", **replay.summary(self.engine), sent_ms=time.time() * 1000)
-                if self.engine.source.finished:
-                    await self.send(type="finished")
-                    return
-                await asyncio.sleep(TICK_S)
-        except (WebSocketDisconnect, asyncio.CancelledError):
-            raise
-        except Exception as error:  # the page must show that the replay stopped, not freeze
-            await self.send(type="error", text=f"The stream stopped: {error}")
-
-    async def open_lsl(self, m):
-        await self.stop()
-        source = await run_in_threadpool(LSLSource, str(m["name"]))
-        self.engine, self.nf, self.ready = replay.Engine(source), None, None
-        self.show(source.info["ch_names"][:8])
-        await self.send(type="lsl", name=m["name"], recorded_hz=source.info["sfreq"], sfreq=self.engine.sfreq,
-                        channels=source.info["ch_names"], shown=self.shown)  # fmt: skip
-        self.task = asyncio.create_task(self.pump())
-
-    async def practice(self, m):
-        await self.stop()
-        allowed = ("seed", "condition", "mode", "every", "memory", "imagery_s", "effect", "gain", "sham_note_read",
-                   "trials_per_word", "cue_only_per_word")  # fmt: skip
-        config = nf.Config(**{k: m[k] for k in allowed if m.get(k) is not None})
-        if not (1 <= config.trials_per_word <= 16 and 0 <= config.cue_only_per_word <= 4 and 0 <= config.effect <= 1):
-            raise ValueError("a practice setting is outside its range")
-        self.nf = await run_in_threadpool(nf.make_session, config)
-        self.nf_speed = max(1.0, min(60.0, float(m.get("speed", 1))))
-        await self.send(type="nf_ready", settings=asdict(config), balance=self.nf.balance,
-                        schedule=self.nf.schedule.to_dict("records"), channels=self.nf.source.ch_names,
-                        decoder_channels=[self.nf.source.ch_names[i] for i in self.nf.decoder.picks])  # fmt: skip
-        self.task = asyncio.create_task(self.run_practice())
-
-    async def run_practice(self):
-        began, shown = time.monotonic(), 0.0
-        for event in self.nf.run():
-            wait = (event["t"] - shown) / self.nf_speed - (time.monotonic() - began)
-            if wait > 0:
-                await asyncio.sleep(wait)
-            began, shown = time.monotonic(), event["t"]
-            await self.send(**{**event, "type": "nf_" + event["type"]})
-        path = await run_in_threadpool(self.nf.save)
-        await self.send(type="nf_saved", file=path.name)
-
-    async def export(self, m):
-        if m.get("what") == "practice":
-            if not self.nf:
-                raise ValueError("Start a practice session first.")
-            rows, stem = self.nf.rows, f"simulation_nf_{self.nf.config.condition}_seed{self.nf.config.seed}"
-            details = dict(label=nf.LABEL, settings=asdict(self.nf.config))
-        else:
-            if not self.engine or not self.ready:
-                raise ValueError("Open a recording first.")
-            r = self.ready
-            rows, stem = self.engine.decisions, f"replay_{r['condition']}_sub-{r['subject']:02d}_ses-{self.session}"
-            details = dict(condition=r["condition"], subject=r["subject"], session=self.session, setup=r["setup"],
-                           decoders=r["parts"], held_out=r["total"], totals=replay.summary(self.engine),
-                           speed=self.engine.source.info["speed"])  # fmt: skip
-        await self.send(type="export", name=f"{stem}.{m['kind']}", text=export(m["kind"], rows, details))
+    def halt(self):
+        self.halted = True
+        if self.work:
+            self.work.stopped = True
 
     async def handle(self, m):
-        command = m.get("command")
-        if command == "open":
-            await self.open(m)
-        elif command == "restart" and self.ready and self.participant:
-            await self.start(m)
-        elif command == "pause" and self.engine and hasattr(self.engine.source, "pause"):
-            self.engine.source.pause(bool(m["value"]))
-        elif command == "speed" and self.engine and m["value"] in SPEEDS and hasattr(self.engine.source, "set_speed"):
-            self.engine.source.set_speed(float(m["value"]))
-        elif command == "threshold" and self.engine:
-            self.engine.threshold = self.threshold(m["value"])  # used from the next word on
-        elif command == "show" and self.engine:
-            self.show(m["channels"])
-            await self.send(type="shown", shown=self.shown)
-            await self.send_history()
-        elif command == "lsl_list":
+        c = m.get("command")
+        if c == "select":
+            self.free()
+            if m["mode"] not in MODES:
+                raise ValueError("unknown recording mode")
+            self.mode, self.participant = m["mode"], m.get("participant")
+            await self.send_state()
+        elif c == "create":
+            self.free()
+            if self.mode == "prerecorded":
+                raise ValueError("import the data set with: uv run python -m src.vocoder.recorded")
+            protocol = Protocol(**{k: tuple(v) if isinstance(v, list) else v for k, v in m["protocol"].items()})
+            await run_in_threadpool(self.study.create, protocol, secrets.randbits(31))
+            await self.send_state()
+        elif c == "new_simulation":
+            self.free()
+            await run_in_threadpool(self.study.set_aside)
+            await self.send_state()
+        elif c == "group":
+            self.free()
+            await run_in_threadpool(self.study.set_group, self.participant, m["group"])
+            await self.send_state()
+        elif c == "record":
+            self.begin(f"{m['phase']} recording", self.record(m))
+        elif c == "communicate":
+            self.begin("real-time decoding", self.communicate(m))
+        elif c in ("calibrate", "update", "evaluate"):
+            self.begin({"calibrate": "decoder calibration", "update": "network update", "evaluate": "evaluation"}[c], self.compute(getattr(self, f"run_{c}")))
+        elif c == "strategy" and isinstance(self.work, Recorder):
+            self.work.strategy = self.strategy(m["value"])
+        elif c == "continue" and isinstance(self.work, Recorder):
+            self.work.ready = True
+        elif c == "stop":
+            self.halt()
+        elif c == "spoken":  # the browser reports that the speech output started, ended or failed
+            await self.broadcast(dict(type="spoken", number=int(m["number"]), state=str(m["state"])[:20]))
+        elif c == "streams":
             from mne_lsl.lsl import resolve_streams
 
             found = await run_in_threadpool(resolve_streams, 1.0)
-            await self.send(type="lsl_list", names=sorted({s.name for s in found}))
-        elif command == "lsl":
-            await self.open_lsl(m)
-        elif command == "practice":
-            await self.practice(m)
-        elif command == "stop":
-            await self.stop()
-        elif command == "export":
-            await self.export(m)
+            await self.broadcast(dict(type="streams", streams=[dict(name=s.name, sfreq=s.sfreq, channels=s.n_channels) for s in found]))
+
+
+def _blocks(schedule):
+    count = {}
+    for t in schedule:
+        key = (t["block"], t["kind"], t["split"])
+        count[key] = count.get(key, 0) + 1
+    return count.items()
+
+
+lab = Lab()
+CONSTANTS = dict(notice=NOTICE, channels=CHANNELS, aux=AUX, sfreq=SFREQ, bands=list(BANDS), sizes=SIZE_NAMES, speeds=SPEEDS, strategies=STRATEGIES, methods=METHODS,
+                 comparisons=[c[0] for c in COMPARISONS], rule=dict(windows=MIN_WINDOWS, precision=PRECISION, false_alarms=FALSE_ALARMS, alpha=ALPHA))  # fmt: skip
 
 
 async def socket(ws):
-    # A page on another site must not read the local recordings.
+    # A page on another site must not read the recordings or start a session.
     origin = ws.headers.get("origin")
     if origin and urlsplit(origin).netloc != ws.headers.get("host"):
         await ws.close(code=1008)
         return
+    role = ws.path_params["role"]
+    if role not in ("researcher", "participant"):
+        await ws.close(code=1008)
+        return
     await ws.accept()
-    client = Client(ws)
     try:
+        if role == "researcher":
+            await ws.send_json(dict(type="constants", **CONSTANTS))
+            await ws.send_json(await run_in_threadpool(lab.describe))
+        else:
+            await ws.send_json(lab.screen | {"mode": lab.mode})
+        lab.sockets[ws] = role
         while True:
-            message = await ws.receive_json()
+            m = await ws.receive_json()
+            if role == "participant" and m.get("command") != "continue":
+                continue
             try:
-                await client.handle(message)
+                await lab.handle(m)
             except WebSocketDisconnect:
                 raise
-            except (ValueError, PermissionError, ConnectionError) as error:  # these texts are written for the user
-                await client.send(type="error", text=str(error))
-            except Exception as error:  # show it on the page and keep the session open
-                await client.send(type="error", text=f"{type(error).__name__}: {error}")
+            except (ValueError, PermissionError, ConnectionError, FileExistsError) as error:
+                await ws.send_json(dict(type="error", text=str(error)))
+            except Exception as error:
+                await ws.send_json(dict(type="error", text=f"{type(error).__name__}: {error}"))
     except WebSocketDisconnect:
         pass
     finally:
-        await client.stop()
+        lab.sockets.pop(ws, None)
+        # Without a researcher page nobody can stop a recording, so it stops and is kept as a stopped recording.
+        if role == "researcher" and "researcher" not in lab.sockets.values():
+            lab.halt()
 
 
-async def options(request):
-    return JSONResponse(dict(banner=BANNER, conditions=CONDITIONS, subjects={c: list(s) for c, s in SUBJECTS.items()},
-                             setups=replay.SETUPS, speeds=SPEEDS, max_shown=MAX_SHOWN, nf_conditions=nf.CONDITIONS,
-                             sham_note=nf.SHAM_NOTE))  # fmt: skip
+class Fresh:
+    """Browsers must ask for the newest page each time. Without this header they showed an old version from their cache."""
 
+    def __init__(self, app):
+        self.app = app
 
-async def index(request):
-    return FileResponse(STATIC / "index.html")
+    async def __call__(self, scope, receive, send):
+        async def add(message):
+            if message["type"] == "http.response.start":
+                message["headers"] = [*message["headers"], (b"cache-control", b"no-cache")]
+            await send(message)
+
+        await self.app(scope, receive, add if scope["type"] == "http" else send)
 
 
 app = Starlette(
     routes=[
-        Route("/", index),
-        Route("/api/options", options),
-        WebSocketRoute("/ws", socket),
+        Route("/", lambda request: FileResponse(STATIC / "index.html")),
+        Route("/participant", lambda request: FileResponse(STATIC / "participant.html")),
+        *archive.routes,
+        WebSocketRoute("/ws/{role}", socket),
         Mount("/static", StaticFiles(directory=STATIC)),
     ],
-    middleware=[Middleware(TrustedHostMiddleware, allowed_hosts=HOSTS)],
+    middleware=[Middleware(TrustedHostMiddleware, allowed_hosts=HOSTS), Middleware(Fresh)],
 )

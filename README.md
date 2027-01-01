@@ -29,6 +29,21 @@ It does **not** restore speech, decode free speech, or record live EEG. The boar
 Start with `documentation/technical_report.md`, then `documentation/system_overview.md`. `documentation/figures/end_to_end.png` shows what runs and what is only
 proposed.
 
+## Vocoder: the application for the proposed experiment
+
+Vocoder runs the complete proposed protocol: calibration, neurofeedback training, feedback-free evaluation and real-time decoding with speech
+output. It has three labelled modes: simulated EEG, prerecorded real EEG and live EEG acquisition.
+**No person used it, and no amplifier was connected to it.** Simulated results show only that the software runs.
+
+```sh
+uv run python -m src.vocoder.simulate_study   # optional: a complete simulated study, about 10 minutes
+uv run python -m app                          # http://127.0.0.1:8765
+```
+
+![Real-time decoding of simulated EEG](figures/vocoder/realtime.png)
+
+Protocol, decoder, results, limits and choices: `documentation/vocoder.md`. Code: `src/vocoder/` and `app/`.
+
 ## Phase 4: wide search and sealed test
 
 Phase 4 (2026-12-31) tried classical, deep, self-supervised and neuroscience-based decoders of imagined words, and logged each attempt.
@@ -70,7 +85,7 @@ application and neurofeedback software. **None of the 14 planned tests is signif
 | Findings and limits | done | `documentation/phase2/findings.md`, `documentation/phase2/limitations.md` |
 | Data sets nm000113 and nm000174 | downloaded and checked. nm000113: the official split leaks | `documentation/phase2/datasets.md` |
 | Decoding and evidence accumulation | done | `src/decoding/`, `src/evidence/`, `results/phase2/` |
-| Replay application | works with recorded data only | `app/`, `src/streaming/` |
+| Replay application | works with recorded data only. Now at `/archive` in Vocoder | `app/archive.py`, `src/streaming/` |
 | Neurofeedback software | works with artificial signals only | `src/neurofeedback/`, `documentation/phase2/neurofeedback_protocol.md` |
 | Separate audit | no leak and no wrong score found | `verification/phase2/audit.md` |
 
@@ -82,7 +97,7 @@ zsh experiments/phase2/run_decoding.sh          # all decoding results
 uv run python -m src.evidence.run default       # evidence accumulation
 uv run python -m src.evidence.run personalised  # the same with the personal configuration
 uv run python -m src.evaluation.confirm_phase2  # the 14 planned tests
-uv run python -m app                            # replay application on http://127.0.0.1:8765
+uv run python -m app                            # Vocoder; the replay application is at http://127.0.0.1:8765/archive
 ```
 
 nm000174 has the licence CC-BY-NC-ND. Its signals, and models trained on it, stay out of Git.
