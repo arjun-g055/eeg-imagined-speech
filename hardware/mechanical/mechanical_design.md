@@ -10,7 +10,7 @@ This is a proposed design. Nobody made it, tested it or put it on a person. All 
 
 | From the KiCad files and data sheets | Proposed here, not tested |
 |---|---|
-| Board 62 × 47 mm, 1.6 mm thick, corner radius 2 mm | Cap, electrode holders, lead clips, ear clip |
+| Board (revision A) 62 × 47 mm, 1.6 mm thick, corner radius 2 mm | Cap, electrode holders, lead clips, ear clip |
 | Four 2.2 mm holes. They are not in a rectangle: H2 is 5 mm nearer to the centre than H4 | Enclosure, tray, lid, power slider, foam pad |
 | Parts are 6.45 mm high above the underside. Pins of J1 go 1.8 mm below it | Positions on the reference head |
 | J2: ten electrode lines at one short side. J1 and switch S1: on one long side | Routes of the leads |
@@ -38,12 +38,12 @@ KiCad has no 3D model of switch S1. The CAD has a model from its data sheet. The
 | EEG, for speech decoding (8) | F7, FC5, T7, CP5, Fz, Cz, FC6, CP6 | ADS1299 channels 1 to 8 |
 | Reference (1) | A2, clip on the right ear lobe | SRB1 on the board |
 | Bias (1) | Fpz | Bias amplifier on the board |
-| EOG, for validation only (4) | Outer corner of each eye; above and below the left eye | Separate recorder |
-| EMG, for validation only (4) | Above and below the left corner of the mouth (EMG1); below the chin (EMG2) | Separate recorder |
+| EOG, for validation only (4) | Outer corner of each eye; above and below the left eye | J4 on the same board |
+| EMG, for validation only (4) | Above and below the left corner of the mouth (EMG1); below the chin (EMG2) | J4 on the same board |
 
-**The board has eight channels, and the EEG uses all of them.** Thus the EOG and EMG electrodes go to a separate recorder. This recorder
-is not part of this design and is not selected. It needs its own ground electrode. It must be approved for use on people and must run on a
-battery. The two recordings need a common time mark. That is an open problem.
+The EOG and EMG electrodes connect to J4 on the same board (revision B). One clock and one START line control all 12 channels, so a common
+time mark is not necessary. **The enclosure in this document is for the revision A board of 62 × 47 mm.** The revision B board is 62 × 76 mm and does
+not fit. The enclosure also has no opening for the second cable: in the figures, the ochre leads stop at its wall.
 
 The EOG and EMG signals find artifacts. They never go into the speech classifier. They have a different color (ochre) in all figures.
 
@@ -168,7 +168,7 @@ Cost of one device in US dollars. Nobody asked for a quotation. Shipping and tax
 | Inserts, nylon and steel screws, cable tie, TPU | 10 to 20 | **estimate**. Packs of 100 inserts cost about 10 |
 | **Total** | **about 295 to 340** | |
 
-Assembly of the board, tools, the separate EOG/EMG recorder and its electrodes are not in the total.
+Assembly of the board, tools and the EOG and EMG electrodes are not in the total. The cost of the board is for revision A.
 
 ## 8. Limits
 
@@ -187,7 +187,7 @@ Assembly of the board, tools, the separate EOG/EMG recorder and its electrodes a
 - The ear clip is a simple U shape without a spring.
 - The effect of the head and the battery on the Bluetooth antenna was not calculated.
 - The model has one head size and no hair, other than a gap of 2 mm.
-- Two recorders need a common time mark. This is not designed.
+- The enclosure does not fit the revision B board and has no opening for the EOG and EMG cable.
 
 ## 9. Files and how to build them
 

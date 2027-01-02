@@ -106,7 +106,7 @@ fig.text(0.5, 0.018, NOTE, ha="center", va="center", fontsize=7.5, color=GREY)
 save(fig, "2_electrodes_and_wires")
 PARTS = [
     ("lid_screw", "Lid screws, M2.5 (2)", "r", 0.07, INK), ("lid", "Lid", "r", 0.20, INK), ("cell", "Battery: one 500 mAh LiPo cell,\nremoved for charging", "r", 0.335, INK),
-    ("tray", "Insulating tray between\nbattery and board", "r", 0.46, INK), ("radio", "Bluetooth module\nnRF52840", "r", 0.585, INK), ("pcb", "Circuit board, 62 × 47 mm", "r", 0.69, INK), ("base", "Base", "r", 0.82, INK),
+    ("tray", "Insulating tray between\nbattery and board", "r", 0.46, INK), ("radio", "Bluetooth module\nnRF52840", "r", 0.585, INK), ("pcb", "Earlier circuit board,\n62 × 47 mm", "r", 0.69, INK), ("base", "Base", "r", 0.82, INK),
     ("light_pipe", "Light pipe for\nstatus LED", "l", 0.14, INK), ("screw", "Nylon board screws (4)", "l", 0.47, INK), ("adc", "EEG converter\nADS1299, 8 channels", "l", 0.555, INK), ("plug_J2", "Electrode plug,\n10 lines", "l", 0.645, INK),
     ("grommet", "Cable grommet", "l", 0.735, INK), ("S1", "Power switch", "l", 0.82, INK), ("slider", "Power slider", "l", 0.93, INK),
 ]
@@ -117,7 +117,7 @@ axes = [fig.add_axes(r) for r in ([0.01, 0.515, 0.50, 0.44], [0.53, 0.515, 0.46,
 draw(axes[0], "worn", [
     ("Fpz", "Bias electrode, Fpz", "l", 0.20, REF), ("VEOG_U", "Eye electrodes\n(EOG)", "l", 0.42, AUX), ("EMG1_A", "Muscle electrodes\n(EMG)", "l", 0.72, AUX),
     ("cap_mid", "Stretch cap", "r", 0.03, INK), ("box", "Enclosure with\nboard and battery", "r", 0.14, INK), ("switch", "Power slider", "r", 0.27, INK), ("pad", "Foam pad", "r", 0.36, INK),
-    ("webbing", "Straps sewn to the cap", "r", 0.45, INK), ("nape", "Size strap", "r", 0.56, INK), ("aux_leads", "EOG and EMG leads go\nto a separate recorder", "r", 0.88, AUX)], (0.36, 0.48), 9.5,
+    ("webbing", "Straps sewn to the cap", "r", 0.45, INK), ("nape", "Size strap", "r", 0.56, INK), ("aux_leads", "EOG and EMG leads go\nto the same board", "r", 0.74, AUX)], (0.36, 0.48), 9.5,
     [("F7", "F7", 0.0, 0.085, EEG), ("FC5", "FC5", -0.085, -0.04, EEG), ("T7", "T7", 0.0, 0.085, EEG), ("CP5", "CP5", 0.06, 0.07, EEG)])
 draw(axes[1], "elevated", [("plugs", "Ten touch-proof plugs", "l", 0.12, INK), ("grommet", "10-line cable\nto the board", "l", 0.42, INK), ("lid", "Enclosure", "l", 0.95, INK)], (0.42, 0.08), 9.5,
      [(k, t.split(" (")[0] if k != "A2" else "Reference, A2", dx, dy, c) for k, t, dx, dy, c in TOP if k not in ("FC5", "CP5")])
@@ -126,7 +126,7 @@ draw(axes[3], "section", [
     ("cap", "Cap with gel hole", "l", -0.12, INK), ("spring", "Foam spring ring", "l", 0.08, INK), ("base", "Holder base", "l", 0.28, INK), ("clamp", "Clamp ring", "l", 0.46, INK), ("fabric", "Cap fabric", "l", 0.64, INK),
     ("lead", "Lead", "r", -0.10, EEG), ("carrier", "Carrier, moves\n1.5 mm up or down", "r", 0.17, INK), ("gel", "Gel", "r", 0.42, INK), ("cup", "10 mm cup\nelectrode", "r", 0.65, EEG), ("scalp", "Scalp", "r", 0.88, INK)], (0.30, 0.34), 9.5)
 TITLES = (("a", 0.015, 0.975, "Worn on the reference head"), ("b", 0.53, 0.975, "From above and behind"),
-          ("c", 0.015, 0.480, "Enclosure, exploded. The board is from the KiCad files; all other parts are proposed"), ("d", 0.53, 0.480, "Section of one electrode holder"))
+          ("c", 0.015, 0.480, "Enclosure with the earlier 62 × 47 mm board. The new 62 × 76 mm board does not fit yet"), ("d", 0.53, 0.480, "Section of one electrode holder"))
 for letter, x, yt, title in TITLES:
     fig.text(x, yt, letter, fontsize=14, weight="bold", color=INK, va="center")
     fig.text(x + 0.02, yt, title, fontsize=11, color=INK, va="center")

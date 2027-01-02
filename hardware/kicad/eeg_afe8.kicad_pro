@@ -87,6 +87,10 @@
         "pattern": "/Electrode inputs/BIAS_MID"
       },
       {
+        "netclass": "Electrode",
+        "pattern": "/EOG and EMG front end/ELEC_*"
+      },
+      {
         "netclass": "Battery",
         "pattern": "/Power/VBAT_IN"
       },

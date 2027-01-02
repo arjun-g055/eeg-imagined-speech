@@ -50,8 +50,9 @@ All in `figures/ml/`, with captions: `model_comparison`, `confusion`, `window_co
 ## 5. Hardware
 
 Ten electrode lines, each with ESD protection and 160 kilohm, into an ADS1299; an nRF52840 module sends data by Bluetooth;
-one removable cell supplies it; no USB and no charger. 62 x 47 mm, four layers. Calculated: 0.48 uVrms noise, 17.7 h
-run time. Priced parts cost about USD 152, of which USD 128 is the ADS1299; board, cable and assembly are not included.
+one removable cell supplies it; no USB and no charger. An ADS1299-4 records two EOG and two EMG pairs at the same time, for artifact
+monitoring only. 62 x 76 mm, four layers. Calculated: 0.48 uVrms noise, 12.4 h run time. Priced parts cost about USD 206, of which
+USD 180 is the two converters; board, cable and assembly are not included.
 Files: `hardware/kicad/`, `hardware/gerbers/`, `hardware/renders/`, `hardware/BOM.csv`, `hardware/fritzing/`.
 
 ## 6. Verification

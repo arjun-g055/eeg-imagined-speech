@@ -488,12 +488,13 @@ for k, name in enumerate(order):
     WEAR[f"{name}.hookup"] = (tube(start + hook_end[name][::-1], P["hookup_d"], 3.0).val(), "wire_dark")
 
 print("wires", flush=True)
-# leads of the validation electrodes, to a separate recorder that is not part of this design
+# leads of the validation electrodes: below the ear, up behind it, over the edge of the cap, to the lower side of the enclosure
+# shortcut: they stop at the wall, because the enclosure has no second opening yet; add one when it is redrawn for the larger board
 def on_face(x, y, z, h=1.6):
-    if z > -62:
+    if z > -62 and y > 15:
         q, n = scalp([np.array([x, y, z], float) - C])
         return q[0] + h * n[0]
-    d = unit([x, y + 20, 0])  # on the neck: rays towards a vertical axis
+    d = unit([x, y + 20, 0])  # on the neck and behind the ear: rays towards a vertical axis
     p, _, tri = head.ray.intersects_location([np.array([0, -20, z]) + 300 * d], [-d])
     j = np.argmax(p @ d)
     return p[j] + h * np.sign(head.face_normals[tri[j]] @ d) * head.face_normals[tri[j]]
@@ -508,25 +509,31 @@ def skin_path(points, h=1.6, step=9.0):
     return res + [on_face(*points[-1], h)]
 
 
-NECK_L, NECK_R = [(-62, 10, -84), (-58, 2, -112), (-62, -4, -140)], [(62, 10, -84), (58, 2, -112), (62, -4, -140)]
-FACE = {
-    "HEOG_L": [(-68, 58, -6), (-72, 42, -28), (-70, 28, -56)] + NECK_L, "HEOG_R": [(68, 58, -6), (72, 42, -28), (70, 28, -56)] + NECK_R,
-    "VEOG_U": [(-47, 84, 17), (-60, 72, 15), (-71, 54, 1), (-75, 40, -28), (-72, 24, -56)] + NECK_L, "VEOG_D": [(-46, 78, -26), (-60, 58, -38), (-68, 34, -60)] + NECK_L,
-    "EMG1_A": [(-42, 80, -52), (-58, 54, -60), (-65, 28, -74)] + NECK_L, "EMG1_B": [(-42, 74, -84), (-56, 46, -84), (-61, 22, -88)] + NECK_L,
+def to_enclosure(via, k, side):
+    """Lead on the skin through the way points, then lead k of the flat bundle (0 is nearest to the ear). side: -1 left, 1 right."""
+    at = lambda x, y, z: np.array([side * x, y, z])
+    skin = [at(62, 14, -58 - 1.6 * k), at(58, -10, -57 - 1.6 * k), at(50, -36, -50 - 1.6 * k), at(43 - 0.6 * k, -54, -38 - 1.4 * k)]
+    cap_ = [(at(40 - 0.9 * k, -68, -30 - 0.9 * k), 1.5), (at(37 - 1.1 * k, -77, -22 - 0.9 * k), 3.2), (at(33 - 1.4 * k, -84, -15 - 0.8 * k), 3.2), (at(28 - 1.6 * k, -90, -11 - 0.8 * k), 4.0)]
+    y = (Y0 + Y1) / 2 + side * (23 - 1.6 * k)
+    return skin_path([np.array(q, float) for q in via] + skin) + [on_cap(q, h) for q, h in cap_] + [to_head((X1 + W + d, y, 1.0)) for d in (7, 0)]
+
+
+FACE = {  # way points on the face, place in the bundle
+    "VEOG_U": ([(-47, 84, 17), (-60, 72, 15), (-71, 54, 1), (-75, 40, -28), (-71, 24, -50)], 0), "HEOG_L": ([(-68, 58, -6), (-72, 42, -28), (-70, 28, -53)], 1),
+    "VEOG_D": ([(-46, 78, -26), (-60, 58, -38), (-68, 34, -57)], 2), "EMG1_A": ([(-42, 80, -52), (-58, 54, -60), (-65, 28, -64)], 3),
+    "EMG1_B": ([(-42, 74, -84), (-56, 46, -80), (-62, 26, -70)], 4), "EMG2_A": ([(-38, 30, -112), (-50, 20, -90)], 5), "EMG2_B": ([(-37, 19, -112), (-50, 10, -90)], 6),
+    "HEOG_R": ([(68, 58, -6), (72, 42, -28), (70, 28, -53)], 0),
 }
-spread = {n: k for k, n in enumerate(["VEOG_U", "HEOG_L", "VEOG_D", "EMG1_A", "EMG1_B"])}
-for name, via in FACE.items():
+AUX = {}
+for name, (via, k) in FACE.items():
     p, n = np.array(EEG[name]["pos"]), unit(EEG[name]["normal"])
-    k = spread.get(name, 0)
-    via = [np.array(q, float) + ([0, (2 - k) * 1.9, 0] if q in NECK_L else 0) for q in via]
-    t = tangent(n, via[0] - p)
-    pts = [p + n * 1.7 + t * r for r in (4, 9)] + skin_path(via)
+    if name.startswith("EMG2"):
+        pts = [p + n * 1.7 + np.array(d) for d in ((-4, 0, 0), (-9, -2, 0.5), (-18, -6, 2.0))]
+    else:
+        pts = [p + n * h + tangent(n, np.array(via[0]) - p) * r for r, h in ((4, 1.8), (9, 2.0), (11, 1.9))]
+    pts += to_enclosure(via, k, np.sign(via[0][0]))
+    AUX[name] = smooth(pts)
     WEAR[f"{name}.lead"] = (tube(pts, P["hookup_d"]).val(), "lead_aux")
-for k, name in enumerate(("EMG2_A", "EMG2_B")):
-    p, n = np.array(EEG[name]["pos"]), unit(EEG[name]["normal"])
-    q = [p + n * 1.7 + np.array(d) for d in ((-4, 0, 0), (-9, -2, 0.5), (-18, -6, 2.0))]
-    via = [(-38, 30 - 8 * k, -112), (-48, 14 - 4 * k, -122), (-58, 4 - 2.5 * k, -140)]
-    WEAR[f"{name}.lead"] = (tube(q + [on_face(*w, 1.8) for w in via], P["hookup_d"]).val(), "lead_aux")
 
 # ---------------------------------------------------------------- export
 print("export", flush=True)
@@ -699,6 +706,23 @@ for w, pts in WIRES.items():
     if ins > -1.5:
         bad.append(f"{w} lead goes {ins:.1f} mm towards the skin")
 report["lead_gaps_mm"] = cross
+aux_gap = {}
+dense = {w: np.r_[[np.linspace(a, b, 8) for a, b in zip(pts[:-1], pts[1:])]].reshape(-1, 3) for w, pts in AUX.items()}
+worn_mesh = {"skin": head, **{k: trimesh.load(SCENE / f"wear.{k}.stl") for k in WEAR if k not in {f"{w}.lead" for w in AUX}}}
+for w, d in dense.items():  # EOG and EMG leads against the skin, all worn parts, the enclosure and each other
+    gaps = {k: np.linalg.norm(d[:, None] - q[None], axis=2).min() - P["hookup_d"] for k, q in dense.items() if k != w}
+    for k, m in worn_mesh.items():
+        near = d[((d > m.bounds[0] - 3) & (d < m.bounds[1] + 3)).all(1)]
+        if len(near) and k != f"{w}.cup":
+            gaps[k] = trimesh.proximity.closest_point(m, near)[1].min() - P["hookup_d"] / 2  # below 0 if the lead goes through the surface
+    q = (d - enc_origin) @ np.c_[ex, ey, out]  # in the frame of the enclosure; the lead ends at the lower wall
+    if ((q > [X0 - W, Y0 - W, Z_BASE]) & (q < [X1 + W - 0.01, Y1 + W, Z_TOP])).all(1).any():
+        bad.append(f"{w} lead goes into the enclosure")
+    k = min(gaps, key=gaps.get)
+    aux_gap[w] = {"skin": round(float(gaps["skin"]), 2), f"nearest: {k}": round(float(gaps[k]), 2)}
+    if gaps[k] < 0.05:
+        bad.append(f"{w} lead hits {k} ({gaps[k]:.2f} mm)")
+report["aux_lead_gaps_mm"] = aux_gap
 worn = {}
 big = {"enclosure": cq.Compound.makeCompound([ENC[k][0].val().located(enc_plane.location) for k in ("base", "lid")]), "saddle_pad": WEAR["saddle_pad"][0],
        "clip_left": WEAR["clip_left"][0], "clip_right": WEAR["clip_right"][0], "cap": WEAR["cap"][0]}

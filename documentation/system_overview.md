@@ -53,6 +53,9 @@ Ten electrode lines (eight channels, a reference and a bias) enter through ESD c
 converts them, and an nRF52840 module would send the samples by Bluetooth. One removable battery cell supplies
 everything. There is no USB port or charger on the board.
 
+Revision B adds eight lines on a second connector: two EOG pairs and two facial EMG pairs. An ADS1299-4 converts them at the same time as
+the EEG. They only monitor artifacts. The block diagram above shows revision A.
+
 - `hardware/kicad/` holds the authoritative circuit. `hardware_design.md` gives the reasons, calculations and open issues.
 - `hardware/fritzing/eeg_afe8_modules.fzz` shows the same circuit as six modules, for reading only. `check_modules.py`
   compares it with the KiCad netlist.
@@ -64,7 +67,7 @@ show that the circuit works or is safe.
 
 | Pipeline choice | Hardware consequence |
 |---|---|
-| The smallest electrode set in the planned ablation has 8 sites, chosen by position and not by score: F7, FC5, T7, CP5, Fz, Cz, FC6, CP6 | Eight channels, so one ADS1299 is enough. Channels 1 to 8 follow this order. |
+| The smallest electrode set in the planned ablation has 8 sites, chosen by position and not by score: F7, FC5, T7, CP5, Fz, Cz, FC6, CP6 | Eight EEG channels, so one ADS1299 is enough for the EEG. Channels 1 to 8 follow this order. |
 | Models use 0.5-40 Hz | The input filter must leave this band almost untouched and block interference far above it. |
 | Models use 128 samples/s | 250 samples/s is the lowest rate the ADS1299 offers and is above 128. Software must resample. |
 | EEG is a few microvolts | Calculated noise is 0.48 uVrms in 0.5-40 Hz, without the electrodes. |

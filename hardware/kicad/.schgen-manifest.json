@@ -1,7 +1,8 @@
 {
-  "eeg_afe8.kicad_sch": "013ecbf6ec4a81332fbff7ba92bcbc3f5ae10bef1651037898e63ba69a4b60f2",
-  "eeg_afe8_power.kicad_sch": "276a770a595a2f3ac41ce70b545829f902a271e14ad68e25af25a75d49c9553d",
-  "eeg_afe8_electrodes.kicad_sch": "5aee7f6e113a35d363e900fb4314dbc7091f75ed6ecd979535d2c608c1de7a73",
-  "eeg_afe8_adc.kicad_sch": "5cf439c7c37feb5623df321553ee0ab65829cc921bed95d6ba99c5cce141af09",
-  "eeg_afe8_mcu.kicad_sch": "c425460a790f735fe4a02a67efcf4dc19fc8bb97aeff44169859b88019a53d9f"
+  "eeg_afe8.kicad_sch": "31afa443e5d70ba9e4de4c15f6bfc6d5ce5f558312713bc3252637b5b892745a",
+  "eeg_afe8_power.kicad_sch": "25f82377ad5cd51d592e80cdf6fac8612b0366f3c9a1bb886b06afb359855439",
+  "eeg_afe8_electrodes.kicad_sch": "05b3a75e019255a4e719fcf18b35e4f46500cc46e010d934119ec98799476bd9",
+  "eeg_afe8_adc.kicad_sch": "096266f4cff7d99d13256196449a91d65121ee32378034154cc22d75b9115d26",
+  "eeg_afe8_mcu.kicad_sch": "06be40849aa1d0fc643ab0d973eb720d5848022460fd034dcb8a08fc65c99e94",
+  "eeg_afe8_aux.kicad_sch": "888837c742fdaeb037f0254be02629c621f72044c034bf84314b35e2559851cc"
 }

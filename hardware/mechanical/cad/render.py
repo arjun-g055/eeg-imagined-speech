@@ -134,7 +134,7 @@ if FIG in ("worn", "elevated"):
     E = json.loads((ROOT / "reference/electrodes.json").read_text())["electrodes"]
     anchors = {k: Vector(v["pos"]) + 9.5 * Vector(v["normal"]) * (1 if v["group"] in ("eeg", "bias") else 0.25) for k, v in E.items()}
     anchors |= {"A2": Vector((86, 0, -38)), "enclosure": ENC @ Vector((40, -11, 12)), "lid": ENC @ Vector((45, 30, 16)), "switch": ENC @ Vector((31, -12, 4)), "pad": ENC @ Vector((30, -7, -9)), "grommet": ENC @ Vector((-13, 32, 4)),
-                "cap_mid": Vector((-52, 10, 91)), "nape": Vector((-32, -75, -26)), "box": ENC @ Vector((-6, -11, 12)), "webbing": ENC @ Vector((48, -17, -6)), "aux_leads": Vector((-60, 4, -115))}
+                "cap_mid": Vector((-52, 10, 91)), "nape": Vector((-32, -75, -26)), "box": ENC @ Vector((-6, -11, 12)), "webbing": ENC @ Vector((48, -17, -6)), "aux_leads": Vector((-55, -30, -57))}
     clip = [o for o in scene.objects if o.name.startswith("wear.T7.plug")]
     anchors["plugs"] = sum((Vector(v) for v in clip[0].bound_box), Vector()) / 8
     if FIG == "worn":

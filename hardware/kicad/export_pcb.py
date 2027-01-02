@@ -89,7 +89,7 @@ def pictures():
     for i, (name, layers) in enumerate([(la.replace(".", "_"), la) for la in CU] + [
             ("silk_top", "F.SilkS,F.Mask"), ("silk_bottom", "B.SilkS,B.Mask"), ("assembly_top", "F.Fab,F.Courtyard")]):
         pdf = REN / f"{NAME}_{i + 1}_{name}.pdf"
-        run(CLI, "pcb", "export", "pdf", "--mode-single", "--scale", "3", "--layers", layers + ",Edge.Cuts", "-o", str(pdf), PCB)
+        run(CLI, "pcb", "export", "pdf", "--mode-single", "--scale", "2.5", "--layers", layers + ",Edge.Cuts", "-o", str(pdf), PCB)
         run("pdftoppm", "-r", "300", "-png", "-singlefile", str(pdf), str(pdf.with_suffix("")))
     names = {m for m in re.findall(r'\(model "\$\{KICAD10_3DMODEL_DIR\}/([^"]+)"', Path(PCB).read_text())}
     print("3D models named:", len(names), "missing:", sorted(n for n in names if not (MODELS / n).exists()

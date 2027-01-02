@@ -24,17 +24,19 @@ import autoroute_pcb  # noqa: E402
 import pcblib  # noqa: E402
 import routelib  # noqa: E402
 
-NAME, REV = "eeg_afe8", "A"
+NAME, REV = "eeg_afe8", "B"
 CLI = "/usr/local/bin/kicad-cli"
 PCB, PRO, DRU = (HERE / f"{NAME}.kicad_{e}" for e in ("pcb", "pro", "dru"))
 STAMP, TMP = HERE / f"{NAME}_pcb.sha256", HERE / "tmp_pcb"
 F, B, IN1, IN2 = pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu
-W, H, SX = 62.0, 47.0, 1.5
+W, H, SX = 62.0, 76.0, 1.5
 UX, UY = 27.5 + SX, 15.0  # ADC centre
+UY2 = 60.0  # second ADC (EOG, EMG): same x, same arrangement as U1
+EY = UY2 + 3.6  # its clamps and resistors, level with pins 9-16
 PX, PY = 38.5 + SX, 36.0  # LM27762 centre
 MX = 52.25 + SX  # radio module centre
 
-ELEC = ["/Electrode inputs/ELEC_*", "/Electrode inputs/BIAS_MID"]
+ELEC = ["/Electrode inputs/ELEC_*", "/Electrode inputs/BIAS_MID", "/EOG and EMG front end/ELEC_*"]
 BATT = ["/Power/VBAT_IN", "/Power/VBAT_F", "/Power/VBAT_P", "/Power/Q1_G", "+BATT", "/Power/CFLY_A", "/Power/CFLY_B",
         "/Power/VNEG_CP"]  # hardware_design.md section 8, rule 1
 AFE = "/ADS1299 analogue front end/"
@@ -42,6 +44,7 @@ PLANES = ["GND", "+2V5", "-2V5", "+3V0"]
 
 # electrode zone: J2 to the electrode side of R11-R21, on every layer
 EZONE = [(0.3, 6.0), (15.3, 6.0), (15.3, 7.0), (18.0, 7.0), (18.0, 8.6), (15.3, 8.6), (15.3, 23.9), (0.3, 23.9)]
+EZONE2 = [(0.3, EY - 9.0), (15.3, EY - 9.0), (15.3, EY + 6.6), (0.3, EY + 6.6)]
 ANT = [(MX + 4.0, 0), (W, 0), (W, 24.0), (MX + 4.0, 24.0)]  # Raytac 2.3: 3.8 mm strip, wider than the module
 
 
@@ -66,6 +69,18 @@ def placement():
     t["C36"], t["C31"] = (UX + 0.5, UY + 9.4, 270), (UX + 3.3, UY + 13.2, 270)
     t["C46"], t["C45"] = (UX + 7.6, UY - 4.9, 90), (UX + 9.2, UY - 4.9, 90)
     t["C8"], t["D5"] = (24.4 + SX, 29.5, 0), (24.4 + SX, 31.7, 0)
+    # EOG and EMG front end
+    for ref in [f"C{n}" for n in range(31, 48)]:
+        x, y, rot = t[ref]
+        t[f"C{int(ref[1:]) + 20}"] = (x, y + UY2 - UY, rot)
+    t |= {"U5": (UX, UY2, 0), "J4": (3.2, EY - 1.25, 270), "D6": (9.1 + SX, EY - 4.0, 0), "D7": (9.1 + SX, EY + 1.0, 0),
+          "C75": (28.1, UY2 + 13.6, 180), "D8": (23.6, UY2 + 14.3, 0), "R44": (35.9 + SX, UY2 - 1.25, 0), "R45": (39.0 + SX, 24.3, 0)}
+    for i in range(8):
+        t[f"R{51 + i}"] = (r, EY - 7.2 + 1.6 * i, 0)
+    for i in range(4):
+        t[f"C{71 + i}"] = (c, EY - 6.4 + 3.2 * i, 90)
+    for i in range(6):
+        t[f"R{38 + i}"] = (39.0 + SX, UY2 - 5.6 + 1.6 * i, 0)
     # digital pull resistors between the ADC and the module, in the ADC's pin order
     for i, ref in enumerate("R22 R27 R26 R25 R24 R36 R35 R30 R23 R29 R28 R37".split()):
         t[ref] = (39.0 + SX, 5.1 + 1.6 * i, 0)
@@ -79,8 +94,8 @@ def placement():
                                "R4": (4.3, 2.3, 0), "R5": (4.3, 3.9, 180), "C1": (-4.9, -0.1, 270)}.items():
         t[ref] = (PX + dx, PY + dy, rot)
     for ref, (x, y, rot) in {
-        "R7": (30.3, 33.5, 180), "R6": (30.3, 35.5, 180), "C7": (26.9, 35.5, 180), "S1": (28.5, 42.0, 0),
-        "Q1": (39.0, 44.1, 0), "F1": (43.5, 44.0, 180), "R1": (39.6, 40.7, 0), "J1": (50.0, 40.0, 0),
+        "R7": (30.3, 33.5, 180), "R6": (30.3, 35.5, 180), "C7": (26.9, 35.5, 180), "S1": (57.7, 54.0, 90),
+        "Q1": (39.0, 44.1, 0), "F1": (43.5, 44.0, 180), "R1": (39.6, 40.7, 0), "J1": (53.5, 46.0, 90),
         "U3": (49.5, 33.0, 0), "C9": (45.7, 32.05, 180), "C10": (53.5, 32.05, 0), "R8": (45.7, 34.0, 0),
         "R9": (45.7, 35.7, 180), "J3": (47.5, 26.6, 0), "R34": (55.0, 26.0, 0), "D4": (55.0, 28.2, 180),
         "TP1": (21.7, 39.4, 0), "TP2": (41.3, 29.9, 0), "TP3": (46.2, 41.5, 0), "TP4": (35.2, 41.2, 0),
@@ -197,30 +212,33 @@ class Copper(routelib.Router):
 def electrode_copper(c):
     """J2 -> clamp pads -> R11-R21, one layer, every line passing its clamp on the way."""
     def y(v):
-        return UY + v
+        return y0 + v
     dx = 9.1 + SX
-    for d, o, (l1, l2, l3, l4), rows in (
-            ("D1", -4.0, (1, 2, 3, 4), (("R21", 2), ("R18", 1), ("R17", 1), ("R16", 1))),
-            ("D2", 1.0, (5, 6, 7, 8), (("R15", 1), ("R14", 1), ("R13", 1), ("R12", 1))),
-            ("D3", 6.0, (9, 10, None, None), (("R11", 1), ("R19", 1), None, None))):
+    for d, like, j, y0, o, (l1, l2, l3, l4), rows in (
+            ("D1", "D1", "J2", UY, -4.0, (1, 2, 3, 4), (("R21", 2), ("R18", 1), ("R17", 1), ("R16", 1))),
+            ("D2", "D2", "J2", UY, 1.0, (5, 6, 7, 8), (("R15", 1), ("R14", 1), ("R13", 1), ("R12", 1))),
+            ("D3", "D3", "J2", UY, 6.0, (9, 10, None, None), (("R11", 1), ("R19", 1), None, None)),
+            ("D6", "D1", "J4", EY, -4.0, (1, 2, 3, 4), [(f"R{n}", 1) for n in range(51, 55)]),
+            ("D7", "D2", "J4", EY, 1.0, (5, 6, 7, 8), [(f"R{n}", 1) for n in range(55, 59)])):
         # line 1: pad 1, then over the top of the clamp
         r = rows[0]
-        ly, ty = c.P("J2", l1)[1], c.P(*r)[1]
-        c.wire(("J2", l1), [(dx - 1.8, ly), (dx - 0.84, y(o - 0.65))], w=0.2)
-        up = {"D1": y(o - 1.35), "D2": y(o - 1.8), "D3": y(o - 1.4)}[d]
-        run = abs(ty - up)
-        if d == "D1":
+        ly, ty = c.P(j, l1)[1], c.P(*r)[1]
+        c.wire((j, l1), [(dx - 1.8, ly), (dx - 0.84, y(o - 0.65))], w=0.2)
+        up = {"D1": y(o - 1.35), "D2": y(o - 1.8), "D3": y(o - 1.4)}[like]
+        up = round(up, 4)
+        run = round(abs(ty - up), 4)
+        if like == "D1":
             c.wire((d, 1), [(dx - 0.84, up), (dx - 0.84 + run, ty)], r)
         else:
             c.wire((d, 1), [(dx - 0.84, up + 0.3), (dx - 0.54, up), (dx + 1.6, up), (dx + 1.6 + run, ty)], r)
         # line 2: pad 2, then through the gap between the pad columns
         r = rows[1]
-        ly, ty = c.P("J2", l2)[1], c.P(*r)[1]
-        c.wire(("J2", l2), [(dx - 2.1, ly), (dx - 2.1 + abs(ly - y(o)), y(o))], (d, 2))
-        if d == "D3":
+        ly, ty = c.P(j, l2)[1], c.P(*r)[1]
+        c.wire((j, l2), [(dx - 2.1, ly), (dx - 2.1 + abs(ly - y(o)), y(o))], (d, 2))
+        if like == "D3":
             c.wire((d, 2), [(dx - 0.3, y(o)), (dx, y(o + 0.3)), (dx, y(o + 0.9)), (dx + 0.3, ty)], r)
         else:
-            out = y(o - 1.6) if d == "D1" else y(o - 1.35)
+            out = y(o - 1.6) if like == "D1" else y(o - 1.35)
             c.wire((d, 2), [(dx - 0.3, y(o)), (dx, y(o - 0.3)), (dx, out + 0.3), (dx + 0.3, out), (dx + 1.45, out),
                             (dx + 1.45 + abs(ty - out), ty)], r)
         c.wire((d, 3), [(dx - 2.1, y(o + 0.6))], w=0.35)
@@ -229,17 +247,17 @@ def electrode_copper(c):
             continue
         # line 3: under pad 3, up the gap to pad 5; line 4: pad 4 from below
         r = rows[2]
-        ly, ty = c.P("J2", l3)[1], c.P(*r)[1]
-        c.wire(("J2", l3), [(dx - 3.1, ly), (dx - 2.725, y(o + 1.25)), (dx - 0.4, y(o + 1.25)), (dx, y(o + 0.85)),
+        ly, ty = c.P(j, l3)[1], c.P(*r)[1]
+        c.wire((j, l3), [(dx - 3.1, ly), (dx - 2.725, y(o + 1.25)), (dx - 0.4, y(o + 1.25)), (dx, y(o + 0.85)),
                             (dx, y(o + 0.3)), (dx + 0.3, y(o))], (d, 5))
         c.wire((d, 5), [(dx + 1.6, y(o)), (dx + 1.6 + abs(ty - y(o)), ty)], r)
         r = rows[3]
-        ly, ty = c.P("J2", l4)[1], c.P(*r)[1]
-        c.wire(("J2", l4), [(dx + 0.84, ly)], (d, 4))
+        ly, ty = c.P(j, l4)[1], c.P(*r)[1]
+        c.wire((j, l4), [(dx + 0.84, ly)], (d, 4))
         c.track(c.net(*r), [(dx + 0.84, ly), (dx + 0.84 + abs(ty - ly), ty), c.P(*r)], 0.2)
     c.wire(("R21", 1), [], ("R20", 2))
-    for n in ("MP",):
-        c.drop("J2", n, 0.6, 0.5)
+    for j in ("J2", "J4"):
+        c.drop(j, "MP", 0.6, 0.5)
 
 
 def input_copper(c):
@@ -264,58 +282,102 @@ def input_copper(c):
     c.track(ref, [(bus, UY - 3.75), (bus, yb), (UX - 3.75, yb + 0.7), c.P("U1", 17)], 0.2)
 
 
-def adc_copper(c):
+def aux_input_copper(c):
+    """R51-R58 -> 220 pF across each pair -> U5 pins 9-16, one layer, no vias. Unused inputs, pins 1-8, go to AVDD."""
+    xe = UX - 6.75
+    for i in range(8):
+        r, cap, n = f"R{51 + i}", f"C{71 + i // 2}", 2 - i % 2
+        c.wire((r, 2), [], (cap, n))
+        (x0, y0), yp = c.P(cap, n), UY2 + 0.25 + 0.5 * i
+        assert c.net(cap, n) == c.net("U5", 9 + i)
+        c.track(c.net(cap, n), [(x0, y0), (xe - abs(yp - y0), y0), (xe, yp), (UX - 5.66, yp)], 0.15)
+    bar = UX - 6.7
+    for n in range(1, 9):
+        c.wire(("U5", n), [(bar, UY2 - 4.25 + 0.5 * n)])
+    c.track("+2V5", [(bar, UY2 - 3.75), (bar, UY2 - 0.25)], 0.25)
+    for dy in (-3.4, -2.4):
+        c.track("+2V5", [(bar, UY2 + dy), (UX - 7.4, UY2 + dy)], 0.25)
+        c.via("+2V5", (UX - 7.4, UY2 + dy), 0.5, 0.3)
+
+
+def negative_link(c):
+    """-2V5 from the pour at C8 to U5, on the bottom layer. In1 stays one unbroken ground plane."""
+    x, spots = UX - 3.4, []
+    for px, py in ((UX - 6.2 + 0.2 * i, UY + 14.0 + 0.2 * k) for k in range(18) for i in range(30)):
+        if c.free(px, py, 0.3, "-2V5", clr=0.2) and all((px - a) ** 2 + (py - b) ** 2 > 0.8 for a, b in spots):
+            c.via("-2V5", (px, py), 0.6, 0.3)
+            spots.append((px, py))
+            if len(spots) == 2:
+                break
+    assert len(spots) == 2
+    c.track("-2V5", [spots[0], spots[1]], 0.6, B)
+    px, py = spots[1]
+    c.track("-2V5", [(px, py), (24.7, py + abs(px - 24.7)), (24.7, UY2 - 10.0), (x, UY2 - 10.0 + x - 24.7), (x, UY2 + 2.0),
+                     (24.2, UY2 + 2.0 + x - 24.2), (24.2, UY2 + 12.6)], 0.6, B)
+    for p in ((x, UY2 - 2.0), (x, UY2 + 2.0), (24.2, UY2 + 12.6)):
+        c.via("-2V5", p, 0.6, 0.3)
+
+
+def adc_copper(c, u="U1", uy=UY, k=0):
     """Supply, reference and bias capacitors: pin to capacitor on the top layer without a via."""
     def go(pin, pts, end=None, w=0.2, s=1):
         """pts are (x, depth) from the ADC centre; s=-1 is the top pin row."""
-        c.wire(("U1", pin), [(UX + x, UY + s * d) for x, d in pts], end, w)
+        c.wire((u, pin), [(UX + x, uy + s * d) for x, d in pts], end, w)
+    def cap(n):
+        return f"C{n + k}"
     far_b, far_t = 9.96, 10.31
-    go(19, [(-2.75, 6.45), (-3.15, 6.85), (-5.7, 6.85), (-6.1, 7.25)], ("C44", 1))
+    go(19, [(-2.75, 6.45), (-3.15, 6.85), (-5.7, 6.85), (-6.1, 7.25)], (cap(44), 1))
     go(20, [(-2.25, 6.45), (-3.15, 7.35), (-4.95, 7.35), (-5.3, 7.7), (-5.3, far_b)])
-    go(21, [], ("U1", 22), 0.3)
-    go(21, [(-1.75, 6.55), (-2.8, 7.6)], ("C43", 1))
-    c.wire(("C43", 1), [], ("C42", 1), 0.4)
-    c.via("+2V5", (UX - 3.7, c.P("C43", 1)[1]), 0.5, 0.3)
+    go(21, [], (u, 22), 0.3)
+    go(21, [(-1.75, 6.55), (-2.8, 7.6)], (cap(43), 1))
+    c.wire((cap(43), 1), [], (cap(42), 1), 0.4)
+    c.via("+2V5", (UX - 3.7, c.P(cap(43), 1)[1]), 0.5, 0.3)
     go(23, [(-0.75, 6.45), (-2.1, 7.8), (-2.1, far_b)])
-    go(24, [(-0.25, 6.55), (-1.2, 7.5)], ("C37", 1))
-    c.wire(("C37", 1), [(UX + 0.5, c.P("C37", 1)[1])], w=0.4)
+    go(24, [(-0.25, 6.55), (-1.2, 7.5)], (cap(37), 1))
+    c.wire((cap(37), 1), [(UX + 0.5, c.P(cap(37), 1)[1])], w=0.4)
     go(25, [(0.25, 6.55), (1.56, 7.86), (1.56, far_b)])
-    go(26, [(0.75, 6.45), (2.3, 8.0)], ("C35", 1))
-    go(28, [(1.75, 6.45), (3.3, 8.0)], ("C31", 1))
-    go(30, [(2.75, 6.5), (4.1, 7.85)], ("C32", 1))
+    go(26, [(0.75, 6.45), (2.3, 8.0)], (cap(35), 1))
+    go(28, [(1.75, 6.45), (3.3, 8.0)], (cap(31), 1))
+    go(30, [(2.75, 6.5), (4.1, 7.85)], (cap(32), 1))
     go(32, [(3.75, 6.45), (5.0, 7.7), (5.0, far_b)])
     # top row
     t = -1
-    go(59, [(-1.25, 6.45), (-2.45, 7.65)], ("C40", 1), s=t)
-    go(58, [], ("U1", 57), 0.3)
+    go(59, [(-1.25, 6.45), (-2.45, 7.65)], (cap(40), 1), s=t)
+    go(58, [], (u, 57), 0.3)
     go(58, [(-0.75, 6.55), (-1.8, 7.6), (-1.8, far_t)], s=t)
-    go(56, [(0.25, 6.5), (-0.9, 7.65)], ("C41", 1), s=t)
-    go(55, [(0.75, 6.6), (0.6, 6.75)], ("C34", 1), s=t)
-    c.wire(("C34", 1), [], ("C33", 1), 0.4)
-    go(54, [(1.25, 6.45), (2.6, 7.8), (3.3, 7.8)], ("C39", 1), s=t)
-    c.wire(("C39", 1), [], ("C38", 1), 0.4)
-    c.via("+2V5", (UX + 4.6, c.P("C39", 1)[1]), 0.5, 0.3)
+    go(56, [(0.25, 6.5), (-0.9, 7.65)], (cap(41), 1), s=t)
+    go(55, [(0.75, 6.6), (0.6, 6.75)], (cap(34), 1), s=t)
+    c.wire((cap(34), 1), [], (cap(33), 1), 0.4)
+    go(54, [(1.25, 6.45), (2.6, 7.8), (3.3, 7.8)], (cap(39), 1), s=t)
+    c.wire((cap(39), 1), [], (cap(38), 1), 0.4)
+    c.via("+2V5", (UX + 4.6, c.P(cap(39), 1)[1]), 0.5, 0.3)
     go(53, [(1.75, 6.45), (2.75, 7.45), (5.8, 7.45), (6.2, 7.85), (6.2, far_t)], s=t)
-    go(50, [(3.25, 6.45), (3.9, 7.1), (6.3, 7.1), (7.0, 7.8)], ("C47", 1), s=t)
-    go(49, [(3.75, 6.45), (4.05, 6.75), (7.6, 6.75)], ("C46", 2), s=t)
-    c.track("GND", [(UX + 7.4, UY - 6.75), (UX + 7.8, UY - 7.15), (UX + 7.8, UY - far_t), c.P("C47", 2)], 0.2)
-    c.wire(("C46", 2), [], ("C45", 2), 0.4)
-    go(48, [(7.6, -3.75)], ("C46", 1), 0.25)
-    c.wire(("C46", 1), [], ("C45", 1), 0.4)
-    # bias amplifier
+    go(50, [(3.25, 6.45), (3.9, 7.1), (6.3, 7.1), (7.0, 7.8)], (cap(47), 1), s=t)
+    go(49, [(3.75, 6.45), (4.05, 6.75), (7.6, 6.75)], (cap(46), 2), s=t)
+    c.track("GND", [(UX + 7.4, uy - 6.75), (UX + 7.8, uy - 7.15), (UX + 7.8, uy - far_t), c.P(cap(47), 2)], 0.2)
+    c.wire((cap(46), 2), [], (cap(45), 2), 0.4)
+    go(48, [(7.6, -3.75)], (cap(46), 1), 0.25)
+    c.wire((cap(46), 1), [], (cap(45), 1), 0.4)
+    # bias amplifier: unused on U5
+    if u == "U1":
+        bias_copper(c, go, far_t)
+    # AVDD pin 56, supplied through the plane beside its capacitor
+    for pin, x, s, net in ((56, 0.25, -1, "+2V5"), (60, -1.75, -1, "GND" if u == "U1" else "-2V5"), (31, 3.25, 1, "GND"), (51, 2.75, -1, "GND"),
+                           (19, -2.75, 1, "+2V5")):
+        c.wire((u, pin), [(UX + x, uy + s * 4.25)])
+        if net != "-2V5":  # the top-layer pour under the chip takes it
+            c.via(net, (UX + x, uy + s * 4.25), 0.5, 0.3)
+    c.track("GND", [(UX + 2.75, uy - 4.25), (UX + 3.75, uy - 4.25), c.P(u, 49)], 0.2)  # C47 return, pins 49 and 51
+
+
+def bias_copper(c, go, far_t):
     go(63, [], ("U1", 62), 0.2)
-    go(63, [(-3.25, 6.45), (-3.55, 6.75), (-6.7, 6.75), (-7.0, 7.05), (-7.0, far_t)], ("R10", 2), s=t)
+    go(63, [(-3.25, 6.45), (-3.55, 6.75), (-6.7, 6.75), (-7.0, 7.05), (-7.0, far_t)], ("R10", 2), s=-1)
     c.wire(("R10", 2), [], ("C12", 2))
-    go(61, [(-2.25, 6.45), (-3.1, 7.3), (-4.2, 7.3), (-4.6, 7.7)], ("C12", 1), s=t)
+    go(61, [(-2.25, 6.45), (-3.1, 7.3), (-4.2, 7.3), (-4.6, 7.7)], ("C12", 1), s=-1)
     c.wire(("C12", 1), [], ("R10", 1))
     c.wire(("R20", 1), [(UX - 7.0, UY - 7.2)])
     c.wire(("TP10", 1), [(UX - 7.6, 4.6), (UX - 7.0, 5.2)])
-    # AVDD pin 56, supplied through the plane beside its capacitor
-    for pin, x, s, net in ((56, 0.25, -1, "+2V5"), (60, -1.75, -1, "GND"), (31, 3.25, 1, "GND"), (51, 2.75, -1, "GND"),
-                           (19, -2.75, 1, "+2V5")):
-        c.wire(("U1", pin), [(UX + x, UY + s * 4.25)])
-        c.via(net, (UX + x, UY + s * 4.25), 0.5, 0.3)
-    c.track("GND", [(UX + 2.75, UY - 4.25), (UX + 3.75, UY - 4.25), c.P("U1", 49)], 0.2)  # C47 return, pins 49 and 51
 
 
 def pump_copper(c):
@@ -350,16 +412,26 @@ def zones(c):
     def around(pts):
         return [(UX + x, UY + y) for x, y in pts]
     c.zone("GND", IN1, "GND_PLANE", clearance=0.2, solid=False)
-    c.zone("GND", IN2, "GND_IN2", [(0, 0), (57.6, 0), (57.6, 3.0), (21.0, 3.0), (21.0, 38.2), (35.0, 38.2), (35.0, 34.8), (W, 34.8),
+    c.zone("GND", IN2, "GND_IN2", [(0, 0), (57.6, 0), (57.6, 3.0), (21.0, 3.0), (21.0, H - 2.8), (35.0, H - 2.8), (35.0, H - 4.8), (W, H - 4.8),
                                   (W, H), (0, H)], clearance=0.2)
-    c.zone("+2V5", IN2, "P2V5", [(21.2, 3.2), (34.8, 3.2), (34.8, 38.0), (21.2, 38.0)], priority=2)
-    c.zone("+3V0", IN2, "P3V0", [(35.2, 3.2), (57.6, 3.2), (57.6, 24.3), (60.6, 24.3), (60.6, 34.6), (35.2, 34.6)], priority=2)
+    c.zone("GND", IN2, "GND_IN2_PUMP", [(35.0, 34.8), (57.3, 34.8), (57.3, 49.3), (35.0, 49.3)], clearance=0.2)
+    c.zone("+2V5", IN2, "P2V5", [(21.2, 3.2), (34.8, 3.2), (34.8, H - 3), (21.2, H - 3)], priority=2)
+    c.zone("+3V0", IN2, "P3V0", [(35.2, 3.2), (57.6, 3.2), (57.6, 24.3), (60.6, 24.3), (60.6, H - 5), (35.2, H - 5), (35.2, 49.5),
+                                 (57.5, 49.5), (57.5, 34.6), (35.2, 34.6)], priority=2)
     c.zone("GND", F, "GND_TOP", clearance=0.2)
     c.zone("GND", B, "GND_BOTTOM", clearance=0.2)
     c.zone("-2V5", F, "N2V5_ADC", around([(-3.95, -5.1), (3.95, -5.1), (3.95, 5.1), (-3.95, 5.1)]), 3, 0.2, True)
     c.zone("-2V5", F, "N2V5_TOP", around([(-3.1, -10.9), (6.4, -10.9), (6.4, -9.8), (-3.1, -9.8)]), 3, 0.2, True)
     c.zone("-2V5", F, "N2V5_FEED", around([(-6.6, 9.45), (5.4, 9.45), (5.4, 16.9), (3.2, 17.9), (3.2, 18.9), (1.6, 18.9),
                                            (1.0, 18.4), (-1.6, 18.4), (-2.2, 17.8), (-6.6, 17.8)]), 3, 0.2, True)
+
+
+def zones2(c):
+    def around(pts):
+        return [(UX + x, UY2 + y) for x, y in pts]
+    c.zone("-2V5", F, "N2V5_ADC2", around([(-3.95, -5.1), (3.95, -5.1), (3.95, 5.1), (-3.95, 5.1)]), 3, 0.2, True)
+    c.zone("-2V5", F, "N2V5_TOP2", around([(-3.1, -10.9), (6.4, -10.9), (6.4, -9.8), (-3.1, -9.8)]), 3, 0.2, True)
+    c.zone("-2V5", F, "N2V5_FEED2", around([(-6.6, 9.45), (5.4, 9.45), (5.4, 15.4), (-6.6, 15.4)]), 3, 0.2, True)
 
 
 def rule_area(c, name, pts, layers, tracks=False, vias=False, pour=False):
@@ -384,11 +456,16 @@ def rule_areas(c):
     # a 2 mm ring round the zone. It must not touch the zone, or DRC counts the ring itself as a foreign item in it.
     rule_area(c, "ELECTRODE_GUARD", [(0.1, 4.0), (20.0, 4.0), (20.0, 10.6), (17.3, 10.6), (17.3, 25.9), (0.1, 25.9), (0.1, 24.0),
                                      (15.4, 24.0), (15.4, 8.7), (18.1, 8.7), (18.1, 6.9), (15.4, 6.9), (15.4, 5.9), (0.1, 5.9)], cu)
+    rule_area(c, "ELECTRODE_ZONE", EZONE2, cu)
+    rule_area(c, "ELECTRODE_GUARD", [(0.1, EY - 11.0), (17.3, EY - 11.0), (17.3, EY + 8.6), (0.1, EY + 8.6), (0.1, EY + 6.7),
+                                     (15.4, EY + 6.7), (15.4, EY - 9.1), (0.1, EY - 9.1)], cu)
     rule_area(c, "ANTENNA_NO_COPPER", ANT, cu, True, True, True)
     top = pcbnew.LSET()
     top.AddLayer(F)
     # no ground pour between the 160k inputs: less surface leakage and stray capacitance
     rule_area(c, "INPUTS_NO_POUR", [(16.4, 8.8), (24.9, 8.8), (24.9, 21.5), (16.4, 21.5)], top, pour=True)
+    rule_area(c, "INPUTS2_NO_POUR", [(16.4, UY2 - 4.6), (24.9, UY2 - 4.6), (24.9, UY2 + 6.5), (21.5, UY2 + 6.5), (21.5, UY2 + 8.6),
+                                     (16.4, UY2 + 8.6)], top, pour=True)
 
 
 def legend(b):
@@ -397,19 +474,26 @@ def legend(b):
     for i, n in enumerate(names):
         t(n, 6.15, UY - 5.625 + 1.25 * i, 0.8, 0.15, justify="left")
     t("ELECTRODES", 4.6, 24.6, 0.8, 0.15)
+    for i, n in enumerate(("M2-", "M2+", "M1-", "M1+", "V-", "V+", "H-", "H+")):
+        t(n, 6.15, EY - 5.625 + 1.25 * i, 0.8, 0.15, justify="left")
+        t(("EMG2-", "EMG2+", "EMG1-", "EMG1+", "VEOG-", "VEOG+", "HEOG-", "HEOG+")[i], 6.4, EY - 5.625 + 1.25 * i, 0.8, 0.15,
+          layer="B.SilkS", justify="right")
+    t("EOG + EMG", 4.6, EY + 7.3, 0.8, 0.15)
+    t("J4: ARTIFACT MONITORING ONLY", 50.5, 66.0, 0.8, 0.15)
+    t("NOT A DECODER INPUT", 50.5, 67.5, 0.8, 0.15)
     for i, s in enumerate(("Research prototype.", "Not a medical device.", "Not evaluated for", "safety on people.")):
         t(s, 1.4, 30.6 + 1.6 * i, 1.0, 0.15, justify="left")
     for i, s in enumerate(("BATTERY ONLY -", "remove battery", "to charge")):
         t(s, 6.0, 41.4 + 1.6 * i, 1.0, 0.15, justify="left")
     t(f"{NAME}  rev {REV}", 12.5, 1.6, 1.2, 0.18)
-    t("+", 51.5, 37.7, 1.2, 0.2)
-    t("-", 53.5, 37.7, 1.2, 0.2)
-    t("J1 BATT 1S", 54.2, 36.3, 0.8, 0.15)
+    t("+", 52.4, 46.0, 1.2, 0.2)
+    t("-", 52.4, 44.0, 1.2, 0.2)
+    t("J1 BATT 1S", 57.2, 40.6, 0.8, 0.15)
     t("SWD: BENCH ONLY -", 51.6, 21.4, 0.8, 0.15)
     t("NOT WHILE WORN", 51.6, 22.5, 0.8, 0.15)
     t("K", 59.0, 28.2, 0.8, 0.15)
     t("+", 29.9, 26.6, 1.0, 0.15)
-    t("S1 POWER", 30.0, 46.25, 0.8, 0.15)
+    t("S1 POWER", 54.0, 54.0, 0.8, 0.15, angle=90)
     for ref, (x, y, rot) in LABELS.items():
         t(b.fps[ref].GetValue(), x, y, 0.8, 0.15, angle=rot)
     for ref, fp in b.fps.items():
@@ -446,6 +530,11 @@ REFS = {"J2": (3.2, 5.5), "D1": (10.6, 8.7), "D2": (10.6, 13.7), "D3": (10.6, 18
 REFS |= {f"C{28 - i}": (21.0, UY - 5.6 + 1.6 * i) for i in range(8)}
 REFS |= {r: (placement()[r][0], 2.65, 90) for r in ("R10", "C12", "C40", "C41", "C34", "C33", "C39", "C38", "C47")}
 REFS |= {r: (placement()[r][0], 26.95, 90) for r in ("C44", "C42", "C43", "C37")}
+REFS |= {r: (placement()[r][0], UY2 - 11.92, 90) for r in ("C60", "C61", "C54", "C53", "C59", "C58", "C67")}
+REFS |= {r: (placement()[r][0], UY2 + 11.95, 90) for r in ("C64", "C62")}
+REFS |= {f"R{n}": (43.7, placement()[f"R{n}"][1]) for n in (38, 39, 40, 41, 42, 43, 45)}
+REFS |= {"J4": (3.2, EY - 9.2), "D6": (10.6, EY - 6.3), "D7": (10.6, EY - 1.3), "U5": (22.8, UY2 - 6.8), "R44": (37.4, UY2 + 0.2),
+         "C52": (34.7, UY2 + 9.2, 90), "C51": (34.7, UY2 + 13.2, 90)}
 
 
 def autoroute(c):
@@ -496,13 +585,15 @@ def autoroute(c):
         if len({i["comp"] for i in its}) > 1:
             xs, ys = [i["g"][0] for i in its], [i["g"][1] for i in its]
             todo.append((max(xs) - min(xs) + max(ys) - min(ys), net))
-    analog = ("VREFP", "CLKSEL")
+    analog = ("VREFP", "CLKSEL", "VREFP_B", "CLKSEL_B")
 
     def blocked(net):
         out = [((MX + 3.85, 0, W, 24.2), (0, 1)), ((MX + 2.7, UY - 2.4, MX + 4, UY - 0.6), (0,)), ((0, 0, 17.4, 26.0), (0, 1)),
-               ((UX - 8, UY + 9, UX + 5.6, 33.5), (0,))]  # last: the -2V5 pour stays whole
+               ((UX - 8, UY + 9, UX + 5.6, 33.5), (0,)),
+               ((0, EY - 11.2, 17.4, EY + 8.8), (0, 1)), ((UX - 8, UY2 + 9, UX + 5.6, UY2 + 15.7), (0,))]  # the -2V5 pours stay whole
         if not net.endswith(analog):  # digital and power tracks stay out from under the inputs and the ADC
             out.append(((17.4, 0, UX + 3.6, UY + 10.8), (0, 1)))
+            out.append(((17.4, UY2 - 11.2, UX + 3.6, UY2 + 10.8), (0, 1)))
         return out
 
     def width(net):
@@ -515,9 +606,16 @@ def autoroute(c):
     grid = autoroute_pcb.Grid(W, H, items, width, blocked, lambda net: 0.2 if power(net) else 0.15)
     routed, left = grid.run([n for _, n in sorted(todo)])
     for net, its in routed.items():
+        done = []
         for i in its:
             x0, y0, x1, y1, w = i["g"]
             if i.get("via"):
+                near = next((v for v in done if (v[0] - x0) ** 2 + (v[1] - y0) ** 2 < 0.57 ** 2), None)
+                if near:  # two paths of one net changed layer at almost the same place: share one hole
+                    for la in (F, B):
+                        c.track(net, [near, (x0, y0)], 0.2, la)
+                    continue
+                done.append((x0, y0))
                 c.via(net, (x0, y0), 0.5, 0.3)
             else:
                 c.track(net, [(x0, y0), (x1, y1)], w, (F, B)[i["layers"][0]])
@@ -540,7 +638,8 @@ def stitch(c):
     print("stitching vias:", n)
 
 
-NO_STITCH = [(16.4, 8.8, 24.9, 21.5), (21.4, 3.4, 36, 5.6), (22, 24, 36, 34), (UX - 5, UY - 5, UX + 5, UY + 5)]
+NO_STITCH = [(16.4, 8.8, 24.9, 21.5), (21.4, 3.4, 36, 5.6), (22, 24, 36, 34), (UX - 5, UY - 5, UX + 5, UY + 5),
+             (16.4, UY2 - 4.6, 24.9, UY2 + 8.6), (21.4, UY2 - 11.6, 36, UY2 - 9.4), (22, UY2 + 9, 36, UY2 + 16), (UX - 5, UY2 - 5, UX + 5, UY2 + 5)]
 
 
 def stamp_ok():
@@ -566,7 +665,7 @@ def main():
     for ref, v in placement().items():
         b.place(ref, *v)
     assert set(b._placed) == set(b.fps), set(b.fps) ^ set(b._placed)
-    for x, y in ((3, 3), (54, 3), (3, H - 3), (W - 3, H - 3)):
+    for x, y in ((3, 3), (54, 3), (3, 44), (3, H - 3), (W - 3, H - 3)):
         b.hole(x, y, 2.2)
     b.link_schematic()
     b.fps["U4"].SetField("LCSC", "")  # the symbol has this field, empty; pcblib skips it
@@ -578,17 +677,22 @@ def main():
     electrode_copper(c)
     input_copper(c)
     adc_copper(c)
+    aux_input_copper(c)
+    adc_copper(c, "U5", UY2, 20)
     pump_copper(c)
+    negative_link(c)
     rule_areas(c)
     zones(c)
+    zones2(c)
     # every other plane pad gets its own via
     scripted = {("U2", str(n)) for n in (1, 4, 13)} | {("U1", str(n)) for n in (19, 21, 22, 31, 49, 50, 51, 54, 56, 59, 60)}
     scripted |= {(r, "1") for r in ("C34", "C33", "C41", "C43", "C42", "C39", "C38")} | {("C46", "1"), ("U1", "48")}
-    big = {"C1", "C2", "C4", "C5", "C6", "C7", "C8", "C10", "D5"}
+    scripted |= {("U5" if r == "U1" else f"C{int(r[1:]) + 20}", n) for r, n in scripted if r != "U2"} | {("U5", str(n)) for n in range(1, 9)}
+    big = {"C1", "C2", "C4", "C5", "C6", "C7", "C8", "C10", "D5", "C75", "D8"}
     for f in sorted(c.board.GetFootprints(), key=lambda f: f.GetReference()):
         for n in sorted({p.GetNumber() for p in f.Pads()}):
             if n and (f.GetReference(), n) not in scripted and c.net(f.GetReference(), n) in ("GND", "+2V5", "+3V0"):
-                if f.GetReference() in ("D1", "D2", "D3") or (f.GetReference(), n) in (("J2", "MP"), ("J1", "2")):
+                if f.GetReference() in ("D1", "D2", "D3", "D6", "D7") or (f.GetReference(), n) in (("J2", "MP"), ("J4", "MP"), ("J1", "2")):
                     continue
                 c.drop(f.GetReference(), n, count=2 if f.GetReference() in big else 1)
     autoroute(c)

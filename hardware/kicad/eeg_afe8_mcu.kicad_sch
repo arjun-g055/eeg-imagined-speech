@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Microcontroller and radio")
-		(date "2026-12-30")
-		(rev "A")
+		(date "2027-01-01")
+		(rev "B")
 		(company "eeg_afe8")
 		(comment 1 "Research prototype. Not a medical device. Not evaluated for safety on people.")
 	)
@@ -2756,10 +2756,6 @@
 		(uuid "32de1937-bb06-59db-9058-9f77d4036956")
 	)
 	(no_connect
-		(at 105.41 81.28)
-		(uuid "39b0f05e-0cd5-5973-8829-301d3d0044b8")
-	)
-	(no_connect
 		(at 64.77 66.04)
 		(uuid "3a58c106-73a5-5697-baf5-5c320ac10ac3")
 	)
@@ -2778,10 +2774,6 @@
 	(no_connect
 		(at 48.26 204.47)
 		(uuid "44282e7f-9709-5fe4-9b06-66b3d63dd935")
-	)
-	(no_connect
-		(at 105.41 76.2)
-		(uuid "46685dbe-5999-526c-a669-7e159320b280")
 	)
 	(no_connect
 		(at 64.77 58.42)
@@ -3097,6 +3089,16 @@
 	)
 	(wire
 		(pts
+			(xy 105.41 81.28) (xy 110.49 81.28)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "56a2c61e-560a-5f50-b0f6-12850b76d5d7")
+	)
+	(wire
+		(pts
 			(xy 300.99 63.5) (xy 300.99 66.04)
 		)
 		(stroke
@@ -3244,6 +3246,16 @@
 			(type solid)
 		)
 		(uuid "99bf3c7e-c7b8-574a-a664-a7709dfc1040")
+	)
+	(wire
+		(pts
+			(xy 105.41 76.2) (xy 110.49 76.2)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "a4b196c1-443b-549a-a724-af932e818f6e")
 	)
 	(wire
 		(pts
@@ -3547,6 +3559,17 @@
 		)
 		(uuid "0fb622ef-fe88-5546-a5a8-54a75dcda6c9")
 	)
+	(hierarchical_label "nCS2"
+		(shape output)
+		(at 110.49 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "379070cb-7c69-5001-8742-7e1319839508")
+	)
 	(hierarchical_label "SPI_MISO"
 		(shape input)
 		(at 119.38 109.22 0)
@@ -3568,6 +3591,17 @@
 			(justify left)
 		)
 		(uuid "67baea7a-b278-5f12-a1c5-dd0fb3227a49")
+	)
+	(hierarchical_label "nDRDY2"
+		(shape input)
+		(at 110.49 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "79e784c0-b13a-57d1-a58e-f5fc082c4a17")
 	)
 	(hierarchical_label "nPWDN"
 		(shape output)
@@ -3738,7 +3772,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2e0a34b1-0226-574f-85c3-f2358f436828")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR092"
 			(at 175.26 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3790,12 +3824,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "39170902-0292-555e-a632-071dbe4a2b25")
+			(uuid "4ad6e894-2179-5b33-9290-0275da6a499c")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/0838bacf-6c2b-5d7b-83ca-68f182028047"
-					(reference "#PWR066")
+					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -3812,7 +3846,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3812d7e4-8401-5ae0-b9b1-b834f1bbbeda")
-		(property "Reference" "#PWR065"
+		(property "Reference" "#PWR091"
 			(at 97.79 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3864,12 +3898,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e83022c0-9f3e-5ff0-92aa-5d892bdf5655")
+			(uuid "94ed918d-6217-58a5-9d27-925e47c14826")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/0838bacf-6c2b-5d7b-83ca-68f182028047"
-					(reference "#PWR065")
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -4024,7 +4058,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "520c3b0a-f5b6-5688-a9f9-2babe879e45a")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR090"
 			(at 82.55 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -4076,12 +4110,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "976edebd-9ed8-59df-bca8-5386cc1c78df")
+			(uuid "73d0614b-20e6-59dd-8604-997043807e64")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/0838bacf-6c2b-5d7b-83ca-68f182028047"
-					(reference "#PWR064")
+					(reference "#PWR090")
 					(unit 1)
 				)
 			)
@@ -4436,7 +4470,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6e3a6e60-ca13-5c3a-8238-618dd5847282")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR089"
 			(at 85.09 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -4488,12 +4522,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "14c53ac7-c26f-58d9-9bb7-f9e9eac83aa8")
+			(uuid "e84b2284-6d09-5bc6-875d-fb5c2f79c2c6")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/0838bacf-6c2b-5d7b-83ca-68f182028047"
-					(reference "#PWR063")
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -4510,7 +4544,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "706a436f-fc30-59f8-bbbc-f68716736369")
-		(property "Reference" "#PWR073"
+		(property "Reference" "#PWR099"
 			(at 58.42 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -4562,12 +4596,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "025cce0e-1643-51ff-9aa0-3cbf77519246")
+			(uuid "cb8938ee-9c39-5751-8e51-2fdccf4f0b3e")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/0838bacf-6c2b-5d7b-83ca-68f182028047"
-					(reference "#PWR073")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
@@ -4584,7 +4618,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "73f3f64e-6d17-571a-bf92-c493c896065b")
-		(property "Reference" "#PWR072"
+		(property "Reference" "#PWR098"
 			(at 58.42 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -4636,12 +4670,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "12c97d41-1717-523e-bc96-22fd6e007011")
+			(uuid "64c3098c-44da-5fdf-a777-0dd1478ef365")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/0838bacf-6c2b-5d7b-83ca-68f182028047"
-					(reference "#PWR072")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -5061,7 +5095,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "850a276c-0ae2-5222-99d9-4b962d37907b")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR093"
 			(at 175.26 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -5113,12 +5147,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bafd9462-893e-5f26-94f4-7d1a49a9b67d")
+			(uuid "9590d339-27c5-5915-a6d2-27c011828c23")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/0838bacf-6c2b-5d7b-83ca-68f182028047"
-					(reference "#PWR067")
+					(reference "#PWR093")
 					(unit 1)
 				)
 			)
@@ -5135,7 +5169,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8e5a4f94-c8de-508f-a956-69a40fcbe751")
-		(property "Reference" "#PWR071"
+		(property "Reference" "#PWR097"
 			(at 375.92 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -5187,12 +5221,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4118dd02-16a5-5888-84dd-1468a08e6143")
+			(uuid "5cdec345-e559-5c16-af39-f58a27f472b9")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/0838bacf-6c2b-5d7b-83ca-68f182028047"
-					(reference "#PWR071")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -5209,7 +5243,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "95a90f31-b486-585d-ac2d-24bf71e217c6")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR095"
 			(at 285.75 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -5261,12 +5295,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5f28af4b-74dc-567e-818d-8aefbf4d9375")
+			(uuid "615f2ceb-4317-53fc-a9f6-5b31bc55cf46")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/0838bacf-6c2b-5d7b-83ca-68f182028047"
-					(reference "#PWR069")
+					(reference "#PWR095")
 					(unit 1)
 				)
 			)
@@ -5397,7 +5431,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b3c20456-c487-5e66-b840-4e0b8a010cbc")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR094"
 			(at 285.75 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -5449,12 +5483,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d9e8ff2c-1a16-5a48-a425-1c00da8353d9")
+			(uuid "7f4eee27-5ee4-5dbf-8f5a-3b0b1bb063b8")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/0838bacf-6c2b-5d7b-83ca-68f182028047"
-					(reference "#PWR068")
+					(reference "#PWR094")
 					(unit 1)
 				)
 			)
@@ -5811,7 +5845,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d9a24c98-c1cd-5284-b169-4e1cda2bbfef")
-		(property "Reference" "#PWR070"
+		(property "Reference" "#PWR096"
 			(at 300.99 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -5863,12 +5897,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bcc8e797-1f1c-50f9-bd35-428a7db026d9")
+			(uuid "63291907-85a2-57b9-ba8e-9e50897addf4")
 		)
 		(instances
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/0838bacf-6c2b-5d7b-83ca-68f182028047"
-					(reference "#PWR070")
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)

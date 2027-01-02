@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Power")
-		(date "2026-12-30")
-		(rev "A")
+		(date "2027-01-01")
+		(rev "B")
 		(company "eeg_afe8")
 		(comment 1 "Research prototype. Not a medical device. Not evaluated for safety on people.")
 	)

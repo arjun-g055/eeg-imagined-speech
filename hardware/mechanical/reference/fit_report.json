@@ -89,6 +89,40 @@
   "Fpz lead past Fz": 3.2,
   "Fpz lead past Cz": 5.1
  },
+ "aux_lead_gaps_mm": {
+  "VEOG_U": {
+   "skin": 0.2,
+   "nearest: VEOG_U.adhesive": 0.16
+  },
+  "HEOG_L": {
+   "skin": 0.32,
+   "nearest: VEOG_U": 0.25
+  },
+  "VEOG_D": {
+   "skin": 0.48,
+   "nearest: HEOG_L": 0.25
+  },
+  "EMG1_A": {
+   "skin": 0.63,
+   "nearest: EMG1_B": 0.21
+  },
+  "EMG1_B": {
+   "skin": 0.72,
+   "nearest: EMG2_A": 0.2
+  },
+  "EMG2_A": {
+   "skin": 0.72,
+   "nearest: EMG2_B": 0.2
+  },
+  "EMG2_B": {
+   "skin": 0.71,
+   "nearest: EMG2_A": 0.2
+  },
+  "HEOG_R": {
+   "skin": 0.38,
+   "nearest: HEOG_R.adhesive": 0.3
+  }
+ },
  "worn_overlaps_mm3": {
   "enclosure / saddle_pad": 0.0,
   "enclosure / clip_left": 0.0,

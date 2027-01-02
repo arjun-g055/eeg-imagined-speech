@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "ADS1299 analogue front end")
-		(date "2026-12-30")
-		(rev "A")
+		(date "2027-01-01")
+		(rev "B")
 		(company "eeg_afe8")
 		(comment 1 "Research prototype. Not a medical device. Not evaluated for safety on people.")
 	)
@@ -2410,7 +2410,7 @@
 	)
 	(rectangle
 		(start 192.9383 194.945)
-		(end 405.3214 236.96)
+		(end 405.3214 238.57)
 		(stroke
 			(width 0.254)
 			(type dash)
@@ -2419,7 +2419,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "677f1089-f23a-5dad-bc1a-147e374bc452")
+		(uuid "a25d9c7b-1e2b-5453-b695-2a09db08ea6d")
 	)
 	(rectangle
 		(start 271.2852 34.927)
@@ -2447,7 +2447,7 @@
 		)
 		(uuid "f6b7119a-5938-5e3c-9ca2-e906c9a7f795")
 	)
-	(text "CLKSEL high selects the internal 2.048 MHz clock. PWDN, RESET and START are held low until the MCU drives them\n(power-up sequence, SBAS499C section 11.1)."
+	(text "CLKSEL high selects the internal 2.048 MHz clock. With CONFIG1.CLK_EN = 1 U1 also clocks U5 through R45.\nPWDN, RESET and START are held low until the MCU drives them\n(power-up sequence, SBAS499C section 11.1)."
 		(exclude_from_sim no)
 		(at 200.66 229.87 0)
 		(effects
@@ -2456,7 +2456,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5794c86d-69ca-5e0d-a0a8-ebb0a8400a30")
+		(uuid "1c956247-3bb2-5c82-a193-b4c37b07e5d4")
 	)
 	(text "SUPPLY DECOUPLING (place at the pins named)"
 		(exclude_from_sim no)
@@ -3436,6 +3436,16 @@
 	)
 	(wire
 		(pts
+			(xy 386.08 226.06) (xy 388.62 226.06)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "8b83c2a3-5876-5c31-9974-14ceffd09c5b")
+	)
+	(wire
+		(pts
 			(xy 200.66 207.01) (xy 200.66 204.47)
 		)
 		(stroke
@@ -3473,6 +3483,16 @@
 			(type solid)
 		)
 		(uuid "98c68d9a-6535-5bf4-87a9-7906eba2a0ed")
+	)
+	(wire
+		(pts
+			(xy 378.46 226.06) (xy 375.92 226.06)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "98d516ef-62a3-566f-b467-c2ece30ac82d")
 	)
 	(wire
 		(pts
@@ -4525,6 +4545,16 @@
 		(uuid "d2c7ff4c-3049-5b37-97b2-c8835ea8d654")
 	)
 	(label "ADC_CLK"
+		(at 375.92 226.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "db35ff36-ccc0-5aea-a5fa-dca7b199ae17")
+	)
+	(label "ADC_CLK"
 		(at 222.25 204.47 0)
 		(effects
 			(font
@@ -4615,6 +4645,17 @@
 			(justify left)
 		)
 		(uuid "24f8ec8a-8f1a-54df-aea8-28487b863c99")
+	)
+	(hierarchical_label "ADC_CLK2"
+		(shape output)
+		(at 388.62 226.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "34da58b4-b031-5217-a850-5fd13d72c074")
 	)
 	(hierarchical_label "IN3_T7"
 		(shape input)
@@ -5579,6 +5620,118 @@
 			(project "eeg_afe8"
 				(path "/c86f0d35-edae-53bb-ab8e-993718631709/55ce7d1a-11d5-559c-b881-44d14fe1c487"
 					(reference "R37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 382.27 226.06 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1d591a59-ef4e-518d-ba06-ee88ebcd66bc")
+		(property "Reference" "R45"
+			(at 382.27 223.014 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "49.9"
+			(at 382.27 229.106 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 382.27 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23185.html"
+			(at 382.27 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 382.27 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF499JT5E"
+			(at 382.27 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 382.27 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23185"
+			(at 382.27 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "50f2eb4e-6acb-5e79-9ea8-cf94f6e50c6a")
+		)
+		(pin "2"
+			(uuid "14c89d28-f70a-56f0-b8bd-fe8590508c14")
+		)
+		(instances
+			(project "eeg_afe8"
+				(path "/c86f0d35-edae-53bb-ab8e-993718631709/55ce7d1a-11d5-559c-b881-44d14fe1c487"
+					(reference "R45")
 					(unit 1)
 				)
 			)

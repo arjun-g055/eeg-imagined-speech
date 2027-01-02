@@ -30,6 +30,7 @@ KIND = {
     "R_100K": ("Device:R", "100k", R06, UNI, "0603WAF1003T5E", "C25803"),
     "R_110K": ("Device:R", "110k", R06, UNI, "0603WAF1103T5E", "C25805"),
     "R_160K": ("Device:R", "160k 1%", R06, UNI, "0603WAF1603T5E", "C22813"),
+    "R_390K": ("Device:R", "390k 1%", R06, UNI, "0603WAF3903T5E", "C23150"),
     "R_1M": ("Device:R", "1M", R06, UNI, "0603WAF1004T5E", "C22935"),
     "C_220P": ("Device:C", "220pF C0G", C06, SAM, "CL10C221JB8NNNC", "C27675"),
     "C_10N": ("Device:C", "10nF C0G", C06, "Murata", "GRM1885C1H103JA01D", "C85973"),
@@ -44,6 +45,8 @@ KIND = {
     "SCHOTTKY": ("Device:D_Schottky", "BAT60A", "Diode_SMD:D_SOD-323", "Infineon", "BAT60AE6327", "C513277"),
     "ADC": ("Analog_ADC:ADS1299", "ADS1299IPAGR", "Package_QFP:TQFP-64_10x10mm_P0.5mm", "Texas Instruments",
             "ADS1299IPAGR", "C476817", TI.format("ads1299")),
+    "ADC4": ("Analog_ADC:ADS1299", "ADS1299-4PAGR", "Package_QFP:TQFP-64_10x10mm_P0.5mm", "Texas Instruments",
+             "ADS1299-4PAGR", "C2877187", TI.format("ads1299")),
     "PUMP": ("Regulator_SwitchedCapacitor:LM27762", "LM27762", "Package_SON:WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65",
              "Texas Instruments", "LM27762DSSR", "C473398", TI.format("lm27762")),
     "LDO": ("Regulator_Linear:TPS7A20xxxDBV", "TPS7A2030", "Package_TO_SOT_SMD:SOT-23-5", "Texas Instruments",
@@ -63,13 +66,16 @@ KIND = {
     "J_ELEC": ("Connector_Generic_MountingPin:Conn_01x10_MountingPin", "ELECTRODES",
                "Connector_JST:JST_GH_SM10B-GHS-TB_1x10-1MP_P1.25mm_Horizontal", "JST", "SM10B-GHS-TB(LF)(SN)", "C2683602",
                "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"),
+    "J_AUX": ("Connector_Generic_MountingPin:Conn_01x08_MountingPin", "EOG EMG",
+              "Connector_JST:JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal", "JST", "SM08B-GHS-TB(LF)(SN)", "C265111",
+              "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"),
     "J_SWD": ("Connector:Conn_ARM_JTAG_SWD_10", "SWD", "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD",
               "Samtec", "FTSH-105-01-L-DV-K", "C5155080", "https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf"),
 }
 PARTS = {
     "J1": "J_BAT", "F1": "PTC", "Q1": "PFET", "S1": "SW", "R1": "R_100K", "C1": "C_10U",
     "U2": "PUMP", "C2": "C_4U7", "C3": "C_1U", "C4": "C_4U7", "C5": "C_2U2", "C6": "C_2U2",
-    "R2": "R_110K", "R3": "R_100K", "R4": "R_110K", "R5": "R_100K", "R6": "R_4R7", "R7": "R_4R7", "C7": "C_10U", "C8": "C_47U", "D5": "SCHOTTKY",
+    "R2": "R_110K", "R3": "R_100K", "R4": "R_110K", "R5": "R_100K", "R6": "R_4R7", "R7": "R_4R7", "C7": "C_10U", "C8": "C_47U", "D5": "SCHOTTKY", "D8": "SCHOTTKY",
     "U3": "LDO", "C9": "C_1U", "C10": "C_10U",
     "J2": "J_ELEC", "D1": "ESD", "D2": "ESD", "D3": "ESD", "R20": "R_160K", "R21": "R_160K",
     **{f"R{n}": "R_160K" for n in range(11, 20)}, **{f"C{n}": "C_220P" for n in range(21, 29)},
@@ -80,6 +86,11 @@ PARTS = {
     "C45": "C_1U", "C46": "C_100N", "C47": "C_100N",
     "U4": "MCU", "C48": "C_10U", "C49": "C_100N", "R8": "R_1M", "R9": "R_1M", "C11": "C_100N", "R34": "R_1K", "D4": "LED",
     "J3": "J_SWD",
+    # EOG and EMG front end: the ADC capacitors are C31-C47 plus 20
+    "J4": "J_AUX", "U5": "ADC4", "D6": "ESD", "D7": "ESD", **{f"R{n}": "R_390K" for n in range(51, 59)},
+    **{f"C{n}": "C_220P" for n in range(71, 75)}, **{f"R{n}": "R_10K" for n in range(38, 43)}, "R43": "R_100K", "R44": "R_49R9",
+    "R45": "R_49R9", "C75": "C_47U", "C51": "C_100U", "C56": "C_10U", **{f"C{n}": "C_1U" for n in (52, 53, 55, 58, 60, 62, 65)},
+    **{f"C{n}": "C_100N" for n in (54, 57, 59, 61, 63, 64, 66, 67)},
 }  # fmt: skip
 TEST_POINTS = {"TP1": "+BATT", "TP2": "VPOS_RAW", "TP3": "VNEG_RAW", "TP4": "VNEG_CP", "TP5": "+2V5", "TP6": "-2V5",
                "TP7": "+3V0", "TP8": "GND", "TP9": "GND", "TP10": "BIASOUT", "TP11": "VREFP"}  # fmt: skip
@@ -277,38 +288,54 @@ def electrode_sheet(d):
 DIGITAL = ["ADC_SCLK", "ADC_DIN", "SPI_MISO", "nCS", "nDRDY", "START", "nPWDN", "nRST_ADC"]
 
 
+def adc_core(s, u, k, sfx):
+    """Bypass capacitors and supply pins of one ADS1299. k is added to the capacitor numbers of U1."""
+    def cap(n):
+        return f"C{n + k}"
+    # bypass capacitors: a staircase, so no wire crosses another
+    base = s.pin(u, "VREFN")[1] + 12.7
+    x_pin = s.pin(u, "VCAP1")[0]
+    cols = {"VCAP1": [cap(31)], "VCAP2": [cap(32)], "VCAP3": [cap(33), cap(34)], "VCAP4": [cap(35)], "VREFP": [cap(36), cap(37)]}
+    x, xs = x_pin - 99.06, []
+    for pin, caps in cols.items():
+        px, py = s.pin(u, pin)
+        for j, ref in enumerate(caps):
+            put(s, ref, x, base)
+            top = s.pin(ref, 1)
+            s.wire((px, py), (x, py), top) if j == 0 else s.wire((x, py), top)
+            xs.append(x)
+            x += 12.7 if pin != "VCAP1" else 15.24
+        s.label(pin + sfx, px - (10.16 if sfx else 7.62), py, 0)
+    bar = s.pin(cap(31), 2)[1] + 2.54
+    for ref in sum(cols.values(), []):
+        s.wire(s.pin(ref, 2), (s.pin(ref, 2)[0], bar))
+    vx, vy = s.pin(u, "VREFN")
+    s.wire((vx, vy), (vx - 2.54, vy), (vx - 2.54, bar), (xs[0], bar)), s.power("-2V5", vx - 5.08, bar)
+    # power pins
+    a, a1, dv = s.pin(u, "19"), s.pin(u, "54"), s.pin(u, "48")
+    s.wire(a, (a[0], a[1] - 5.08)), s.wire(a1, (a1[0], a1[1] - 5.08), (a[0], a[1] - 5.08)), s.power("+2V5", a[0], a[1] - 5.08)
+    s.wire(dv, (dv[0], dv[1] - 2.54), (dv[0] + 7.62, dv[1] - 2.54)), s.power("+3V0", dv[0] + 7.62, dv[1] - 2.54)
+    a, a1, dg = s.pin(u, "20"), s.pin(u, "53"), s.pin(u, "33")
+    s.wire(a, (a[0], a[1] + 7.62)), s.wire(a1, (a1[0], a1[1] + 7.62), (a[0] - 10.16, a[1] + 7.62)), s.power("-2V5", a[0] - 10.16, a[1] + 7.62)
+    s.wire(dg, (dg[0], dg[1] + 2.54), (dg[0] + 7.62, dg[1] + 2.54)), s.power("GND", dg[0] + 7.62, dg[1] + 2.54)
+
+
+def adc_decoupling(s, k):
+    refs = [f"C{n + k}" for n in range(38, 45)]
+    s.rail_bank(refs, 60.96, 218.44, "+2V5", place=lambda r, x, y: put(s, r, x, y), gnd=None)
+    ends = [s.pin(r, 2) for r in refs]
+    low = max(y for seg in s.segments for x, y in (seg[:2], seg[2:]) if x == ends[-1][0])    # rail_bank's lower bar
+    s.wire((ends[-1][0], low), (ends[-1][0] + 12.7, low)), s.power("-2V5", ends[-1][0] + 12.7, low)
+    s.rail_bank([f"C{n + k}" for n in (45, 46, 47)], 177.8, 218.44, "+3V0", place=lambda r, x, y: put(s, r, x, y))
+
+
 def adc_sheet(d):
     s = d.sheet("eeg_afe8_adc.kicad_sch", "ADS1299 analogue front end", "auto", LABEL)
     with s.block("ADS1299, REFERENTIAL MONTAGE, REFERENCE ON SRB1"):
         put(s, "U1", 127.0, 101.6)
         for n, site in enumerate(SITES, 1):
             s.stub("U1", f"IN{n}P", 7.62, hlabel=f"IN{n}_{site}", shape="input"), s.stub("U1", f"IN{n}N", 2.54, label="REF_IN")
-        # bypass capacitors: a staircase, so no wire crosses another
-        base = s.pin("U1", "VREFN")[1] + 12.7
-        x_pin = s.pin("U1", "VCAP1")[0]
-        cols = {"VCAP1": ["C31"], "VCAP2": ["C32"], "VCAP3": ["C33", "C34"], "VCAP4": ["C35"], "VREFP": ["C36", "C37"]}
-        x, xs = x_pin - 99.06, []
-        for pin, caps in cols.items():
-            px, py = s.pin("U1", pin)
-            for j, ref in enumerate(caps):
-                put(s, ref, x, base)
-                top = s.pin(ref, 1)
-                s.wire((px, py), (x, py), top) if j == 0 else s.wire((x, py), top)
-                xs.append(x)
-                x += 12.7 if pin != "VCAP1" else 15.24
-            s.label(pin, px - 7.62, py, 0)
-        bar = s.pin("C31", 2)[1] + 2.54
-        for ref in sum(cols.values(), []):
-            s.wire(s.pin(ref, 2), (s.pin(ref, 2)[0], bar))
-        vx, vy = s.pin("U1", "VREFN")
-        s.wire((vx, vy), (vx - 2.54, vy), (vx - 2.54, bar), (xs[0], bar)), s.power("-2V5", vx - 5.08, bar)
-        # power pins
-        a, a1, dv = s.pin("U1", "19"), s.pin("U1", "54"), s.pin("U1", "48")
-        s.wire(a, (a[0], a[1] - 5.08)), s.wire(a1, (a1[0], a1[1] - 5.08), (a[0], a[1] - 5.08)), s.power("+2V5", a[0], a[1] - 5.08)
-        s.wire(dv, (dv[0], dv[1] - 2.54), (dv[0] + 7.62, dv[1] - 2.54)), s.power("+3V0", dv[0] + 7.62, dv[1] - 2.54)
-        a, a1, dg = s.pin("U1", "20"), s.pin("U1", "53"), s.pin("U1", "33")
-        s.wire(a, (a[0], a[1] + 7.62)), s.wire(a1, (a1[0], a1[1] + 7.62), (a[0] - 10.16, a[1] + 7.62)), s.power("-2V5", a[0] - 10.16, a[1] + 7.62)
-        s.wire(dg, (dg[0], dg[1] + 2.54), (dg[0] + 7.62, dg[1] + 2.54)), s.power("GND", dg[0] + 7.62, dg[1] + 2.54)
+        adc_core(s, "U1", 0, "")
         # bias amplifier feedback
         (ox, oy), (ix, iy), (bx, by) = s.pin("U1", "BIASOUT"), s.pin("U1", "BIASINV"), s.pin("U1", "BIASIN")
         right, up = ox + 45.72, oy - 15.24
@@ -337,12 +364,7 @@ def adc_sheet(d):
         x, y = s.pin("TP11", 1)
         s.wire((x, y), (x, y + 2.54), (x + 2.54, y + 2.54)), s.label("VREFP", x + 2.54, y + 2.54)
     with s.block("SUPPLY DECOUPLING (place at the pins named)"):
-        refs = [f"C{n}" for n in range(38, 45)]
-        s.rail_bank(refs, 60.96, 218.44, "+2V5", place=lambda r, x, y: put(s, r, x, y), gnd=None)
-        ends = [s.pin(r, 2) for r in refs]
-        low = max(y for seg in s.segments for x, y in (seg[:2], seg[2:]) if x == ends[-1][0])    # rail_bank's lower bar
-        s.wire((ends[-1][0], low), (ends[-1][0] + 12.7, low)), s.power("-2V5", ends[-1][0] + 12.7, low)
-        s.rail_bank(["C45", "C46", "C47"], 177.8, 218.44, "+3V0", place=lambda r, x, y: put(s, r, x, y))
+        adc_decoupling(s, 0)
         s.note("C38, C39: pins 54-53.  C40: 59-58.  C41: 56-57.  C42, C43: 21, 22-23.  C44: 19-20.  C45, C46: 48-49.  C47: 50-51.", 60.96, 236.22, 1.0)
     with s.block("LOGIC DEFAULTS AND DOUT SERIES RESISTOR"):
         put(s, "R22", 40.64, 256.54)
@@ -356,7 +378,12 @@ def adc_sheet(d):
         a, b = s.pin("R33", 1), s.pin("R33", 2)
         s.wire(a, (a[0] - 2.54, a[1])), s.label("ADC_DOUT", a[0] - 2.54, a[1], 180)
         s.wire(b, (b[0] + 2.54, b[1])), s.hlabel("SPI_MISO", b[0] + 2.54, b[1], shape="output")
-        s.note("CLKSEL high selects the internal 2.048 MHz clock. PWDN, RESET and START are held low until the MCU drives them\n"
+        put(s, "R45", 215.9, 269.24, rot=90)
+        a, b = s.pin("R45", 1), s.pin("R45", 2)
+        s.wire(a, (a[0] - 2.54, a[1])), s.label("ADC_CLK", a[0] - 2.54, a[1], 180)
+        s.wire(b, (b[0] + 2.54, b[1])), s.hlabel("ADC_CLK2", b[0] + 2.54, b[1], shape="output")
+        s.note("CLKSEL high selects the internal 2.048 MHz clock. With CONFIG1.CLK_EN = 1 U1 also clocks U5 through R45.\n"
+               "PWDN, RESET and START are held low until the MCU drives them\n"
                "(power-up sequence, SBAS499C section 11.1).", 40.64, 274.32, 1.0)  # fmt: skip
     with s.block("SPI IDLE LEVELS UNTIL FIRMWARE RUNS"):
         put(s, "R35", 40.64, 299.72), tee(s, "R35", "+3V0")
@@ -368,12 +395,94 @@ def adc_sheet(d):
     return s
 
 
+AUX = ["EMG2_N", "EMG2_P", "EMG1_N", "EMG1_P", "VEOG_N", "VEOG_P", "HEOG_N", "HEOG_P"]     # J4 pins 1 to 8, R51 to R58
+AUX_IN = [f"IN{4 - i // 2}{x[-1]}_{x[:4]}" for i, x in enumerate(AUX)]                     # U5 pins 9 to 16
+AUX_SIG = ["ADC_SCLK", "ADC_DIN", "SPI_MISO", "nCS2", "nDRDY2", "START", "nPWDN", "nRST_ADC", "ADC_CLK2"]
+
+
+def aux_sheet(d):
+    s = d.sheet("eeg_afe8_aux.kicad_sch", "EOG and EMG front end", "auto", LABEL)
+    with s.block("EOG AND EMG CONNECTOR AND ESD CLAMPS"):
+        put(s, "J4", 25.4, 101.6, mirror="y")
+        s.stub("J4", "MP", 2.54, power="GND")
+        for ref, first, shift in (("D6", 0, -12.7), ("D7", 4, 12.7)):
+            put(s, ref, 88.9, 0)
+            s.symbols[-1]["y"] = round(s.pin("J4", first + 1)[1] + shift - s.pin(ref, 1)[1], 4)
+            for i, pin in enumerate("1254"):
+                (x, y), (px, py) = s.pin("J4", first + 1 + i), s.pin(ref, pin)
+                turn = x + (20.32 + 2.54 * (i if shift < 0 else 3 - i))
+                s.wire((x, y), (turn, y), (turn, py), (px, py)), s.label(f"ELEC_{AUX[first + i]}", x + 2.54, y)
+            s.stub(ref, "GND", 2.54, power="GND"), s.nc(ref, "6")
+        s.note("Two EOG pairs and two facial EMG pairs, for artifact monitoring only.\n"
+               "These channels must never be an input of the speech decoder.\n"
+               "The body reference and bias electrodes stay on J2: J4 does not work alone.", 25.4, 139.7, 1.0)
+    with s.block("SERIES RESISTORS AND DIFFERENTIAL INPUT FILTER"):
+        x0, y = 160.02, 40.64
+        for i in (6, 4, 2, 0):                              # channel 1 first; i is the negative line, i + 1 the positive line
+            cap = f"C{71 + i // 2}"
+            put(s, cap, x0 + 19.05, y + 7.62)
+            for k, yy, pin in ((i + 1, y, 1), (i, y + 15.24, 2)):
+                put(s, f"R{51 + k}", x0, yy, rot=90)
+                a, b, c = s.pin(f"R{51 + k}", 1), s.pin(f"R{51 + k}", 2), s.pin(cap, pin)
+                s.wire(a, (a[0] - 2.54, yy)), s.label(f"ELEC_{AUX[k]}", a[0] - 2.54, yy, 180)
+                s.wire(b, (c[0] + 7.62, yy)), s.label(AUX_IN[k], c[0] + 7.62, yy), s.wire(c, (c[0], yy))
+            y += 27.94
+        s.note("390k in each line, 220 pF across each pair: 0.93 kHz corner. 390k and not 160k, because these lines add\n"
+               "return paths to the worst fault of an EEG electrode: see hardware/calculations.py.", 144.78, y, 1.0)
+    with s.block("ADS1299-4, FOUR BIPOLAR CHANNELS"):
+        put(s, "U5", 127.0, 101.6)
+        for n in range(1, 5):
+            for side in "PN":
+                s.stub("U5", f"IN{n}{side}", 7.62, label=next(x for x in AUX_IN if x.startswith(f"IN{n}{side}")))
+        tied = sorted((s.pin("U5", str(n)) for n in range(1, 9)), key=lambda p: p[1])
+        bar = tied[0][0] - 5.08
+        for p in tied:
+            s.wire(p, (bar, p[1]))
+        s.wire((bar, tied[0][1]), (bar, tied[-1][1]), (bar - 10.16, tied[-1][1])), s.power("+2V5", bar - 10.16, tied[-1][1])
+        adc_core(s, "U5", 20, "_B")
+        s.nc("U5", "17", "18", "61", "62", "63", "64", "27", "29"), s.stub("U5", "BIASREF", 5.08, power="-2V5")
+        for i in range(1, 5):
+            s.stub("U5", f"GPIO{i}", 2.54, label=f"GPIO{i}_B")
+        for pin, net in {"SCLK": "ADC_SCLK", "DIN": "ADC_DIN", "39": "nCS2", "START": "START", "35": "nPWDN", "36": "nRST_ADC",
+                         "CLK": "ADC_CLK2"}.items():
+            s.stub("U5", pin, 7.62, hlabel=net, shape="input")
+        s.stub("U5", "47", 7.62, hlabel="nDRDY2", shape="output"), s.stub("U5", "DOUT", 22.86, label="ADC_DOUT_B")
+        s.stub("U5", "DAISY_IN", 2.54, power="GND"), s.stub("U5", "CLKSEL", 2.54, label="CLKSEL_B"), s.stub("U5", "RESV1", 2.54, power="GND")
+        s.note("The ADS1299-4 has channels 1 to 4 only: pins 1 to 8 go to AVDD (SBAS499C section 6, note 2).\n"
+               "The bias amplifier, SRB1 and SRB2 of U5 are unused (section 10.1.1). U1 drives the one bias electrode.\n"
+               "U5 takes its clock from U1 and shares START, so both converters sample together (section 10.1.4).", 152.4, 160.02, 1.0)
+    with s.block("SUPPLY DECOUPLING (place at the pins named)"):
+        adc_decoupling(s, 20)
+        s.note("C58, C59: pins 54-53.  C60: 59-58.  C61: 56-57.  C62, C63: 21, 22-23.  C64: 19-20.  C65, C66: 48-49.  C67: 50-51.", 60.96, 236.22, 1.0)
+    with s.block("LOGIC DEFAULTS AND DOUT SERIES RESISTOR"):
+        for i, (ref, net) in enumerate({"R38": "CLKSEL_B", "R39": "GPIO4_B", "R40": "GPIO3_B", "R41": "GPIO2_B", "R42": "GPIO1_B"}.items()):
+            put(s, ref, 40.64 + 17.78 * i, 256.54), tee(s, ref, net, "label"), s.stub(ref, 2, 2.54, power="GND")
+        put(s, "R43", 137.16, 256.54), tee(s, "R43", "+3V0")
+        x, y = s.pin("R43", 2)
+        s.wire((x, y), (x, y + 2.54), (x + 2.54, y + 2.54)), s.label("nCS2", x + 2.54, y + 2.54)
+        put(s, "R44", 177.8, 256.54, rot=90)
+        a, b = s.pin("R44", 1), s.pin("R44", 2)
+        s.wire(a, (a[0] - 2.54, a[1])), s.label("ADC_DOUT_B", a[0] - 2.54, a[1], 180)
+        s.wire(b, (b[0] + 2.54, b[1])), s.hlabel("SPI_MISO", b[0] + 2.54, b[1], shape="output")
+        s.note("CLKSEL low selects the external clock. DOUT is high impedance while nCS2 is high, so U1 and U5 share SPI_MISO.", 40.64, 274.32, 1.0)
+    with s.block("NEGATIVE RAIL BULK AT U5"):
+        put(s, "C75", 30.48, 299.72)
+        x, y = s.pin("C75", 1)
+        s.wire((x, y), (x, y - 2.54), (x + 7.62, y - 2.54)), s.power("GND", x + 7.62, y - 2.54), s.stub("C75", 2, 2.54, power="-2V5")
+        put(s, "D8", 45.72, 299.72, rot=270), s.stub("D8", "A", 2.54, power="-2V5")
+        kx, ky = s.pin("D8", "K")
+        s.wire((kx, ky), (kx, ky - 2.54), (kx + 7.62, ky - 2.54)), s.power("GND", kx + 7.62, ky - 2.54)
+        s.note("With C8 and D5 these keep -2V5 less than 0.2 V above GND\nat start-up with two converters (hardware/calculations.py).", 60.96, 299.72, 1.0)
+    s.arrange(layout=[["ADS1299-4", ["EOG AND", "SERIES"]], ["SUPPLY", "LOGIC"], ["NEGATIVE"]])
+    return s
+
+
 def mcu_sheet(d):
     s = d.sheet("eeg_afe8_mcu.kicad_sch", "Microcontroller and radio", "auto", LABEL)
     used = {"20": ("SPI_SCK", None), "14": ("VBAT_SENSE", None), "25": ("nPWDN", "output"), "22": ("nCS", "output"),
             "24": ("nRST_ADC", "output"), "37": ("LED", None), "40": ("nRESET", None), "19": ("SPI_MISO", "input"),
             "16": ("nDRDY", "input"), "26": ("SPI_MOSI", None), "23": ("START", "output"), "51": ("SWDIO", None),
-            "53": ("SWDCLK", None)}  # fmt: skip
+            "53": ("SWDCLK", None), "39": ("nCS2", "output"), "41": ("nDRDY2", "input")}  # fmt: skip
     with s.block("nRF52840 MODULE"):
         put(s, "U4", 101.6, 101.6)
         for pin, (net, shape) in used.items():
@@ -430,7 +539,7 @@ def build(outdir=HERE):
                 "line_style": 0, "priority": 2147483647, "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)"}  # fmt: skip
         (outdir / "eeg_afe8.kicad_pro").write_text(json.dumps(
             {"meta": {"filename": "eeg_afe8.kicad_pro", "version": 3}, "net_settings": {"classes": [wire], "meta": {"version": 5}}}, indent=2))
-    d = Design(str(outdir), "eeg_afe8", title="8-channel wireless EEG acquisition board", rev="A", date="2026-12-30", company="eeg_afe8")
+    d = Design(str(outdir), "eeg_afe8", title="Wireless board: 8 EEG, 2 EOG, 2 EMG channels", rev="B", date="2027-01-01", company="eeg_afe8")
     esd = d.functional_symbol("TPD4E1B06DCK", ref="D", left=[("1", "IO1"), ("2", "IO2"), ("5", "IO4"), ("4", "IO3")],
                               right=[("6", "NC", "nc")], bottom=[("3", "GND")], datasheet=KIND["ESD"][6],
                               footprint=KIND["ESD"][2], description="Four-line bidirectional ESD clamp, SC-70 (SLVSBQ8E table 4-1)")  # fmt: skip
@@ -438,28 +547,35 @@ def build(outdir=HERE):
     nets, open_pins = spec()
     parts = {r: KIND[k][:2] for r, k in PARTS.items()} | {r: ("Connector:TestPoint", n) for r, n in TEST_POINTS.items()}
     d.lint(parts, nets, open_pins)
-    power, elec, adc, mcu = power_sheet(d), electrode_sheet(d), adc_sheet(d), mcu_sheet(d)
+    power, elec, adc, aux, mcu = power_sheet(d), electrode_sheet(d), adc_sheet(d), aux_sheet(d), mcu_sheet(d)
 
     root = d.root_sheet(paper="A4", comment=LABEL)
     analogue = [f"IN{n}_{x}" for n, x in enumerate(SITES, 1)] + ["REF_IN", "BIASOUT"]
     ys = [50.8 + 5.08 * i for i in range(len(analogue))]
     flip = lambda n: "input" if n == "BIASOUT" else "output"  # noqa: E731
     d.link(elec, 25.4, 43.18, 50.8, 60.96, [(n, "right", y, flip(n)) for n, y in zip(analogue, ys)])
-    back = {"SPI_MISO", "nDRDY"}
+    back = {"SPI_MISO", "nDRDY", "nDRDY2"}
     d.link(adc, 109.22, 43.18, 53.34, 60.96,
            [(n, "left", y, "output" if n == "BIASOUT" else "input") for n, y in zip(analogue, ys)]
-           + [(n, "right", y, "output" if n in back else "input") for n, y in zip(DIGITAL, ys)])  # fmt: skip
-    d.link(mcu, 195.58, 43.18, 50.8, 60.96, [(n, "left", y, "input" if n in back else "output") for n, y in zip(DIGITAL, ys)])
+           + [(n, "right", y, "output" if n in back else "input") for n, y in zip(DIGITAL, ys)] + [("ADC_CLK2", "right", ys[-1], "output")])  # fmt: skip
+    d.link(mcu, 195.58, 43.18, 50.8, 60.96, [(n, "left", y, "input" if n in back else "output") for n, y in zip(DIGITAL + ["nCS2", "nDRDY2"], ys)])
+    low = [127.0 + 5.08 * i for i in range(len(AUX_SIG))]
+    d.link(aux, 109.22, 119.38, 53.34, 53.34, [(n, "right", y, "output" if n in back else "input") for n, y in zip(AUX_SIG, low)])
+    for n, y in [*zip(AUX_SIG, low), ("ADC_CLK2", ys[-1])]:
+        root.wire((162.56, y), (170.18, y)), root.label(n, 170.18, y)
+    for n, y in zip(("nCS2", "nDRDY2"), ys[len(DIGITAL):]):
+        root.wire((195.58, y), (190.5, y)), root.label(n, 190.5, y, 180)
     d.link(power, 25.4, 124.46, 50.8, 25.4, [])
     for y in ys:
         root.wire((76.2, y), (109.22, y))
-    for _, y in zip(DIGITAL, ys):
-        root.wire((162.56, y), (195.58, y))
+    for n, y in zip(DIGITAL, ys):
+        root.wire((162.56, y), (195.58, y)), root.label(n, 167.64, y)
     root.note(LABEL, 25.4, 22.86, 2.5, bold=True)
-    root.note("Eight electrodes, reference (right earlobe) and bias (Fpz) enter on J2. ADS1299: 250 samples/s, 24 bit, gain 12.\n"
+    root.note("Eight electrodes, reference (right earlobe) and bias (Fpz) enter on J2: U1, ADS1299, 24 bit, gain 12.\n"
+              "Two EOG and two EMG pairs enter on J4: U5, ADS1299-4, same clock and START. They monitor artifacts only.\n"
               "Data leaves by Bluetooth Low Energy only.", 25.4, 30.48, 1.27)  # fmt: skip
-    root.note("Supplies: one removable 1S cell -> +BATT (3.0 to 4.2 V)\n+BATT -> U2 -> +2V5 and -2V5: ADS1299 analogue\n"
-              "+BATT -> U3 -> +3V0: ADS1299 digital, radio module\nThe rails are global power symbols, so they have no sheet pins.", 83.82, 129.54, 1.27)  # fmt: skip
+    root.note("Supplies: one removable 1S cell -> +BATT (3.0 to 4.2 V)\n+BATT -> U2 -> +2V5 and -2V5: U1 and U5 analogue\n"
+              "+BATT -> U3 -> +3V0: U1 and U5 digital, radio module\nThe rails are global power symbols, so they have no sheet pins.", 195.58, 124.46, 1.27)  # fmt: skip
     d.write()
     return d, d.verify(nets, open_pins)
 

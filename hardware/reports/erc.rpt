@@ -1,4 +1,4 @@
-ERC report (2026-12-30T17:33:44, Encoding UTF8)
+ERC report (2027-01-01T20:30:00, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -8,6 +8,8 @@ Report includes: Errors, Warnings, Exclusions
 ***** Sheet /ADS1299 analogue front end/
 
 ***** Sheet /Microcontroller and radio/
+
+***** Sheet /EOG and EMG front end/
 
 ***** Sheet /Power/
 [pin_to_pin]: Pins of type Open collector and Power output are connected
