@@ -2,7 +2,7 @@
 
 Research prototype. Not a medical device. Not evaluated for safety on people.
 
-Project by Arjun Gulati. Built and checked with AI coding tools under the author's direction.
+Built by Arjun Gulati.
 
 Preliminary work for a research proposal. It asks two narrow questions:
 
